@@ -42,10 +42,12 @@ def node_json(code):
 # ------------------------------------------------------------------ every page
 def check_pages():
     pages = [p for p in glob.glob(os.path.join(ROOT, "**", "*.html"), recursive=True)
-             if "/.git/" not in p]
+             if "/.git/" not in p and not rel(p).startswith("tools/")]   # tools/ holds templates, not pages
     for p in sorted(pages):
         r = rel(p)
         s = open(p, encoding="utf-8").read()
+        if len(s) < 2048 and re.search(r'http-equiv=["\']?refresh', s, re.I):
+            continue   # redirect stub: no page rules apply
         is_hub = r == "index.html"
 
         m = re.search(r"<title>(.*?)</title>", s, re.S)

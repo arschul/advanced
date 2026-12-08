@@ -13,7 +13,7 @@ preparation, projects and C1 vocabulary. Live at
 | [`intensive-b2-c1.html`](intensive-b2-c1.html) | 17-day B2 → C1 evening intensive with printable worksheets |
 | [`essay-coach.html`](essay-coach.html) | Step-by-step essay lessons (A2–B2) and a TOEFL-style prompt bank |
 | [`toefl-itp.html`](toefl-itp.html) | TOEFL ITP Coach — Listening, Structure & Written Expression, Reading |
-| [`toefl/`](toefl/) | TOEFL Error Correction — 11 error families, 330 exercises, Quiz Builder |
+| [`grammar/`](grammar/) | Grammar Practice — 30 sessions, 11 error-correction sheets (in `toefl/`), and the test builder (`grammar/test.html`) |
 | [`project-lab.html`](project-lab.html) | Project Lab — 12 multi-session team projects (data in `projects-data.js`, shared with the teacher dashboard) |
 | [`vocab/`](vocab/) | C1 Vocabulary — 12 themes × 40 items (data in `vocab/data/`) |
 
@@ -28,8 +28,9 @@ Before every push (needs `node`):
 ```
 python3 tools/check_content.py
 python3 tools/check_balance.py
-python3 tools/sync_quiz.py --check
+python3 tools/check_grammar.py
+python3 tools/sync_grammar.py --check
 ```
 
-After editing any TOEFL sheet's exercises, run `python3 tools/sync_quiz.py` to refresh the
-Quiz Builder.
+The test builder reads every session and error-correction sheet live, so there is nothing
+to sync after editing exercises.

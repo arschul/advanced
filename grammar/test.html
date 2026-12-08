@@ -309,6 +309,22 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
   footer a{color:var(--muted);text-decoration:none}
   footer a:hover{color:var(--violet)}
   .printhead,.keyblock{display:none}
+  .hint{color:var(--ink-soft);font-size:.86em;font-style:italic}
+  .orig{font-size:1.08rem;line-height:1.75}
+  .cue{margin-top:.25rem;font-size:1rem}
+  .tiles{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem;align-items:center}
+  .tile{border:1.5px solid var(--ink-soft);border-radius:7px;padding:.1rem .55rem;font-size:.98rem;line-height:1.5;background:var(--paper)}
+  .tiles .end{color:var(--ink-soft);font-weight:700}
+  .wrongspan{text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:2px}
+  .wline{display:none}
+  .fb .alt{display:block;margin-top:.25rem}
+  .self{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+  .sm{font-family:inherit;font-size:.82rem;font-weight:700;border-radius:8px;padding:.32rem .8rem;cursor:pointer;border:1.5px solid currentColor;background:var(--paper);transition:transform .15s}
+  .sm:hover{transform:translateY(-1px)}
+  .sm.ok{color:var(--ok)}
+  .sm.no{color:var(--pen)}
+  .typegrp{display:flex;flex-direction:column;gap:.55rem}
+  .typegrp .sub{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
   @media(max-width:980px){
     .tab{position:relative;right:auto;top:auto;grid-column:2;justify-self:start;margin-top:.6rem;border-radius:9px;width:auto}
@@ -363,6 +379,11 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
     .seg sub{background:#fff;color:#000;border-color:#000;width:15px;height:15px}
     .seg svg.mark,.fix{display:none!important}
     .we{line-height:2.9}
+    .wline{display:block;border-bottom:1px solid #000;height:24px;margin-top:2px}
+    .fixpen{display:none}
+    .tile{border-color:#000;background:#fff}
+    .wrongspan{text-decoration:none}
+    .hint{color:#333}
     body.print-key .wrap>*:not(.printhead):not(.keyblock){display:none!important}
     body.print-key .keyblock{display:block}
     .keyblock h2{font-size:1.25rem;border-bottom:1px solid #000;margin-bottom:6px;padding-bottom:3px}
@@ -390,7 +411,7 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
     <a class="back-link" href="./index.html">← Grammar Practice</a>
     <p class="eyebrow">Phil Young’s English School · Test builder</p>
     <h1><span class="w">Build</span> <span class="w">a</span> <span class="w accent">test</span></h1>
-    <p class="lede">Choose the grammar points and the number of questions. The test draws Structure and Written Expression items in TOEFL ITP format from the thirty sessions, spread evenly across your topics. Reveal answers one by one on screen, or print the test and a separate answer key.</p>
+    <p class="lede">Choose the grammar points, the question types and the number of questions. The test draws from the thirty sessions and the eleven error-correction sheets, spread evenly across your topics. Reveal answers one by one on screen, or print the test and a separate answer key.</p>
   </div>
 
   <section class="console" aria-label="Test settings">
@@ -409,9 +430,20 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
     </div>
     <div class="field">
       <div class="flabel">Question types</div>
-      <div class="caps">
-        <button class="cap big" data-type="str" aria-pressed="true">Structure<span class="cnt" id="cnt-str"></span></button>
-        <button class="cap big" data-type="we" aria-pressed="true">Written Expression<span class="cnt" id="cnt-we"></span></button>
+      <div class="typegrp">
+        <span class="sub">TOEFL ITP format</span>
+        <div class="caps">
+          <button class="cap big" data-type="str" aria-pressed="true">Structure<span class="cnt" id="cnt-str"></span></button>
+          <button class="cap big" data-type="we" aria-pressed="true">Written Expression<span class="cnt" id="cnt-we"></span></button>
+        </div>
+        <span class="sub">Other practice</span>
+        <div class="caps">
+          <button class="cap big" data-type="cls" aria-pressed="false">Classify<span class="cnt" id="cnt-cls"></span></button>
+          <button class="cap big" data-type="fix" aria-pressed="false">Correct the sentence<span class="cnt" id="cnt-fix"></span></button>
+          <button class="cap big" data-type="gap" aria-pressed="false">Fill the gap<span class="cnt" id="cnt-gap"></span></button>
+          <button class="cap big" data-type="uns" aria-pressed="false">Unscramble<span class="cnt" id="cnt-uns"></span></button>
+          <button class="cap big" data-type="rew" aria-pressed="false">Rewrite<span class="cnt" id="cnt-rew"></span></button>
+        </div>
       </div>
     </div>
     <div class="field">
@@ -448,7 +480,28 @@ const KEY="adv:grammar-test:state", SKEY="adv:grammar:sound";
 const MARK=["<!-- GP:data "+"start -->","<!-- GP:data "+"end -->"];  // split so the grammar tools skip this page
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let TOPICS=[];const BY={};
-let sel=new Set(), types={str:true,we:true};
+/* Question types. pick = answered by clicking an option (scored on click);
+   the rest are revealed, then marked right or wrong by the class. */
+const KINDS=[
+  {k:"str",name:"Structure",pick:1},
+  {k:"we",name:"Written Expression",pick:1},
+  {k:"cls",name:"Classify",pick:1},
+  {k:"fix",name:"Correct the sentence"},
+  {k:"gap",name:"Fill the gap"},
+  {k:"uns",name:"Unscramble"},
+  {k:"rew",name:"Rewrite"}];
+const KN=Object.fromEntries(KINDS.map(o=>[o.k,o]));
+const DIR={
+  str:"Each sentence is incomplete. Choose the <b>one</b> word or phrase, (A), (B), (C) or (D), that best completes the sentence.",
+  we:"Each sentence has four underlined words or phrases, marked (A), (B), (C) and (D). Identify the <b>one</b> that must be changed for the sentence to be correct.",
+  cls:"Choose the option that fits each sentence.",
+  fix:"Each sentence contains <b>one</b> error. Find it and write the sentence correctly.",
+  gap:"Complete each sentence. The note in brackets says what kind of word to write.",
+  uns:"Put the words in order to make <b>one</b> correct sentence.",
+  rew:"Rewrite each sentence starting with the words given, or join the two sentences into one."};
+const BLK={sort:"cls",gap:"gap",unscramble:"uns",transform:"rew",combine:"rew"};
+const DEF_TYPES={str:true,we:true,cls:false,fix:false,gap:false,uns:false,rew:false};
+let sel=new Set(), types=Object.assign({},DEF_TYPES);
 let T=null, st={a:{},s:{}}, ready=false, wasDone=false;
 
 /* ---------- storage ---------- */
@@ -510,6 +563,16 @@ function shake(el,px,ms){if(reduced||!el)return;const t0=performance.now();
 const mid=r=>[r.left+r.width/2,r.top+r.height/2];
 
 /* ---------- loading the sessions ---------- */
+/* Every grammar page is part of the bank: the sessions carry a GP:data block,
+   the error-correction sheets carry their A, B and C arrays. Both are read live. */
+function grabArr(s,name){const i=s.indexOf("const "+name+"=[");if(i<0)return null;
+  const k=s.indexOf("[",i);let d=0,q=null;
+  for(let j=k;j<s.length;j++){const c=s[j];
+    if(q){if(c==="\\"){j++;continue;}if(c===q)q=null;continue;}
+    if(c==='"'||c==="'"||c==="`"){q=c;continue;}
+    if(c==="[")d++;else if(c==="]"&&--d===0)return new Function("return "+s.slice(k,j+1))();}
+  return null;}
+function emptyPool(){const p={};KINDS.forEach(o=>p[o.k]=[]);return p;}
 async function loadTopics(){
   const html=await (await fetch("./index.html",{cache:"no-cache"})).text();
   const doc=new DOMParser().parseFromString(html,"text/html");
@@ -517,15 +580,27 @@ async function loadTopics(){
   doc.querySelectorAll(".theme-block").forEach(b=>{
     const theme=((b.querySelector(".class-title")||{}).textContent||"").trim();
     b.querySelectorAll("a.row").forEach(a=>{
-      const m=(a.getAttribute("href")||"").match(/^\.\/([a-z0-9-]+)\.html$/);if(!m||m[1]==="test")return;
-      list.push({slug:m[1],title:a.querySelector("h3").textContent.trim(),theme,n:+((a.querySelector(".num")||{}).textContent)||0});});});
+      const href=a.getAttribute("href")||"",num=((a.querySelector(".num")||{}).textContent||"").trim(),title=a.querySelector("h3").textContent.trim();
+      let m=href.match(/^\.\/([a-z0-9-]+)\.html$/);
+      if(m){if(m[1]!=="test")list.push({slug:m[1],kind:"gp",href,title,theme,label:"session "+num,n:+num||0});return;}
+      m=href.match(/^\.\.\/toefl\/([a-z0-9-]+)\.html$/);
+      if(m){const k=+num.replace(/\D/g,"")||0;list.push({slug:"ec-"+m[1],kind:"ec",href,title,theme,label:"error-correction sheet "+k,n:100+k});}});});
   const got=await Promise.all(list.map(async t=>{
-    try{const s=await (await fetch("./"+t.slug+".html")).text();
-      const i=s.indexOf(MARK[0]),j=s.indexOf(MARK[1]);if(i<0||j<0)return null;
-      t.S=new Function(s.slice(i+MARK[0].length,j).replace(/<\/?script>/g,"")+"\n;return S;")();
-      const ex=t.S.exit.map((q,i)=>({src:"e"+i,q}));
-      t.pool={str:t.S.str.map((q,i)=>({src:"s"+i,q})).concat(ex.filter(x=>x.q.k==="str")),
-              we:t.S.we.map((q,i)=>({src:"w"+i,q})).concat(ex.filter(x=>x.q.k==="we"))};
+    try{const s=await (await fetch(t.href)).text(),P=emptyPool();t.pool=P;
+      if(t.kind==="gp"){
+        const i=s.indexOf(MARK[0]),j=s.indexOf(MARK[1]);if(i<0||j<0)return null;
+        t.S=new Function(s.slice(i+MARK[0].length,j).replace(/<\/?script>/g,"")+"\n;return S;")();
+        t.S.str.forEach((q,i)=>P.str.push({src:"s"+i,q}));
+        t.S.we.forEach((q,i)=>P.we.push({src:"w"+i,q}));
+        t.S.exit.forEach((q,i)=>{if(P[q.k])P[q.k].push({src:"e"+i,q});});
+        [["p",t.S.prac],["d",t.S.prod]].forEach(([c,b])=>{const k=b&&BLK[b.type];
+          if(k)b.items.forEach((q,i)=>P[k].push({src:c+i,q,blk:b}));});
+      }else{
+        const A=grabArr(s,"A"),B=grabArr(s,"B"),C=grabArr(s,"C");if(!A||!B||!C)return null;
+        t.E={A,B,C};
+        A.forEach((q,i)=>P.str.push({src:"a"+i,q}));
+        B.forEach((q,i)=>P.we.push({src:"b"+i,q}));
+        C.forEach((q,i)=>P.fix.push({src:"c"+i,q}));}
       return t;}catch(e){return null;}}));
   TOPICS=got.filter(Boolean);TOPICS.forEach(t=>BY[t.slug]=t);
   return list.length-TOPICS.length;
@@ -538,20 +613,23 @@ function drawTopics(){
     <span class="mini"><button data-group="${esc(th)}">all</button><button data-group-none="${esc(th)}">none</button></span></div>
     <div class="caps">${TOPICS.filter(t=>t.theme===th).map(t=>`<button class="cap" data-topic="${t.slug}" aria-pressed="${sel.has(t.slug)}">${esc(t.title)}</button>`).join("")}</div></div>`).join("");
 }
-function avail(){let s=0,w=0;sel.forEach(sl=>{const t=BY[sl];if(t){s+=t.pool.str.length;w+=t.pool.we.length;}});
-  return {str:s,we:w,tot:(types.str?s:0)+(types.we?w:0)};}
+function avail(){const c={tot:0};KINDS.forEach(o=>c[o.k]=0);
+  sel.forEach(sl=>{const t=BY[sl];if(t)KINDS.forEach(o=>c[o.k]+=t.pool[o.k].length);});
+  KINDS.forEach(o=>{if(types[o.k])c.tot+=c[o.k];});return c;}
+const anyType=()=>KINDS.some(o=>types[o.k]);
 function refresh(){
   document.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",sel.has(b.dataset.topic)));
   document.querySelectorAll("[data-type]").forEach(b=>b.setAttribute("aria-pressed",!!types[b.dataset.type]));
   const A=avail(),n=+$("count").value||0;
   $("tophint").textContent=TOPICS.length?(sel.size?`${sel.size} of ${TOPICS.length} selected`:"none selected"):"";
-  $("cnt-str").textContent=A.str||"";$("cnt-we").textContent=A.we||"";
-  $("avail").textContent=sel.size&&(types.str||types.we)?`${A.tot} available`:"";
+  KINDS.forEach(o=>{const c=$("cnt-"+o.k);if(c)c.textContent=sel.size?(A[o.k]||"0"):"";});
+  $("avail").textContent=sel.size&&anyType()?`${A.tot} available`:"";
   document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.preset===n));
   let msg="";
   if(!TOPICS.length)msg="";
   else if(!sel.size)msg="Choose at least one topic.";
-  else if(!types.str&&!types.we)msg="Choose at least one question type.";
+  else if(!anyType())msg="Choose at least one question type.";
+  else if(!A.tot)msg="These topics have no questions of the types you chose.";
   else if(n<1)msg="Enter the number of questions.";
   else if(n>A.tot)msg=`Only ${A.tot} questions are available for this choice.`;
   $("status").textContent=msg;$("status").className="status"+(msg?" bad":"");
@@ -589,11 +667,12 @@ function orderItems(list,letterOf){
   return best;}
 function draw(kind,n,slugs){
   const caps=slugs.map(s=>BY[s].pool[kind].length),quota=spread(n,caps),picked=[];
-  if(kind==="str"){
-    slugs.forEach((s,i)=>shuffle(BY[s].pool[kind]).slice(0,quota[i]).forEach(p=>picked.push({sl:s,k:kind,src:p.src,q:p.q})));
-    const ord=orderItems(picked,null),seq=letterSeq(ord.length);
-    ord.forEach((x,i)=>{const others=shuffle([0,1,2,3].filter(j=>j!==x.q.a)),perm=[];let o=0;
-      for(let p=0;p<4;p++)perm.push(p===seq[i]?x.q.a:others[o++]);x.perm=perm;});
+  if(kind!=="we"){
+    slugs.forEach((s,i)=>shuffle(BY[s].pool[kind]).slice(0,quota[i]).forEach(p=>picked.push({sl:s,k:kind,src:p.src,q:p.q,blk:p.blk})));
+    const ord=orderItems(picked,null);
+    if(kind==="str"){const seq=letterSeq(ord.length);
+      ord.forEach((x,i)=>{const others=shuffle([0,1,2,3].filter(j=>j!==x.q.a)),perm=[];let o=0;
+        for(let p=0;p<4;p++)perm.push(p===seq[i]?x.q.a:others[o++]);x.perm=perm;});}
     return ord;}
   // Written Expression: positions are fixed in the sentence, so pick items to balance A–D and the off-topic share.
   const need=[0,1,2,3].map(()=>n/4);let needX=n/2;
@@ -606,63 +685,102 @@ function draw(kind,n,slugs){
 }
 function buildTest(){
   const n=+$("count").value,slugs=TOPICS.map(t=>t.slug).filter(s=>sel.has(s)),A=avail();
-  let ns=0,nw=0;
-  if(types.str&&types.we){ns=Math.ceil(n/2);nw=n-ns;
-    if(ns>A.str){nw+=ns-A.str;ns=A.str;} if(nw>A.we){ns+=nw-A.we;nw=A.we;}}
-  else if(types.str)ns=n;else nw=n;
-  const items=(ns?draw("str",ns,slugs):[]).concat(nw?draw("we",nw,slugs):[]);
+  const ks=KINDS.map(o=>o.k).filter(k=>types[k]&&A[k]),q=spread(Math.min(n,A.tot),ks.map(k=>A[k]));
+  let items=[];ks.forEach((k,i)=>{if(q[i])items=items.concat(draw(k,q[i],slugs));});
   items.forEach(x=>x.ref=`${x.sl}.${x.src}${x.perm?"."+x.perm.join(""):""}`);
   T={title:$("title").value.trim()||"Custom Test",items};st={a:{},s:{}};wasDone=false;
 }
+/* A ref is slug.code+index[.perm]. Codes: s/w/e session Structure, Written Expression, exit check;
+   p/d session Practice/Production block; a/b/c error-correction sheet Sets A, B, C. */
+function itemOf(t,c,i){
+  if(t.kind==="ec"){const L=c==="a"?t.E.A:c==="b"?t.E.B:c==="c"?t.E.C:null,q=L&&L[i];
+    return q?{k:c==="a"?"str":c==="b"?"we":"fix",q}:null;}
+  if(c==="s"){const q=t.S.str[i];return q?{k:"str",q}:null;}
+  if(c==="w"){const q=t.S.we[i];return q?{k:"we",q}:null;}
+  if(c==="e"){const q=t.S.exit[i];return q&&KN[q.k]?{k:q.k,q}:null;}
+  const b=c==="p"?t.S.prac:c==="d"?t.S.prod:null,k=b&&BLK[b.type],q=k&&b.items[i];
+  return q?{k,q,blk:b}:null;}
 function fromRefs(title,refs){
   const items=[];
-  for(const r of refs){const m=r.match(/^([a-z0-9-]+)\.([swe])(\d+)(?:\.([0-3]{4}))?$/);if(!m)continue;
-    const t=BY[m[1]];if(!t)continue;
-    const q=m[2]==="s"?t.S.str[+m[3]]:m[2]==="w"?t.S.we[+m[3]]:t.S.exit[+m[3]];if(!q)continue;
-    const k=m[2]==="s"?"str":m[2]==="w"?"we":q.k,x={sl:m[1],k,src:m[2]+m[3],q,ref:r};
-    if(k==="str")x.perm=m[4]&&new Set(m[4]).size===4?m[4].split("").map(Number):[0,1,2,3];
+  for(const r of refs){const m=r.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4}))?$/);if(!m)continue;
+    const t=BY[m[1]];if(!t)continue;const it=itemOf(t,m[2],+m[3]);if(!it)continue;
+    const x={sl:m[1],k:it.k,src:m[2]+m[3],q:it.q,blk:it.blk,ref:r};
+    if(x.k==="str")x.perm=m[4]&&new Set(m[4]).size===4?m[4].split("").map(Number):[0,1,2,3];
     items.push(x);}
+  items.sort((a,b)=>KINDS.findIndex(o=>o.k===a.k)-KINDS.findIndex(o=>o.k===b.k));
   return items.length?{title:title||"Custom Test",items}:null;
 }
 
 /* ---------- rendering ---------- */
 const remap=(w,perm)=>w.replace(/\(([A-D])\)/g,(s,l)=>{const p=perm.indexOf(LET.indexOf(l));return p<0?s:`(${LET[p]})`;});
 const opts=x=>x.perm.map(j=>x.q.o[j]);
-const ansIdx=x=>x.k==="str"?x.perm.indexOf(x.q.a):x.q.a;
+const ansIdx=x=>x.k==="str"?x.perm.indexOf(x.q.a):x.k==="cls"?x.q.c:x.k==="we"?x.q.a:-1;
+const isPick=x=>!!KN[x.k].pick;
 const SV={
   strike:'<svg class="mark strike" viewBox="0 0 100 14" preserveAspectRatio="none"><path pathLength="1" d="M2 9 C 25 4, 55 11, 98 5"/></svg>',
   check:'<svg class="mark check" viewBox="0 0 30 30"><path pathLength="1" d="M5 16 L12 23 L27 5"/></svg>',
   x:'<svg class="mark xmark" viewBox="0 0 34 34"><path pathLength="1" d="M7 7 L27 27 M27 7 L7 27"/></svg>',
   ring:c=>`<svg class="mark ring ${c}" viewBox="0 0 100 50" preserveAspectRatio="none"><path pathLength="1" d="M30 6 C 70 0, 99 10, 97 27 C 95 46, 20 50, 5 33 C -5 18, 25 4, 58 5"/></svg>`
 };
-function srcLine(x){const t=BY[x.sl];return `<span class="src">From session ${t.n} · <a href="./${t.slug}.html">${esc(t.title)}</a>${x.k==="we"&&x.q.x?" · the error here is on another point":""}</span>`;}
+function srcLine(x){const t=BY[x.sl];return `<span class="src">From ${t.label} · <a href="${t.href}">${esc(t.title)}</a>${x.k==="we"&&x.q.x?" · the error here is on another point":""}</span>`;}
+function seeded(len,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const a=[...Array(len).keys()];
+  for(let i=len-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function tilesOf(x){const s=x.q.a[0],end=/[.?!]$/.test(s)?s.slice(-1):"",w=(end?s.slice(0,-1):s).split(" ");
+  if(!x.q.keep&&w[0]!=="I")w[0]=w[0].charAt(0).toLowerCase()+w[0].slice(1);
+  let o=seeded(w.length,x.ref||x.src),k=0;
+  while(w.length>2&&o.every((v,i)=>v===i)&&k<50)o=seeded(w.length,(x.ref||x.src)+"#"+(++k));
+  return {w:o.map(i=>w[i]),end};}
+function answerText(x){const q=x.q,r=ansIdx(x);
+  switch(x.k){
+    case "str":return `(${LET[r]}) ${opts(x)[r]}`;
+    case "we":return `(${LET[r]}) ${q.f?`should be “${q.f}”`:"should be deleted"}`;
+    case "cls":return `(${LET[r]}) ${x.blk.cols[r]}`;
+    case "fix":return `${esc(q.x)} → ${q.a[0]}`;
+    default:return q.a[0];}}
 function feedback(x,n){
   const a=st.a[n],shown=st.s[n];if(!a&&!shown)return "";
-  const q=x.q,r=ansIdx(x);
-  const what=x.k==="str"?`(${LET[r]}) ${opts(x)[r]}`:`(${LET[r]}) ${q.f?`should be “${q.f}”`:"should be deleted"}`;
-  const why=x.k==="str"?remap(q.w,x.perm):q.w;
+  const why=x.k==="str"?remap(x.q.w,x.perm):x.q.w;
   const cls=a?(a.ok?"ok":"no"):"mid",lead=a?(a.ok?"Correct!":"Not quite"):"Answer";
-  return `<div class="fb ${cls}"><span class="hd">${lead} — ${what}</span>${why}${srcLine(x)}</div>`;}
+  const alt=(x.k==="fix"||x.k==="uns"||x.k==="rew")&&x.q.a.length>1?`<span class="alt">Also correct: ${x.q.a.slice(1).join(" · ")}</span>`:"";
+  const self=!isPick(x)&&shown&&!a?`<span class="self"><button class="sm ok" data-self="${n}" data-ok="1">✓ Got it</button><button class="sm no" data-self="${n}" data-ok="0">✗ Missed it</button></span>`:"";
+  return `<div class="fb ${cls}"><span class="hd">${lead} — ${answerText(x)}</span>${why||""}${alt}${srcLine(x)}${self}</div>`;}
+function optButtons(O,n,r,a,done,good){
+  return O.map((o,j)=>{const isR=j===r,picked=a&&a.i===j;
+    const bub=`<span class="bub${picked?" fill":""}${isR&&done?(good?" goodring":a?" goodring":" keyring"):""}">${LET[j]}${picked&&!a.ok?SV.x:""}${isR&&good?SV.check:""}</span>`;
+    return `<button class="opt${picked&&!a.ok?" struck":""}" data-n="${n}" data-i="${j}"${done?" disabled":""}>${bub}<span class="ot${isR&&done?" hl":""}">${o}${picked&&!a.ok?SV.strike:""}</span></button>`;}).join("");}
+const popts=O=>`<div class="popts">${O.map((o,j)=>`<span><i></i>(${LET[j]}) ${o}</span>`).join("")}</div>`;
 function itemHTML(x,n,fresh,d,i){
   const a=st.a[n],shown=!!st.s[n],done=!!a||shown,r=ansIdx(x),good=a&&a.ok;
   const attrs=`class="q${fresh?" fresh":""}${i!=null?" anim":""}" id="q${n}" style="${d?`--d:${d}ms;`:""}${i!=null?`--i:${Math.min(i,24)}`:""}"`;
   const tab=`<button class="tab${done?" on":""}" data-show="${n}" aria-expanded="${done}">${done?"Hide answer":"Show answer"}</button>`;
-  if(x.k==="str"){const O=opts(x),q=x.q;
-    const one=(o,j)=>{const isR=j===r,picked=a&&a.i===j;
-      const bub=`<span class="bub${picked?" fill":""}${isR&&done?(good?" goodring":a?" goodring":" keyring"):""}">${LET[j]}${picked&&!a.ok?SV.x:""}${isR&&good?SV.check:""}</span>`;
-      return `<button class="opt${picked&&!a.ok?" struck":""}" data-n="${n}" data-i="${j}"${done?" disabled":""}>${bub}<span class="ot${isR&&done?" hl":""}">${o}${picked&&!a.ok?SV.strike:""}</span></button>`;};
-    const pen=done?`<span class="pen ${good?"okc":"bad"}${fresh==="fly"?" wait":""}">${O[r]}</span>`:"&nbsp;";
-    return `<div ${attrs}><div class="n">${n}</div><div class="stem">${q.s[0]}<span class="gap">${pen}</span>${q.s[1]?" "+q.s[1]:""}</div>
-    <div class="opts">${O.map(one).join("")}</div>
-    <div class="popts">${O.map((o,j)=>`<span><i></i>(${LET[j]}) ${o}</span>`).join("")}</div>${tab}${feedback(x,n)}</div>`;}
-  let li=0;const P=x.q.p;
+  const q=x.q,penCls=good?"okc":"bad";
+  const wrap=body=>`<div ${attrs}><div class="n">${n}</div>${body}${tab}${feedback(x,n)}</div>`;
+  if(x.k==="str"){const O=opts(x);
+    const pen=done?`<span class="pen ${penCls}${fresh==="fly"?" wait":""}">${O[r]}</span>`:"&nbsp;";
+    return wrap(`<div class="stem">${q.s[0]}<span class="gap">${pen}</span>${q.s[1]?" "+q.s[1]:""}</div>
+    <div class="opts">${optButtons(O,n,r,a,done,good)}</div>${popts(O)}`);}
+  if(x.k==="cls"){const O=x.blk.cols,t=/_{2,}/.test(q.t)?q.t.replace(/_{2,}/,`<span class="gap">&nbsp;</span>`):q.t;
+    return wrap(`<div class="stem">${t}</div><div class="opts">${optButtons(O,n,r,a,done,good)}</div>${popts(O)}`);}
+  if(x.k==="fix"){const k=q.t.indexOf(q.x);
+    const t=done&&k>=0?q.t.slice(0,k)+`<span class="wrongspan">${q.x}</span><span class="fixpen"> <span class="pen ${penCls}">${q.a[0]}</span></span>`+q.t.slice(k+q.x.length):q.t;
+    return wrap(`<div class="stem">${t}<span class="wline"></span></div>`);}
+  if(x.k==="gap"){const hint=q.h||(x.blk&&x.blk.title)||"";
+    const pen=done?`<span class="pen ${penCls}">${q.a[0]}</span>`:"&nbsp;";
+    return wrap(`<div class="stem">${q.s[0]}<span class="gap">${pen}</span>${q.s[1]||""}${hint?` <span class="hint">(${hint})</span>`:""}</div>`);}
+  if(x.k==="uns"){const T=tilesOf(x);
+    return wrap(`<div class="stem">${q.h?`<span class="hint">${q.h}</span>`:""}<div class="tiles">${T.w.map(w=>`<span class="tile">${esc(w)}</span>`).join("")}${T.end?`<span class="end">${T.end}</span>`:""}</div><span class="wline"></span></div>`);}
+  if(x.k==="rew"){
+    const body=Array.isArray(q.t)?`<div class="orig">${q.t.join(" ")}</div>${q.h?`<div class="cue"><span class="hint">${q.h}</span></div>`:""}<span class="wline"></span><span class="wline"></span>`
+      :`<div class="orig">${q.t}</div><div class="cue"><b>${q.cue} …</b></div><span class="wline"></span>`;
+    return wrap(`<div class="stem">${body}</div>`);}
+  let li=0;const P=q.p;
   const body=P.map(([t,u])=>{if(!u)return t;const j=li++,isR=j===r,picked=a&&a.i===j;
     let c=done?" locked":"",extra="";
     if(picked)c+=" pick";
-    if(isR&&done){c+=" hl";extra+=SV.ring(good?"g":"r")+`<span class="fix ${good?"g":"r"}">${x.q.f?esc(x.q.f):"delete"}</span>`;}
+    if(isR&&done){c+=" hl";extra+=SV.ring(good?"g":"r")+`<span class="fix ${good?"g":"r"}">${q.f?esc(q.f):"delete"}</span>`;}
     if(picked&&!a.ok)extra+=SV.strike;
     return `<span class="seg${c}" tabindex="0" data-n="${n}" data-i="${j}"><u>${t}</u><sub>${LET[j]}</sub>${extra}</span>`;}).join("");
-  return `<div ${attrs}><div class="n">${n}</div><div class="stem we">${body}${/[.?!]$/.test(P[P.length-1][0])?"":"."}</div>${tab}${feedback(x,n)}</div>`;
+  return wrap(`<div class="stem we">${body}${/[.?!]$/.test(P[P.length-1][0])?"":"."}</div>`);
 }
 const partOf=k=>T.items.map((x,i)=>({x,n:i+1})).filter(o=>o.x.k===k);
 const topicNames=()=>[...new Set(T.items.map(x=>x.sl))].map(s=>BY[s]).sort((a,b)=>a.n-b.n).map(t=>t.title);
@@ -676,7 +794,7 @@ const ICON={
 };
 function render(feed){
   if(!T){$("test").innerHTML=`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Choose your topics and the number of questions, then build the test.</div>`;$("key").innerHTML="";return;}
-  const S=partOf("str"),W=partOf("we"),rng=L=>L.length>1?`${L[0].n}–${L[L.length-1].n}`:`${L[0].n}`,names=topicNames();
+  const parts=KINDS.map(o=>({o,L:partOf(o.k)})).filter(p=>p.L.length),rng=L=>L.length>1?`${L[0].n}–${L[L.length-1].n}`:`${L[0].n}`,names=topicNames();
   $("printhead").textContent=`${T.title} · Grammar Practice · Name: ______________________  Date: __________`;
   let k=0;const I=()=>feed?k++:null;
   let h=`<div class="tools">
@@ -694,29 +812,28 @@ function render(feed){
   <article class="sheet" id="sheet">
     <div class="stampspot" id="stampspot"></div>
     <header class="mast${feed?" anim":""}" style="--i:${I()}"><div><p class="org">Grammar Practice · Phil Young’s English School</p><h2>${esc(T.title)}</h2>
-      <p class="meta">${T.items.length} questions${S.length&&W.length?` · Structure ${S.length} · Written Expression ${W.length}`:""}</p></div>
+      <p class="meta">${T.items.length} questions${parts.length>1?" · "+parts.map(p=>`${p.o.name} ${p.L.length}`).join(" · "):""}</p></div>
       <div class="blanks"><span>Name</span><span>Date</span></div></header>
     <p class="topics${feed?" anim":""}" style="--i:${I()}"><b>${names.length===1?"Topic":"Topics"}:</b> ${names.map(esc).join(" · ")}</p>`;
-  if(S.length)h+=`<section class="part"><h3${feed?` class="anim" style="--i:${I()}"`:""}>Part 1 · Structure<span>Questions ${rng(S)}</span></h3>
-    <p class="dir${feed?" anim":""}" style="--i:${I()}"><b>Directions:</b> Each sentence is incomplete. Choose the <b>one</b> word or phrase, (A), (B), (C) or (D), that best completes the sentence.</p>
-    ${S.map(o=>itemHTML(o.x,o.n,false,0,I())).join("")}</section>`;
-  if(W.length)h+=`<section class="part"><h3${feed?` class="anim" style="--i:${I()}"`:""}>Part ${S.length?2:1} · Written Expression<span>Questions ${rng(W)}</span></h3>
-    <p class="dir${feed?" anim":""}" style="--i:${I()}"><b>Directions:</b> Each sentence has four underlined words or phrases, marked (A), (B), (C) and (D). Identify the <b>one</b> that must be changed for the sentence to be correct.</p>
-    ${W.map(o=>itemHTML(o.x,o.n,false,0,I())).join("")}</section>`;
+  parts.forEach((p,pi)=>{h+=`<section class="part"><h3${feed?` class="anim" style="--i:${I()}"`:""}>Part ${pi+1} · ${p.o.name}<span>Questions ${rng(p.L)}</span></h3>
+    <p class="dir${feed?" anim":""}" style="--i:${I()}"><b>Directions:</b> ${DIR[p.o.k]}</p>
+    ${p.L.map(o=>itemHTML(o.x,o.n,false,0,I())).join("")}</section>`;});
   h+=`</article></div>`;
   $("test").innerHTML=h;
   if(feed&&!reduced)setTimeout(()=>{const t=$("tray");if(t)t.classList.remove("feeding");document.querySelectorAll("#sheet .anim").forEach(e=>e.classList.remove("anim"));},2600);
-  buildKey(S,W,names);
+  buildKey(parts,names);
   update(true);
 }
 function repaint(n,mode,d){const el=$("q"+n);if(el)el.outerHTML=itemHTML(T.items[n-1],n,mode||"fresh",d);update();}
-function buildKey(S,W,names){
-  const L=o=>{const x=o.x,r=ansIdx(x),t=BY[x.sl];
-    const a=x.k==="str"?`(${LET[r]}) ${opts(x)[r]}`:`(${LET[r]}) ${x.q.p.filter(s=>s[1])[r][0]} → <b>${x.q.f||"delete it"}</b>`;
-    return `<p><b>${o.n}.</b> ${a} — ${x.k==="str"?remap(x.q.w,x.perm):x.q.w} <span class="t">[${esc(t.title)}]</span></p>`;};
+function buildKey(parts,names){
+  const L=o=>{const x=o.x,r=ansIdx(x),t=BY[x.sl];let a;
+    if(x.k==="we")a=`(${LET[r]}) ${x.q.p.filter(s=>s[1])[r][0]} → <b>${x.q.f||"delete it"}</b>`;
+    else if(isPick(x))a=answerText(x);
+    else a=`<b>${answerText(x)}</b>${x.q.a.length>1&&x.k!=="gap"?` <span class="t">(also: ${x.q.a.slice(1).join(" · ")})</span>`:""}`;
+    return `<p><b>${o.n}.</b> ${a} — ${x.k==="str"?remap(x.q.w,x.perm):(x.q.w||"")} <span class="t">[${esc(t.title)}]</span></p>`;};
   $("key").innerHTML=`<h2>Answer key · ${esc(T.title)}</h2><p class="t">${names.map(esc).join(" · ")}</p>
-    <div class="grid">${T.items.map((x,i)=>`<span><b>${i+1}</b> ${LET[ansIdx(x)]}</span>`).join("")}</div>
-    ${S.length?`<h3>Structure</h3>`+S.map(L).join(""):""}${W.length?`<h3>Written Expression</h3>`+W.map(L).join(""):""}`;
+    <div class="grid">${T.items.map((x,i)=>`<span><b>${i+1}</b> ${isPick(x)?LET[ansIdx(x)]:"✎"}</span>`).join("")}</div>
+    ${parts.map(p=>`<h3>${p.o.name}</h3>`+p.L.map(L).join("")).join("")}`;
 }
 let prevCls={};
 function update(silent){
@@ -740,7 +857,7 @@ function stampLanded(pct){SFX.stamp();const s=document.querySelector(".stamp");i
 
 /* ---------- answering ---------- */
 function answer(n,i){const x=T.items[n-1],r=ansIdx(x),ok=i===r;
-  const srcEl=document.querySelector(`#q${n} [data-i="${r}"] ${x.k==="str"?".ot":"u"}`),from=srcEl&&srcEl.getBoundingClientRect();
+  const srcEl=document.querySelector(`#q${n} [data-i="${r}"] ${x.k==="we"?"u":".ot"}`),from=srcEl&&srcEl.getBoundingClientRect();
   const pickEl=document.querySelector(`#q${n} [data-i="${i}"]`),[px,py]=pickEl?mid(pickEl.getBoundingClientRect()):[0,0];
   st.a[n]={i,ok};delete st.s[n];save();
   SFX.pencil();repaint(n,x.k==="str"?"fly":"fresh");
@@ -763,7 +880,7 @@ function fly(from,to,cls){if(!to)return;
     const [x,y]=mid(to.getBoundingClientRect());emit(7,x,y+10,{kind:"puff",colors:["rgba(60,50,70,.18)"],speed:1.6,g:0,size:5,decay:.04,spread:Math.PI,angle:-Math.PI/2});};}
 function toggleShow(n){const x=T.items[n-1];
   if(st.a[n]||st.s[n]){delete st.a[n];delete st.s[n];save();SFX.flick();repaint(n,"none");return;}
-  const r=ansIdx(x),srcEl=document.querySelector(`#q${n} [data-i="${r}"] ${x.k==="str"?".ot":"u"}`),from=srcEl&&srcEl.getBoundingClientRect();
+  const r=ansIdx(x),srcEl=r<0?null:document.querySelector(`#q${n} [data-i="${r}"] ${x.k==="we"?"u":".ot"}`),from=srcEl&&srcEl.getBoundingClientRect();
   st.s[n]=1;save();SFX.flick();repaint(n,x.k==="str"?"fly":"fresh");
   if(x.k==="str")fly(from,$("q"+n).querySelector(".gap .pen"),"bad");}
 
@@ -783,6 +900,8 @@ document.addEventListener("click",e=>{
     setTimeout(()=>$("test").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}),60);return;}
   const o=t.closest(".opt[data-n]");if(o&&!o.disabled){answer(+o.dataset.n,+o.dataset.i);return;}
   const sg=t.closest(".seg");if(sg&&!sg.classList.contains("locked")){answer(+sg.dataset.n,+sg.dataset.i);return;}
+  const sf=t.closest("[data-self]");if(sf){const n=+sf.dataset.self,ok=sf.dataset.ok==="1";st.a[n]={i:-1,ok};delete st.s[n];save();
+    (ok?SFX.right:SFX.wrong)();repaint(n,"none");return;}
   const sh=t.closest("[data-show]");if(sh){toggleShow(+sh.dataset.show);return;}
   if(t.closest("#revall")){let k=0;T.items.forEach((x,i)=>{const n=i+1;if(st.a[n]||st.s[n])return;st.s[n]=1;repaint(n,"fresh",reduced?0:Math.min(k++,30)*60);});
     save();SFX.flick();return;}
@@ -814,7 +933,7 @@ drawSound();
 /* ---------- start ---------- */
 loadTopics().then(missing=>{
   const saved=loadSaved();
-  if(saved){$("title").value=saved.title||"";if(saved.types)types=saved.types;if(saved.count)$("count").value=saved.count;
+  if(saved){$("title").value=saved.title||"";if(saved.types)types=Object.assign({},DEF_TYPES,saved.types);if(saved.count)$("count").value=saved.count;
     (saved.sel||[]).forEach(s=>{if(BY[s])sel.add(s);});}
   drawTopics();
   const hp=new URLSearchParams(location.hash.slice(1));

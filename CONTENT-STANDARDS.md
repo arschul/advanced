@@ -17,8 +17,9 @@ template, design system, data shape and registration steps.
 | Family | Location | Design system | Data lives in |
 |---|---|---|---|
 | Hub | `index.html` | Spectral + Work Sans, teal | hand-written cards |
-| TOEFL Error Correction sheet | `toefl/<slug>.html` | Fraunces + DM Sans, violet + gold | inline `A`, `B`, `C` arrays |
-| TOEFL section index / Quiz Builder | `toefl/index.html`, `toefl/quiz.html` | Fraunces + DM Sans | rows / `FAM` (copied from sheets) |
+| Grammar Practice session | `grammar/<slug>.html` | Fraunces + DM Sans (shared engine) | `GP:data` block (see `grammar/README.md`) |
+| Error-correction sheet (part of Grammar Practice) | `toefl/<slug>.html` | Fraunces + DM Sans, violet + gold | inline `A`, `B`, `C` arrays |
+| Grammar Practice index / test builder | `grammar/index.html`, `grammar/test.html` | Fraunces + DM Sans | index rows; the builder reads every session and sheet live |
 | C1 Vocabulary theme | `vocab/data/<slug>.js` | Fraunces + DM Sans (shell) | external data file |
 | Project Lab project | `projects-data.js` | — (shared catalog) | `ADVANCED_PROJECTS` |
 | Advanced 3 set | `adv3.html` | own (Bricolage Grotesque + Newsreader) | `DATA.push({...})` |
@@ -43,6 +44,9 @@ project or set — never as a parallel one-off page.
   external stylesheet. External data files only where there is precedent: per-theme data
   (`vocab/data/`) and catalogs shared with another app (`projects-data.js`).
 - A new section gets its own folder with an `index.html`.
+- A page that moves or retires leaves a redirect stub at its old path: under 2 KB, with
+  `<meta http-equiv="refresh">` and `location.replace`. `check_content.py` and `hubgen.py`
+  recognize stubs and skip them; remove the page's catalog item.
 
 ### `<head>` order
 ```html
@@ -64,7 +68,8 @@ project or set — never as a parallel one-off page.
 ### Title
 - Format: `Page Name · Parent` with a middle dot.
   - Root-level page: `Project Lab · Advanced Hub`
-  - Section leaf: `Word Form · TOEFL Error Correction`
+  - Section leaf: `Word Form · Grammar Practice`
+  - Error-correction sheet: `Word Form: Error Correction · Grammar Practice`
 - No em dashes, en dashes or other hub names (`GrammarHub`) in `<title>`.
 
 ### Theme
@@ -144,11 +149,15 @@ project or set — never as a parallel one-off page.
 
 ## 3. Recipes by family
 
-### 3.1 New TOEFL Error Correction sheet
-Copy the most recent sheet (`toefl/verb-forms.html`) and keep its structure exactly.
+### 3.1 New error-correction sheet
+Error-correction sheets belong to Grammar Practice. They stay in `toefl/` so their URLs
+and saved progress keep working. Copy the most recent sheet (`toefl/verb-forms.html`)
+and keep its structure exactly.
 
 Page content:
-- Eyebrow: `Phil Young’s English School · Sheet N of M`
+- Back link `../grammar/index.html` · `← Grammar Practice`; footer names the Grammar
+  Practice section.
+- Eyebrow: `Phil Young’s English School · Error correction · Sheet N of M`
 - `<h1>` with one word in `<span class="accent">`, then a lede.
 - Actions: **Print worksheet** · **Print answer key** · **Start over**.
 - `<h2>The twelve patterns</h2>` — exactly 12 `<details class="pat">`, each with an `.ex.no`
@@ -172,16 +181,16 @@ Data shapes:
 
 Registration:
 1. Renumber `Sheet N of M` in **every** sheet.
-2. Add a row to `toefl/index.html` (its `<h3>` becomes the family name in the Quiz
-   Builder) and update the exercise totals there and on the hub card (currently 11 / 330).
-3. `python3 tools/sync_quiz.py` — rebuilds the Quiz Builder bank from the sheets.
-4. Catalog item `toefl-<slug>` (see §4). Storage key `toefl-<slug>-v2` for consistency
-   within the section.
-5. `python3 tools/check_balance.py` must pass (it finds sheets on its own).
+2. Add a row to the **Error correction** block of `grammar/index.html`
+   (`href="../toefl/<slug>.html"`, number `E<n>`). The test builder picks the sheet up from
+   that row and reads its `A`, `B`, `C` arrays live: Set A joins Structure, Set B joins
+   Written Expression, Set C becomes *Correct the sentence*. Update the totals in the index
+   header and on the hub card (currently 30 sessions · 11 sheets · 3,330 items).
+3. Catalog item `toefl-<slug>`, title `Grammar Practice — Error Correction: <Name>`,
+   `section: "grammar"` (see §4). Storage key `toefl-<slug>-v2` for consistency.
+4. `python3 tools/check_balance.py` must pass (it finds sheets on its own).
 
-The sheet also needs `const PAT=[""…]` — the twelve short pattern labels the Quiz Builder
-shows. Any later edit to a sheet's exercises means running `sync_quiz.py` again;
-`sync_quiz.py --check` fails if the bank is stale.
+The sheet also keeps `const PAT=[""…]`, the twelve short pattern labels.
 
 ### 3.2 New C1 Vocabulary theme (or new items)
 File `vocab/data/<slug>.js`:
@@ -240,7 +249,7 @@ These are single-file apps; copy an existing entry and keep its shape.
 ### 3.5 New standalone page or section
 - Root-level page: Advanced Hub design system (Spectral + Work Sans, teal tokens copied
   from `index.html`).
-- New section: Fraunces + DM Sans system copied from `toefl/index.html`, with its own
+- New section: Fraunces + DM Sans system copied from `grammar/index.html`, with its own
   `index.html` listing rows or cards.
 - Add a card to `index.html` under **Courses**, **Tools** or **Resources** by copying an
   existing `course-card` (or `mini-card` for Resources): icon, three chips, `<h3>`, one-
@@ -312,8 +321,9 @@ Add an item to `arschul.github.io/data/catalog.json`:
 In this repo (all need `node` on PATH):
 ```
 python3 tools/check_content.py      # titles, theme, leaf region, dialogs, fonts, data schemas
-python3 tools/check_balance.py      # answer positions: TOEFL sheets + TOEFL ITP
-python3 tools/sync_quiz.py --check  # Quiz Builder bank matches the sheets
+python3 tools/check_balance.py      # answer positions: error-correction sheets + TOEFL ITP
+python3 tools/check_grammar.py      # Grammar Practice sessions: counts, balance, error positions
+python3 tools/sync_grammar.py --check  # session pages match tools/grammar_engine.html
 python3 tools/check_ielts.py        # IELTS Listening: numbering, anchors, word limits, balance
 ```
 Then:

@@ -1,0 +1,48 @@
+{
+ "./.git/hooks/push-to-checkout.sample": [
+  {
+   "word": "behaviour",
+   "line": 16,
+   "pos": 707,
+   "ctx": "hook is to be used to override the default # behaviour; however the code below reimplements the def",
+   "contrast": false,
+   "repo": ".git"
+  },
+  {
+   "word": "behaviour",
+   "line": 16,
+   "pos": 766,
+   "ctx": "ever the code below reimplements the default behaviour # as a starting point for convenient modific",
+   "contrast": false,
+   "repo": ".git"
+  },
+  {
+   "word": "behaviour",
+   "line": 42,
+   "pos": 1799,
+   "ctx": "ion to shell of the C code # for the default behaviour for git's push-to-checkout hook defined in #",
+   "contrast": false,
+   "repo": ".git"
+  }
+ ],
+ "./ielts/data/test-1.js": [
+  {
+   "word": "plough",
+   "line": 331,
+   "pos": 24628,
+   "ctx": ": [\"ponds\", \"pond\"], 34: [\"plow\", \"plough\"], 35: [\"melting\"], 36: ",
+   "contrast": false,
+   "repo": "ielts"
+  }
+ ],
+ "./vocab/data/crime.js": [
+  {
+   "word": "offence",
+   "line": 14,
+   "pos": 613,
+   "ctx": ": \"American spelling; British English writes offence.\", pitfall: \"False friend: Portuguese ",
+   "contrast": true,
+   "repo": "vocab"
+  }
+ ]
+}
