@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!-- HUBGEN:leaf start -->
+<script>(function(){try{var k="arschul:theme",v=localStorage.getItem(k);
+if(!v){var o=["hub-theme","theme","gh-theme","adv-theme","reviews-theme","worksheets-theme",
+"vocab-theme","toefl-theme","stc-theme","wheelquest-theme","wba-theme","airtight-theme","efl-reader-theme"];
+for(var i=0;i<o.length;i++){var x=localStorage.getItem(o[i]);if(x==="light"||x==="dark"){v=x;break;}}
+v=v||"dark";localStorage.setItem(k,v);}
+var m=(v==="system")?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;
+document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<script defer src="https://arschul.github.io/assets/leaf.v1.js"></script>
+<!-- HUBGEN:leaf end -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEFL Arena · Advanced Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141A26;--surface:#1C2433;--surface2:#253046;--text:#EEF0F4;--muted:#A3AAB8;--border:#2E3A50;--radius:20px;
+  --ink:#F2EDE2;--ink-text:#141A26;--dim:#7D8596;
+  --ok:#3BA59D;--ok-soft:rgba(59,165,157,.2);--ok-text:#8ADAD2;
+  --warn:#E0A65A;--warn-soft:rgba(224,166,90,.16);--warn-text:#F0C487;
+  --chip:#2A3449;
+}
+:root[data-theme="light"]{
+  --bg:#F7F3EA;--surface:#FFFDF8;--surface2:#EEE7D7;--text:#1D2433;--muted:#5B6272;--border:#E3DCCB;
+  --ink:#1D2433;--ink-text:#F7F3EA;--dim:#6B7180;
+  --ok:#1F7A74;--ok-soft:#DCEFEA;--ok-text:#135E59;
+  --warn:#C98A3A;--warn-soft:#FBEBD9;--warn-text:#8A5A17;
+  --chip:#F7F3EA;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:'Figtree',sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.serif{font-family:'Literata',serif}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:22px 40px 18px;flex:1;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:inherit}
+.sub{font-size:15px;color:var(--muted)}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.top .tools{display:flex;gap:8px}
+.phases{margin-left:auto;display:flex;gap:4px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.phases span{padding:6px 12px;border-radius:999px;color:var(--muted)}
+.phases span.on{background:var(--ink);color:var(--ink-text)}
+.phases span.done{color:var(--text)}
+.timer{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:6px 8px 6px 12px}
+.timer b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:62px}
+.timer.low b{color:var(--warn-text)}
+.timer.out b{color:var(--muted)}
+.tbtn{border:1px solid var(--border);background:var(--chip);border-radius:9px;padding:5px 9px;font-size:13px;font-weight:700}
+.iconbtn{border:1.5px solid var(--border);background:var(--surface);border-radius:12px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:24px}
+.stage{flex:1;display:flex;flex-direction:column;gap:20px;padding:28px 38px 26px;min-height:340px}
+.meta{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--muted)}
+.tag{background:var(--surface2);color:var(--text);padding:4px 12px;border-radius:8px}
+.stem{font-family:'Literata',serif;font-size:clamp(26px,2.7vw,38px);line-height:1.42;font-weight:500;letter-spacing:-.3px}
+.gap{display:inline-block;min-width:4.5em;border-bottom:3px solid currentColor;text-align:center;line-height:1.1;margin:0 .15em}
+.gap.fill{border-bottom-color:var(--ok);color:var(--ok-text);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:auto}
+.opt{display:flex;align-items:center;gap:16px;background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:12px 18px;font-size:clamp(20px,1.9vw,26px);text-align:left}
+.disc{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--ink-text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:21px}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.opt.right .disc{background:#fff;color:var(--ok)}
+.opt.tempt{background:var(--warn-soft);border:2px dashed var(--warn)}
+.opt.tempt .disc{background:transparent;border:2px solid var(--warn);color:var(--warn-text)}
+.opt.dim{color:var(--dim)}
+.opt.dim .disc{background:transparent;border:2px solid var(--border);color:var(--dim)}
+.opt .note{margin-left:auto;font-size:13px;font-weight:700;color:var(--warn-text)}
+.we{line-height:2.6}
+.seg{position:relative;display:inline-block;line-height:1.3;padding:0 2px;border-radius:6px}
+.seg u{text-decoration-thickness:3px;text-underline-offset:6px}
+.seg sub{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--ink-text);font-family:'Figtree',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.seg.right{background:var(--ok-soft)}
+.seg.right sub{background:var(--ok);color:#fff}
+.seg.tempt{background:var(--warn-soft)}
+.seg.tempt sub{background:transparent;border:2px solid var(--warn);color:var(--warn-text)}
+.seg .fix{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;font-family:'Figtree',sans-serif;font-size:.62em;font-weight:800;color:var(--ok-text);background:var(--surface);padding:0 6px;border-radius:6px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.why div{background:var(--ok-soft);border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.45}
+.why div.w2{background:var(--warn-soft)}
+.why b{display:block;font-size:14px;font-weight:800;margin-bottom:4px;color:var(--ok-text)}
+.why div.w2 b{color:var(--warn-text)}
+.strip{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.team{flex:1 1 200px;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:12px 16px}
+.team.active{border:2.5px solid var(--ink)}
+.trow{display:flex;align-items:center;gap:12px}
+.tname{font-weight:700;font-size:17px;line-height:1.2}
+.tsub{font-size:13px;color:var(--muted)}
+.tscore{margin-left:auto;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.gain{font-size:18px;font-weight:800;color:var(--ok-text)}
+.gain.zero{color:var(--dim)}
+.gain.neg{color:var(--warn-text)}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini button{min-width:40px;height:40px;border-radius:11px;border:1.5px solid var(--border);background:var(--chip);font-weight:800;font-size:16px;padding:0 10px}
+.mini button[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.mini .lbl{font-size:12px;font-weight:700;color:var(--muted);align-self:center;margin-right:2px}
+.adj{display:flex;gap:4px;margin-left:6px}
+.adj button{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--chip);font-size:14px;font-weight:800;line-height:1}
+.hint{flex:1.25 1 240px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--ink);color:var(--ink-text);border-radius:18px;padding:12px 18px}
+.hint small{font-size:13px;font-weight:600;opacity:.8}
+.hint span{font-size:16px;font-weight:600;line-height:1.35}
+.next{border:none;background:var(--ink);color:var(--ink-text);border-radius:14px;padding:14px 24px;font-size:18px;font-weight:800}
+.next.alt{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .sp{flex:1}
+/* setup */
+h1{font-family:'Literata',serif;font-size:44px;font-weight:600;letter-spacing:-.6px;line-height:1.15}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.setup{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.col-l{flex:0 1 400px;display:flex;flex-direction:column;gap:14px;min-width:300px}
+.col-r{flex:1 1 560px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.box{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.box h2{font-size:15px;font-weight:700}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--border);background:var(--chip);font-size:26px}
+.stepper b{font-size:44px;font-weight:800;width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--chip);font-size:14px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.tline{display:flex;align-items:center;gap:12px}
+.tline input{flex:1;min-width:0;font-size:19px;font-weight:700;background:transparent;border:none;border-bottom:1.5px dashed var(--border);padding:4px 2px}
+.formats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.fmt{text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fmt[aria-pressed="true"]{border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.fmt b{font-size:18px;font-weight:800}
+.fmt span{font-size:14px;line-height:1.45;color:var(--muted)}
+.fmt i{font-style:normal;font-size:12px;font-weight:700;color:var(--ok-text)}
+.topics{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;padding-right:4px}
+.tgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tgroup .gname{font-size:13px;font-weight:700;color:var(--muted);width:100%;display:flex;gap:8px;align-items:center}
+.tgroup .gname button{border:none;background:none;font-size:12px;color:var(--muted);text-decoration:underline}
+.tchip{padding:5px 10px;border-radius:999px;border:1.5px solid var(--border);background:var(--chip);font-size:13px;font-weight:600}
+.tchip[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok-text)}
+.status{font-size:14px;color:var(--warn-text);font-weight:600}
+.muted{color:var(--muted)}
+/* court */
+.court{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1}
+.case{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.case.live{border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.case.right{border-color:var(--ok);background:var(--ok-soft)}
+.case .word{font-family:'Literata',serif;font-size:26px;font-weight:600;line-height:1.25}
+.case .who{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-top:auto}
+.case .verdict{font-size:14px;font-weight:700;color:var(--muted)}
+.case .clock{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+/* end */
+.end{display:flex;gap:20px;flex-wrap:wrap;flex:1}
+.end .scores{flex:1 1 560px;padding:26px 30px;display:flex;flex-direction:column;gap:20px}
+.srow{display:flex;align-items:center;gap:16px}
+.srow .nm{width:120px;font-size:22px;font-weight:700}
+.srow .track{flex:1;height:34px;background:var(--surface2);border-radius:10px;overflow:hidden}
+.srow .track i{display:block;height:100%;border-radius:10px;width:0;transition:width 1s cubic-bezier(.3,.8,.3,1)}
+.srow .pts{width:70px;text-align:right;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.shout{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+.shout div{flex:1 1 220px;background:var(--bg);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.shout small{font-size:13px;font-weight:800;color:var(--muted)}
+.shout span{font-size:17px;font-weight:600;line-height:1.4}
+.end .side{flex:0 1 380px;display:flex;flex-direction:column;gap:14px;min-width:300px}
+.big{background:var(--ink);color:var(--ink-text);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.big small{font-size:14px;font-weight:600;opacity:.8}
+.big b{font-size:48px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.big span{font-size:15px;line-height:1.45;opacity:.9}
+.review{display:flex;flex-direction:column;gap:8px}
+.review b.h{font-size:14px;font-weight:800;color:var(--warn-text)}
+.review a{color:var(--text)}
+.loading{padding:60px;text-align:center;color:var(--muted);font-size:18px}
+footer{padding:18px 24px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.rise{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.print{display:none}
+@media(max-width:900px){.wrap{padding:16px}.court{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:12mm}
+  :root,:root[data-theme]{--bg:#fff;--text:#000}
+  body{background:#fff;color:#000}
+  .wrap,footer{display:none!important}
+  body.p-cards #print-cards,body.p-sheet #print-sheet{display:block}
+  .cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:262mm;border:1px dashed #999}
+  .cards div{display:flex;align-items:center;justify-content:center;font:800 190pt 'Figtree',sans-serif;border:1px dashed #999}
+  .sheet h3{font:700 15pt 'Figtree',sans-serif;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:10px}
+  .sheet .line{display:flex;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid #ccc;font:12pt 'Figtree',sans-serif;break-inside:avoid}
+  .sheet .line b{width:26px}
+  .sheet .line i{display:inline-flex;width:24px;height:24px;border:1.2px solid #000;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:10pt}
+  .sheet .line em{flex:1;border-bottom:1px solid #000;height:18px;font-style:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">Loading the question bank…</div></div>
+<footer>Part of <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
+<div class="print" id="print-cards"></div>
+<div class="print" id="print-sheet"></div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const LET="ABCD";
+const KEY="adv:arena:state";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------------------------------------------------------- teams */
+const TEAM_DEF=[
+  {name:"Coral",color:"#C8553D",shape:"square"},
+  {name:"Teal",color:"#1F7A74",shape:"circle"},
+  {name:"Saffron",color:"#B7860B",shape:"triangle"},
+  {name:"Indigo",color:"#4255C4",shape:"diamond"}];
+function token(i,s){const t=TEAM_DEF[i],c=t.color;s=s||34;
+  const p=t.shape==="circle"?`<circle cx="20" cy="20" r="18" fill="${c}"/>`
+    :t.shape==="triangle"?`<path d="M20 2 L38 36 L2 36 Z" fill="${c}"/>`
+    :t.shape==="diamond"?`<path d="M20 1 L39 20 L20 39 L1 20 Z" fill="${c}"/>`
+    :`<rect x="2" y="2" width="36" height="36" rx="10" fill="${c}"/>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true" style="flex:none">${p}</svg>`;}
+function splits(n){
+  const out=[],add=(t,label)=>{if(t>=2&&t<=4&&!out.some(o=>o.t===t))out.push({t,label});};
+  const sizes=t=>{const b=Math.floor(n/t),r=n%t;return r?`${t} teams of ${b}–${b+1}`:`${t} teams of ${b}`;};
+  if(n<=6){const t=Math.min(4,Math.floor(n/2));add(t,n%2?`${t} pairs + 1`:`${t} pairs`);}
+  const rec=n<=6?Math.min(4,Math.floor(n/2)):n<=12?3:4;
+  add(rec,sizes(rec));[2,3,4].forEach(t=>{if(n/t>=2)add(t,sizes(t));});
+  return {list:out.sort((a,b)=>a.t-b.t),rec};}
+
+/* ---------------------------------------------------------------- formats */
+const FORMATS={
+  vote:{name:"Vote, discuss, vote again",blurb:"Everyone votes with A–D cards, teams argue for a minute, then vote again.",kinds:["str","we"],tag:"Recommended first",
+        phases:["Think","Vote","Discuss","Vote again","Reveal"]},
+  two:{name:"Two-stage test",blurb:"The questions alone on paper first, then the same ones again as a team.",kinds:["str","we"],
+        phases:["Alone","As a team","Review"]},
+  court:{name:"Trap Court",blurb:"Options are dealt at random. Each team argues whether theirs is wrong, then the room rules.",kinds:["str"],
+        phases:["Deal","Cases","Open case","Reveal"]},
+  relay:{name:"Written Expression Relay",blurb:"Each student owns one underlined part and defends or condemns it. The team commits.",kinds:["we"],
+        phases:["Think","Commit","Reveal"]},
+  bet:{name:"Confidence bet",blurb:"Bet 1–3 points per answer. A 1-point bet is safe; a wrong 3-point bet costs 2.",kinds:["str","we"],
+        phases:["Think","Bet","Reveal"]},
+  sprint:{name:"Pacing sprint",blurb:"Real ITP pace: about 37 seconds a question, clock on screen. Answers reviewed at the end.",kinds:["str","we"],
+        phases:["Sprint","Review"]}};
+const TIME={think:30,discuss:60,court:30,alone:45,team:60,sprint:37,commit:45};
+
+/* ---------------------------------------------------------------- bank (read live from Grammar Practice) */
+const GIDX=new URL("../grammar/index.html",location.href).href;
+const MARK=["<!-- GP:data "+"start -->","<!-- GP:data "+"end -->"];
+let TOPICS=[];const BY={};
+function grabArr(s,name){const i=s.indexOf("const "+name+"=[");if(i<0)return null;
+  const k=s.indexOf("[",i);let d=0,q=null;
+  for(let j=k;j<s.length;j++){const c=s[j];
+    if(q){if(c==="\\"){j++;continue;}if(c===q)q=null;continue;}
+    if(c==='"'||c==="'"||c==="`"){q=c;continue;}
+    if(c==="[")d++;else if(c==="]"&&--d===0)return new Function("return "+s.slice(k,j+1))();}
+  return null;}
+async function loadBank(){
+  const html=await (await fetch(GIDX,{cache:"no-cache"})).text();
+  const doc=new DOMParser().parseFromString(html,"text/html"),list=[];
+  doc.querySelectorAll(".theme-block").forEach(b=>{
+    const theme=((b.querySelector(".class-title")||{}).textContent||"").trim();
+    b.querySelectorAll("a.row").forEach(a=>{
+      const href=a.getAttribute("href")||"",title=a.querySelector("h3").textContent.trim();
+      let m=href.match(/^\.\/([a-z0-9-]+)\.html$/);
+      if(m){if(m[1]!=="test")list.push({slug:m[1],kind:"gp",url:new URL(href,GIDX).href,title,theme});return;}
+      m=href.match(/^\.\.\/toefl\/([a-z0-9-]+)\.html$/);
+      if(m)list.push({slug:"ec-"+m[1],kind:"ec",url:new URL(href,GIDX).href,title,theme});});});
+  const got=await Promise.all(list.map(async t=>{
+    try{const s=await (await fetch(t.url)).text(),P={str:[],we:[]};t.pool=P;
+      if(t.kind==="gp"){const i=s.indexOf(MARK[0]),j=s.indexOf(MARK[1]);if(i<0||j<0)return null;
+        t.S=new Function(s.slice(i+MARK[0].length,j).replace(/<\/?script>/g,"")+"\n;return S;")();
+        t.S.str.forEach((q,i)=>P.str.push({src:"s"+i,q}));t.S.we.forEach((q,i)=>P.we.push({src:"w"+i,q}));
+        t.S.exit.forEach((q,i)=>{if(P[q.k])P[q.k].push({src:"e"+i,q});});}
+      else{const A=grabArr(s,"A"),B=grabArr(s,"B");if(!A||!B)return null;t.E={A,B};
+        A.forEach((q,i)=>P.str.push({src:"a"+i,q}));B.forEach((q,i)=>P.we.push({src:"b"+i,q}));}
+      return t;}catch(e){return null;}}));
+  TOPICS=got.filter(Boolean);TOPICS.forEach(t=>BY[t.slug]=t);
+}
+function itemOf(ref){const m=ref.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4}))?$/);if(!m)return null;
+  const t=BY[m[1]];if(!t)return null;const c=m[2],i=+m[3];let q=null,k=null;
+  if(t.kind==="ec"){if(c==="a"){q=t.E.A[i];k="str";}else if(c==="b"){q=t.E.B[i];k="we";}}
+  else if(c==="s"){q=t.S.str[i];k="str";}else if(c==="w"){q=t.S.we[i];k="we";}
+  else if(c==="e"){q=t.S.exit[i];k=q&&q.k;}
+  if(!q||!k)return null;
+  const x={ref,sl:m[1],k,q};
+  if(k==="str")x.perm=m[4]&&new Set(m[4]).size===4?m[4].split("").map(Number):[0,1,2,3];
+  return x;}
+const opts=x=>x.perm.map(j=>x.q.o[j]);
+const ansIdx=x=>x.k==="str"?x.perm.indexOf(x.q.a):x.q.a;
+const remap=(w,perm)=>String(w||"").replace(/\(([A-D])\)/g,(s,l)=>{const p=perm.indexOf(LET.indexOf(l));return p<0?s:`(${LET[p]})`;});
+const why=x=>x.k==="str"?remap(x.q.w,x.perm):(x.q.w||"");
+
+/* ---------------------------------------------------------------- drawing a round */
+function letterSeq(m){
+  for(let tries=0;tries<200;tries++){
+    const left=[0,1,2,3].map(()=>Math.floor(m/4));shuffle([0,1,2,3]).slice(0,m%4).forEach(i=>left[i]++);
+    const out=[];let ok=true;
+    for(let k=0;k<m;k++){const ban=k>=2&&out[k-1]===out[k-2]?out[k-1]:-1;
+      const c=[0,1,2,3].filter(i=>left[i]>0&&i!==ban);if(!c.length){ok=false;break;}
+      const p=c[rnd(c.length)];out.push(p);left[p]--;}
+    if(ok)return out;}
+  return Array.from({length:m},(_,i)=>i%4);}
+function poolOf(kind,slugs,used){const out=[];slugs.forEach(s=>BY[s]&&BY[s].pool[kind].forEach(p=>{const r=s+"."+p.src;if(!used.has(r))out.push({sl:s,src:p.src,q:p.q});}));return out;}
+function avail(kinds,slugs){return kinds.reduce((n,k)=>n+poolOf(k,slugs,new Set()).length,0);}
+function drawRound(){
+  const f=FORMATS[G.format],chosen=G.topics.filter(s=>BY[s]),slugs=chosen.length?chosen:TOPICS.map(t=>t.slug),used=new Set(G.used||[]),n=G.count;
+  let kinds=f.kinds.filter(k=>poolOf(k,slugs,used).length);
+  if(!kinds.length){if(!used.size)return [];G.used=[];return drawRound();}
+  const quota={};kinds.forEach((k,i)=>quota[k]=Math.floor(n/kinds.length)+(i<n%kinds.length?1:0));
+  let items=[];
+  kinds.forEach(k=>{
+    let pool=shuffle(poolOf(k,slugs,used));
+    // spread across topics: round-robin by topic
+    const byT={};pool.forEach(p=>(byT[p.sl]=byT[p.sl]||[]).push(p));
+    const order=[];let left=true;while(left){left=false;Object.values(byT).forEach(L=>{if(L.length){order.push(L.shift());left=true;}});}
+    let pick=order.slice(0,quota[k]);
+    if(k==="we"){ // balance A–D by choosing among the spread
+      const need=[0,1,2,3].map(()=>Math.ceil(quota[k]/4)),chosen=[];
+      for(const p of order){if(chosen.length>=quota[k])break;if(need[p.q.a]>0){chosen.push(p);need[p.q.a]--;}}
+      for(const p of order){if(chosen.length>=quota[k])break;if(!chosen.includes(p))chosen.push(p);}
+      pick=chosen;}
+    pick.forEach(p=>items.push({sl:p.sl,src:p.src,q:p.q,k}));});
+  items=shuffle(items);
+  const strs=items.filter(x=>x.k==="str"),seq=letterSeq(strs.length);
+  strs.forEach((x,i)=>{const others=shuffle([0,1,2,3].filter(j=>j!==x.q.a)),perm=[];let o=0;
+    for(let p=0;p<4;p++)perm.push(p===seq[i]?x.q.a:others[o++]);x.perm=perm;});
+  const refs=items.map(x=>`${x.sl}.${x.src}${x.perm?"."+x.perm.join(""):""}`);
+  G.used=(G.used||[]).concat(items.map(x=>x.sl+"."+x.src));
+  return refs;}
+
+/* ---------------------------------------------------------------- state */
+const DEF={screen:"setup",students:9,teamsN:3,names:TEAM_DEF.map(t=>t.name),scores:[0,0,0,0],format:"vote",topics:[],count:10,
+  round:0,refs:[],i:0,ph:0,stage:0,rec:{},deal:null,cs:0,timer:null,sound:true,used:[]};
+let G=Object.assign({},DEF),ITEMS=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)G=Object.assign({},DEF,s);}catch(e){}}
+const teams=()=>Array.from({length:G.teamsN},(_,i)=>i);
+const R=i=>G.rec[i]||(G.rec[i]={});
+const cur=()=>ITEMS[G.i];
+
+/* ---------------------------------------------------------------- sound */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function tone(f,d,when,g,type){const a=ac();if(!a||!G.sound)return;const t=a.currentTime+(when||0),o=a.createOscillator(),v=a.createGain();
+  o.type=type||"sine";o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.12,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+d+.05);}
+const SFX={tick:()=>tone(880,.08,0,.05,"triangle"),
+  chime:()=>{tone(659,.5,0,.12);tone(880,.7,.12,.1);},
+  good:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.35,i*.08,.1,"triangle"));},
+  soft:()=>tone(392,.4,0,.08),
+  tap:()=>tone(1200,.04,0,.04,"square")};
+
+/* ---------------------------------------------------------------- timer */
+let tInt=null;
+function startTimer(sec){G.timer={dur:sec,end:Date.now()+sec*1000,left:sec,run:true};save();tickLoop();}
+function tickLoop(){clearInterval(tInt);tInt=setInterval(()=>{const t=G.timer;if(!t||!t.run)return;
+  const left=Math.max(0,Math.ceil((t.end-Date.now())/1000));
+  if(left!==t.left){t.left=left;if(left<=5&&left>0)SFX.tick();if(left===0){t.run=false;SFX.chime();onTimeUp();}paintTimer();}},250);}
+function toggleTimer(){const t=G.timer;if(!t)return;if(t.run){t.left=Math.max(0,Math.ceil((t.end-Date.now())/1000));t.run=false;}
+  else if(t.left>0){t.end=Date.now()+t.left*1000;t.run=true;}save();paintTimer();}
+function addTime(s){const t=G.timer;if(!t)return;t.left+=s;t.end+=s*1000;if(!t.run&&t.left>0){}save();paintTimer();}
+function timerHTML(){const t=G.timer;if(!t)return "";const left=t.run?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left;
+  const pct=t.dur?left/t.dur:0,a=2*Math.PI*11,cls=left===0?" out":left<=5?" low":"";
+  return `<div class="timer${cls}" id="timer"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="var(--border)" stroke-width="3"/><circle cx="13" cy="13" r="11" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${a}" stroke-dashoffset="${a*(1-pct)}" transform="rotate(-90 13 13)"/></svg>
+    <b>${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</b>
+    <button class="tbtn" data-act="ttoggle" aria-label="${t.run?"Pause":"Resume"} timer">${t.run?"Pause":"Go"}</button><button class="tbtn" data-act="tplus" aria-label="Add 15 seconds">+15</button></div>`;}
+function paintTimer(){const el=$("timer");if(el)el.outerHTML=timerHTML();}
+function onTimeUp(){ // sprint and stage-one slides move on by themselves
+  const f=G.format;if(G.screen!=="play")return;
+  if((f==="sprint"&&G.stage===0)||(f==="two"&&G.stage===0))setTimeout(next,600);}
+
+/* ---------------------------------------------------------------- flow */
+// phase keys per format; for two/sprint the stage drives the phase
+function phaseKey(){const f=G.format;
+  if(f==="vote")return ["think","vote","discuss","revote","reveal"][G.ph];
+  if(f==="relay")return ["think","commit","reveal"][G.ph];
+  if(f==="bet")return ["think","bet","reveal"][G.ph];
+  if(f==="court")return ["deal","cases","open","reveal"][G.ph];
+  if(f==="two")return ["alone","team","reveal"][G.stage];
+  if(f==="sprint")return ["sprint","reveal"][G.stage];}
+function phaseIdx(){return G.format==="two"||G.format==="sprint"?G.stage:G.ph;}
+function enterPhase(){
+  const k=phaseKey();G.timer=null;
+  if(k==="think")startTimer(G.format==="relay"?TIME.commit:TIME.think);
+  if(k==="discuss")startTimer(TIME.discuss);
+  if(k==="alone")startTimer(TIME.alone);
+  if(k==="team")startTimer(TIME.team);
+  if(k==="sprint")startTimer(TIME.sprint);
+  if(k==="deal"){const ords=shuffle([0,1,2,3]);G.deal=ords.slice(0,G.teamsN);G.cs=0;}
+  if(k==="cases"){G.cs=0;startTimer(TIME.court);}
+  if(k==="reveal")score();
+  save();}
+function next(){
+  if(G.screen!=="play")return;const f=G.format,k=phaseKey(),last=ITEMS.length-1;
+  if(f==="vote"&&k==="vote"){const r=R(G.i),c=ansIdx(cur());if(teams().every(t=>r.v1&&r.v1[t]===c)){G.ph=4;enterPhase();return render();}}
+  if(f==="court"&&k==="cases"&&G.cs<G.deal.length-1){G.cs++;startTimer(TIME.court);return render();}
+  if(f==="two"||f==="sprint"){
+    if(G.i<last){G.i++;}else{G.i=0;G.stage++;if((f==="two"&&G.stage>2)||(f==="sprint"&&G.stage>1))return endRound();}
+    enterPhase();return render();}
+  const n=FORMATS[f].phases.length;
+  if(G.ph<n-1){G.ph++;enterPhase();return render();}
+  if(G.i<last){G.i++;G.ph=0;enterPhase();return render();}
+  endRound();}
+function endRound(){G.screen="end";G.timer=null;save();render();}
+function startRound(){
+  G.refs=drawRound();if(!G.refs.length)return;G.rec={};G.i=0;G.ph=0;G.stage=0;G.round++;G.screen="play";
+  ITEMS=G.refs.map(itemOf).filter(Boolean);enterPhase();render();}
+
+/* scoring at reveal: points stored per item so a re-render never adds twice */
+function score(){
+  const r=R(G.i);if(r.scored)return;const x=cur(),c=ansIdx(x),f=G.format,pts={};
+  teams().forEach(t=>{let p=0;
+    if(f==="vote"){const a=r.v1&&r.v1[t],b=r.v2&&r.v2[t]!=null?r.v2[t]:a;if(b===c)p=2+(a!==c&&a!=null?1:0);}
+    if(f==="relay"){const a=r.v1&&r.v1[t];if(a===c)p=2;}
+    if(f==="bet"){const a=r.v1&&r.v1[t],b=(r.bet&&r.bet[t])||1;if(a!=null)p=a===c?b:-(b-1);}
+    if(f==="two"){const a=r.v1&&r.v1[t];if(a===c)p=2;}
+    if(f==="court"){const o=G.deal[t];if(o==null)return;const claim=(r.claim&&r.claim[t])||"wrong",isRight=o===c;
+      if((claim==="right")===isRight)p+=2;if(r.good&&r.good[t])p+=1;}
+    pts[t]=p;G.scores[t]+=p;});
+  r.pts=pts;r.scored=1;
+  const any=Object.values(pts).some(p=>p>0);setTimeout(any?SFX.good:SFX.soft,150);}
+function rescoreLate(t,delta){const r=R(G.i);r.pts=r.pts||{};r.pts[t]=(r.pts[t]||0)+delta;G.scores[t]+=delta;save();render();}
+
+/* ---------------------------------------------------------------- views */
+function itemView(x,mode){ // mode: {reveal, tempting}
+  const c=ansIdx(x),rv=mode&&mode.reveal,tp=mode&&mode.tempting;
+  if(x.k==="str"){const O=opts(x);
+    return `<p class="stem">${x.q.s[0]}<span class="gap${rv?" fill":""}">${rv?O[c]:"&nbsp;"}</span>${x.q.s[1]?" "+x.q.s[1]:""}</p>
+    <div class="opts">${O.map((o,j)=>{const cl=rv?(j===c?" right":j===tp?" tempt":" dim"):"";
+      return `<div class="opt${cl}"><span class="disc">${LET[j]}</span><span>${o}</span>${rv&&j===tp?`<span class="note">the tempting one</span>`:""}${rv&&j===c?`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="margin-left:auto"><path d="M5 14 L11 20 L22 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}</div>`;}).join("")}</div>`;}
+  let li=0;
+  const body=x.q.p.map(([t,u])=>{if(!u)return t;const j=li++,cl=rv?(j===c?" right":j===tp?" tempt":""):"";
+    return `<span class="seg${cl}"><u>${t}</u><sub>${LET[j]}</sub>${rv&&j===c?`<span class="fix">${x.q.f?esc(x.q.f):"delete"}</span>`:""}</span>`;}).join("");
+  return `<p class="stem we">${body}${/[.?!]$/.test(x.q.p[x.q.p.length-1][0])?"":"."}</p>`;}
+function tempting(r,x){const c=ansIdx(x),cnt=[0,0,0,0];
+  teams().forEach(t=>{const a=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];if(a!=null&&a!==c)cnt[a]++;});
+  const m=Math.max(...cnt);return m?cnt.indexOf(m):-1;}
+function topBar(extra){const f=FORMATS[G.format],pi=phaseIdx();
+  return `<div class="top">
+    <a class="brand" href="../index.html" title="Back to Advanced Hub">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a>
+    <span class="sub">Round ${G.round} · ${esc(f.name)}</span>
+    <div class="phases">${f.phases.map((p,i)=>`<span class="${i===pi?"on":i<pi?"done":""}">${p}</span>`).join("")}</div>
+    ${timerHTML()}
+    <span class="tools"><button class="iconbtn" data-act="sound" aria-label="Sound ${G.sound?"off":"on"}" title="Sound">${G.sound?"♪":"–"}</button>
+    <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark" title="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <button class="iconbtn" data-act="quit" aria-label="End round" title="End round">✕</button></span>
+  </div>`;}
+function letterBtns(t,field,val){return `<div class="mini">${LET.split("").map((l,j)=>`<button data-act="rec" data-t="${t}" data-f="${field}" data-v="${j}" aria-pressed="${val===j}" aria-label="${esc(G.names[t])}: ${l}">${l}</button>`).join("")}</div>`;}
+function teamCard(t,body,gain,active){
+  return `<div class="team${active?" active":""}"><div class="trow">${token(t)}<div><div class="tname">${esc(G.names[t])}</div>${body.sub?`<div class="tsub">${body.sub}</div>`:""}</div>
+    ${gain!=null?`<span class="gain${gain===0?" zero":gain<0?" neg":""} pop" style="margin-left:auto">${gain>=0?"+":""}${gain}</span>`:""}
+    <span class="tscore"${gain!=null?' style="margin-left:10px"':""}>${G.scores[t]}</span>
+    ${body.adj?`<span class="adj"><button data-act="adj" data-t="${t}" data-v="-1" aria-label="${esc(G.names[t])} minus one">−</button><button data-act="adj" data-t="${t}" data-v="1" aria-label="${esc(G.names[t])} plus one">+</button></span>`:""}</div>
+    ${body.ctl||""}</div>`;}
+let lastKey="";
+function anim(k){const a=k!==lastKey;lastKey=k;return a?" rise":"";}
+function hint(small,big){return `<div class="hint"><small>${small}</small><span>${big}</span></div>`;}
+
+function playView(){
+  const x=cur(),r=R(G.i),k=phaseKey(),f=G.format,c=ansIdx(x),n=ITEMS.length;
+  const kindName=x.k==="str"?"Structure":"Written Expression",t=BY[x.sl];
+  const rv=k==="reveal",tp=rv?tempting(r,x):-1;
+  let mainExtra="",strip="",nextLabel="Next";
+  const L=v=>v==null?"–":LET[v];
+  if(f==="court")return courtView();
+  // the strip, per phase
+  const cards=teams().map(t=>{
+    const a=r.v1&&r.v1[t],b=r.v2&&r.v2[t];
+    if(f==="vote"){
+      if(k==="think")return teamCard(t,{sub:"Think alone, cards down"});
+      if(k==="vote")return teamCard(t,{sub:`First vote: ${L(a)}`,ctl:letterBtns(t,"v1",a)},null,a==null);
+      if(k==="discuss")return teamCard(t,{sub:`First vote: ${L(a)}`});
+      if(k==="revote")return teamCard(t,{sub:`First vote: ${L(a)} · now: ${L(b==null?a:b)}`,ctl:letterBtns(t,"v2",b==null?a:b)});
+      const fin=b==null?a:b,sub=a==null?"No vote recorded":a===fin?(fin===c?`${L(a)} → ${L(fin)} · held firm`:`${L(a)} → ${L(fin)} · next one’s yours`):(fin===c?`${L(a)} → ${L(fin)} · changed to right`:`${L(a)} → ${L(fin)}`);
+      return teamCard(t,{sub,adj:1},r.pts?r.pts[t]:0);}
+    if(f==="relay"||f==="two"){
+      if(k==="think")return teamCard(t,{sub:"One part each: defend it or condemn it"});
+      if(k==="alone")return teamCard(t,{sub:"Answer alone on your own sheet"});
+      if(k==="commit"||k==="team")return teamCard(t,{sub:`Team answer: ${L(a)}`,ctl:letterBtns(t,"v1",a)},null,a==null);
+      const ok=a===c,ctl=f==="relay"&&ok?`<div class="mini"><span class="lbl">Correction right too?</span><button data-act="fixok" data-t="${t}" aria-pressed="${!!(r.fix&&r.fix[t])}">+1</button></div>`:"";
+      return teamCard(t,{sub:a==null?"No answer recorded":`Chose ${L(a)}${ok?" · right":""}`,adj:1,ctl},r.pts?r.pts[t]:0);}
+    if(f==="bet"){
+      if(k==="think")return teamCard(t,{sub:"Decide together, then bet"});
+      if(k==="bet"){const bt=(r.bet&&r.bet[t])||1;
+        return teamCard(t,{sub:`Answer ${L(a)} · bet ${bt}`,ctl:letterBtns(t,"v1",a)+`<div class="mini"><span class="lbl">Bet</span>${[1,2,3].map(v=>`<button data-act="bet" data-t="${t}" data-v="${v}" aria-pressed="${bt===v}">${v}</button>`).join("")}</div>`},null,a==null);}
+      const bt=(r.bet&&r.bet[t])||1;return teamCard(t,{sub:a==null?"No bet":`${L(a)} for ${bt} · ${a===c?"won":"lost"}`,adj:1},r.pts?r.pts[t]:0);}
+    if(f==="sprint"){
+      if(k==="sprint")return teamCard(t,{sub:"Write your answer on the team sheet"});
+      const on=!!(r.right&&r.right[t]);
+      return teamCard(t,{sub:on?"Right":"Tap if the team had it",adj:0,ctl:`<div class="mini"><button data-act="right" data-t="${t}" aria-pressed="${on}">${on?"✓ Right":"Had it?"}</button></div>`},null);}
+  }).join("");
+  // the hint box and the next button
+  let h="";
+  if(k==="think")h=hint(f==="relay"?"Give each student one underlined part":"Cards stay down for now",f==="relay"?"Is your part correct? Get ready to say why.":"Read it alone. Pick your answer in your head.");
+  if(k==="vote"){h=hint("Cards up!","Tap each team’s answer. Most popular card wins if the team is split.");}
+  if(k==="discuss"){const vs=teams().map(t=>r.v1&&r.v1[t]),split=new Set(vs).size>1;
+    h=hint(split?"The room split. Convince each other.":"Same answer everywhere. Are you sure?","60 seconds, then hold up your card again.");}
+  if(k==="revote")h=hint("Cards up again","Change your mind only for a good reason.");
+  if(k==="commit"||k==="team")h=hint(f==="two"?"Same question, now as a team":"One answer per team","Agree on a letter. Write the correction on your sheet.");
+  if(k==="bet")h=hint("How sure are you?","A 1-point bet is safe. A wrong 3-point bet costs 2.");
+  if(k==="alone")h=hint(`Question ${G.i+1} of ${n} · alone`,"Write your letter on your own sheet. The slide moves on by itself.");
+  if(k==="sprint")h=hint("Real ITP pace","About 37 seconds a question. The slide moves on by itself.");
+  if(rv){
+    if(f==="vote"){const n1=teams().filter(t=>r.v1&&r.v1[t]===c).length,n2=teams().filter(t=>{const b=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];return b===c;}).length;
+      h=`<div class="hint"><small>Teams right after talking</small><span style="font-size:34px;font-weight:800">${n1} → ${n2} of ${G.teamsN}</span><span>${n2>n1?"Talking it through changed minds. That’s the point.":n2===G.teamsN?"Everyone had it from the start.":"Worth a closer look together."}</span></div>`;}
+    else if(f==="sprint")h=hint("Review","Tap each team that had it. One point each.");
+    else h=hint(`Question ${G.i+1} of ${n}`,"Read the explanation together before moving on.");}
+  const lastItem=G.i===n-1,lastPhase=phaseIdx()===FORMATS[f].phases.length-1;
+  nextLabel=f==="sprint"&&k==="sprint"?"Skip ahead":f==="two"&&k==="alone"?"Next question":rv?(lastItem?"End round":"Next question"):"Next step";
+  if((f==="two"||f==="sprint")&&lastItem&&!rv&&k!=="team")nextLabel=f==="two"&&k==="alone"?"Start team stage":"Start review";
+  if(f==="two"&&k==="team")nextLabel=lastItem?"Start review":"Next question";
+  strip=`<div class="strip">${cards}${h}</div>`;
+  const whyBox=rv?`<div class="why"><div><b>Why ${LET[c]} is right</b>${why(x)}</div>${tp>=0?`<div class="w2"><b>${LET[tp]} tempted ${teams().filter(t=>{const a=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];return a===tp;}).map(t=>esc(G.names[t])).join(" and ")}</b>Ask them what made it look right, then fix it together.</div>`:""}</div>`:"";
+  return topBar(`Question ${G.i+1} of ${n}`)+
+   `<div class="card stage${anim(G.i+"-"+k)}">
+      <div class="meta"><span class="tag">${kindName}</span><span>Question ${G.i+1} of ${n}</span><span style="margin-left:auto">${esc(t?t.title:"")}</span></div>
+      ${itemView(x,{reveal:rv,tempting:tp})}${whyBox}</div>
+    ${strip}
+    <div class="bar"><span class="muted" style="font-size:14px">→ or Enter: next · Space: pause the clock</span><span class="sp"></span><button class="next" data-act="next">${nextLabel}</button></div>`;}
+
+function courtView(){
+  const x=cur(),r=R(G.i),k=phaseKey(),c=ansIdx(x),n=ITEMS.length,O=opts(x),rv=k==="reveal";
+  const owner=o=>G.deal?G.deal.indexOf(o):-1,live=k==="cases"?G.deal[G.cs]:-1;
+  const cases=O.map((o,j)=>{const t=owner(j),isLive=j===live,claim=t>=0&&r.claim&&r.claim[t]||"wrong",good=t>=0&&r.good&&r.good[t];
+    let who=t>=0?`<div class="who">${token(t,26)}<span>${esc(G.names[t])}${isLive?" has the floor":k==="deal"?" holds this":""}</span></div>`
+      :`<div class="who" style="color:var(--muted)"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><span>Open case</span></div>`;
+    let ctl="";
+    if(t>=0&&(k==="cases"||k==="open")&&(isLive||k==="open"||r.claim&&r.claim[t]!=null)){
+      ctl=`<div class="mini"><span class="lbl">They argue it is</span><button data-act="claim" data-t="${t}" data-v="wrong" aria-pressed="${claim==="wrong"}">wrong</button><button data-act="claim" data-t="${t}" data-v="right" aria-pressed="${claim==="right"}">right</button></div>
+      <div class="mini"><button data-act="good" data-t="${t}" aria-pressed="${!!good}">${good?"✓ Room agrees":"Room agrees?"}</button></div>`;}
+    const verdict=t<0?(k==="open"?`<span class="verdict">The whole room rules on it now</span>`:`<span class="verdict">The whole room rules on it last</span>`)
+      :rv?`<span class="verdict" style="color:var(--text)">${esc(G.names[t])} argued: ${claim} · ${(claim==="right")===(j===c)?"correct":"not this time"}</span>`:"";
+    return `<div class="case${isLive?" live":""}${rv&&j===c?" right":""}"><span class="disc">${LET[j]}</span><span class="word">${o}</span>${who}${ctl}${verdict}</div>`;}).join("");
+  const strip=teams().map(t=>teamCard(t,{sub:G.deal?`Holds ${LET[G.deal[t]]}`:"",adj:rv?1:0},rv&&r.pts?r.pts[t]:null,G.deal&&G.deal[t]===live)).join("");
+  const h=k==="deal"?hint("Options dealt at random","Your option might be the right one. If so, defend it instead.")
+    :k==="cases"?hint("How to argue","Say what follows the gap (a noun? a whole clause?) and whether your option fits it.")
+    :k==="open"?hint("Open case","Anyone may speak. Then the room decides.")
+    :hint("Scoring","+2 for the right claim · +1 when the room agreed with the argument");
+  const nextLabel=k==="cases"&&G.cs<G.deal.length-1?"Next case":rv?(G.i===n-1?"End round":"Next question"):"Next step";
+  return topBar(`Question ${G.i+1} of ${n}`)+
+    `<div class="card stage" style="flex:none;gap:10px;min-height:0"><div class="meta"><span class="tag">Structure</span><span>Question ${G.i+1} of ${n}</span></div>
+      <p class="stem">${x.q.s[0]}<span class="gap${rv?" fill":""}">${rv?O[c]:"&nbsp;"}</span>${x.q.s[1]?" "+x.q.s[1]:""}</p></div>
+    <div class="court">${cases}</div>
+    ${rv?`<div class="why"><div><b>Why ${LET[c]} is right</b>${why(x)}</div></div>`:""}
+    <div class="strip">${strip}${h}</div>
+    <div class="bar"><span class="sp"></span><button class="next" data-act="next">${nextLabel}</button></div>`;}
+
+function setupView(){
+  const sp=splits(G.students),f=FORMATS[G.format],slugs=G.topics.filter(s=>BY[s]);
+  const av=avail(f.kinds,slugs.length?slugs:TOPICS.map(t=>t.slug));
+  const themes=[...new Set(TOPICS.map(t=>t.theme))];
+  const tgroups=themes.map(th=>{const L=TOPICS.filter(t=>t.theme===th),allOn=L.every(t=>G.topics.includes(t.slug));
+    return `<div class="tgroup"><div class="gname">${esc(th)}<button data-act="tgroup" data-v="${esc(th)}">${allOn?"none":"all"}</button></div>
+      ${L.map(t=>`<button class="tchip" data-act="topic" data-v="${t.slug}" aria-pressed="${G.topics.includes(t.slug)}">${esc(t.title)}</button>`).join("")}</div>`;}).join("");
+  const msg=av<G.count?`Only ${av} ${f.kinds.length===1?(f.kinds[0]==="str"?"Structure":"Written Expression"):""} questions in these topics.`:"";
+  const anyScore=G.scores.some(s=>s);
+  return `<div class="top"><a class="back" href="../index.html">← Advanced Hub</a><span class="sp" style="flex:1"></span>
+      <button class="iconbtn" data-act="sound" aria-label="Sound ${G.sound?"off":"on"}">${G.sound?"♪":"–"}</button>
+      <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
+    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL Arena · Advanced Hub</span><h1>Who’s here today?</h1></div>
+      <span class="sub" style="margin-left:auto;max-width:380px;line-height:1.45">Teams learn faster than individuals. Every answer gets talked through before it counts.</span></div>
+    <div class="setup">
+      <div class="col-l">
+        <div class="box"><h2>Students in class</h2>
+          <div class="stepper"><button data-act="stu" data-v="-1" aria-label="One fewer student">−</button><b>${G.students}</b><button data-act="stu" data-v="1" aria-label="One more student">+</button></div>
+          <div class="pills">${sp.list.map(o=>`<button class="pill" data-act="split" data-v="${o.t}" aria-pressed="${G.teamsN===o.t}">${o.label}${o.t===sp.rec?" ·  suggested":""}</button>`).join("")}</div></div>
+        <div class="box"><h2>Teams</h2>
+          ${teams().map(t=>`<label class="tline">${token(t,30)}<input data-name="${t}" value="${esc(G.names[t])}" maxlength="18" aria-label="Team ${t+1} name"></label>`).join("")}
+          ${anyScore?`<div class="bar"><span class="muted" style="font-size:14px">Scores carry over: ${teams().map(t=>`${esc(G.names[t])} ${G.scores[t]}`).join(" · ")}</span><span class="sp"></span><button class="pill" data-act="reset">Reset scores</button></div>`:""}</div>
+        <div class="box"><h2>Questions per round</h2><div class="pills">${[6,8,10,12,16,20].map(v=>`<button class="pill" data-act="count" data-v="${v}" aria-pressed="${G.count===v}">${v}</button>`).join("")}</div></div>
+      </div>
+      <div class="col-r">
+        <div class="box"><h2>Choose a format</h2>
+          <div class="formats">${Object.entries(FORMATS).map(([k,o])=>`<button class="fmt" data-act="fmt" data-v="${k}" aria-pressed="${G.format===k}"><b>${o.name}</b><span>${o.blurb}</span>${o.tag?`<i>${o.tag}</i>`:""}</button>`).join("")}</div></div>
+        <div class="box"><h2>Grammar points <span class="muted" style="font-weight:500">· ${slugs.length?`${slugs.length} chosen`:"all of Grammar Practice"} · ${av} questions</span>
+          <span style="float:right"><button class="pill" data-act="tall">${slugs.length?"Clear":"Choose all"}</button></span></h2>
+          <div class="topics">${tgroups}</div></div>
+        <div class="bar">
+          <button class="pill" data-act="pcards">Print A–D cards</button>
+          <button class="pill" data-act="psheet">Print answer sheet</button>
+          <span class="status">${msg}</span><span class="sp"></span>
+          <button class="next" data-act="start"${av?"":" disabled"}>Start round ${G.round+1}</button></div>
+      </div>
+    </div>`;}
+
+function endView(){
+  const order=teams().slice().sort((a,b)=>G.scores[b]-G.scores[a]),max=Math.max(1,...G.scores.slice(0,G.teamsN));
+  const per=ITEMS.map((x,i)=>{const r=G.rec[i]||{},c=ansIdx(x);
+    const ok=teams().filter(t=>G.format==="sprint"?r.right&&r.right[t]:G.format==="court"?false:(r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t])===c);
+    return {i,x,ok,r};});
+  const roundPts=t=>per.reduce((s,o)=>s+((o.r.pts&&o.r.pts[t])||0),0)+(G.format==="sprint"?per.filter(o=>o.r.right&&o.r.right[t]).length:0);
+  let s1={h:"Most points this round",b:""},s2={h:"Steadiest",b:""};
+  const best=teams().slice().sort((a,b)=>roundPts(b)-roundPts(a))[0];s1.b=`${esc(G.names[best])} scored ${roundPts(best)} this round`;
+  if(G.format==="vote"){const ch=t=>per.filter(o=>o.r.v1&&o.r.v1[t]!==ansIdx(o.x)&&o.r.v2&&o.r.v2[t]===ansIdx(o.x)).length,
+      st=t=>per.filter(o=>o.r.v1&&o.r.v1[t]===ansIdx(o.x)).length;
+    const bc=teams().slice().sort((a,b)=>ch(b)-ch(a))[0],bs=teams().slice().sort((a,b)=>st(b)-st(a))[0];
+    s1={h:"Best mind-change",b:ch(bc)?`${esc(G.names[bc])} switched to the right answer ${ch(bc)} time${ch(bc)>1?"s":""} after discussing`:"Nobody needed to change their mind this round"};
+    s2={h:"Steadiest",b:`${esc(G.names[bs])} had ${st(bs)} right on the first vote`};}
+  else{const hard=per.slice().sort((a,b)=>a.ok.length-b.ok.length)[0];
+    s2={h:"Sharpest on the hardest question",b:hard&&hard.ok.length?`${hard.ok.map(t=>esc(G.names[t])).join(" and ")} got question ${hard.i+1} right`:"The hardest question beat everyone. Worth a second look."};}
+  const rate=G.format==="court"?null:Math.round(100*per.reduce((s,o)=>s+o.ok.length,0)/Math.max(1,per.length*G.teamsN));
+  let bigTxt=`${rate}%`,bigSmall="Team answers right this round",bigLine="Every answer was argued before it counted.";
+  if(G.format==="vote"){const f1=per.reduce((s,o)=>s+teams().filter(t=>o.r.v1&&o.r.v1[t]===ansIdx(o.x)).length,0),d=Math.max(1,per.length*G.teamsN);
+    bigTxt=`${Math.round(100*f1/d)}% → ${rate}%`;bigSmall="Team answers, first vote → after talking";bigLine=rate>Math.round(100*f1/d)?"Talking it through paid off.":"Good instincts from the start.";}
+  if(G.format==="court"){const cl=per.reduce((s,o)=>s+teams().filter(t=>o.r.pts&&o.r.pts[t]>=2).length,0);bigTxt=`${cl}`;bigSmall="Cases argued correctly";bigLine="Knowing why the wrong answers fail is half the test.";}
+  const worst=per.filter(o=>o.ok.length<G.teamsN&&G.format!=="court").sort((a,b)=>a.ok.length-b.ok.length).slice(0,3);
+  const reviewRefs=(worst.length?worst:per.slice(0,2)).map(o=>o.x.ref);
+  const link=`../grammar/test.html#t=${encodeURIComponent("Arena review")}&q=${reviewRefs.map(encodeURIComponent).join("%2C")}`;
+  const head=G.format==="vote"&&rate>50?"Talking it through paid off.":rate>=70?"Strong round.":"Good effort. Let’s look again.";
+  return `<div class="top"><a class="brand" href="../index.html">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a><span class="sp" style="flex:1"></span>
+      <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
+    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Round ${G.round} complete · ${esc(FORMATS[G.format].name)}</span><h1>${head}</h1></div>
+      <span class="sub" style="margin-left:auto">${ITEMS.length} questions</span></div>
+    <div class="end">
+      <div class="card scores"><span class="muted" style="font-weight:700">Scores</span>
+        ${order.map(t=>`<div class="srow">${token(t,44)}<span class="nm">${esc(G.names[t])}</span><span class="track"><i data-w="${Math.max(3,Math.round(100*Math.max(0,G.scores[t])/max))}" style="background:${TEAM_DEF[t].color}"></i></span><span class="pts">${G.scores[t]}</span></div>`).join("")}
+        <div class="shout"><div><small>${s1.h}</small><span>${s1.b}</span></div><div><small>${s2.h}</small><span>${s2.b}</span></div></div>
+        ${G.format==="two"?`<p class="muted" style="font-size:15px">Individual mark: your own sheet × 0.75 + your team’s sheet × 0.25.</p>`:""}</div>
+      <div class="side">
+        <div class="big"><small>${bigSmall}</small><b>${bigTxt}</b><span>${bigLine}</span></div>
+        <div class="box review"><b class="h">Worth another look</b>
+          ${(worst.length?worst:[]).map(o=>`<span><b>Q${o.i+1}</b> ${esc(BY[o.x.sl]?BY[o.x.sl].title:"")}</span>`).join("")||`<span class="muted">Nothing missed. Try a harder set of grammar points.</span>`}
+          <a href="${link}">Open these in the test builder →</a></div>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+          <button class="next" data-act="again">Next round: same setup</button>
+          <button class="next alt" data-act="setup">Change format or teams</button></div>
+      </div></div>`;}
+
+function render(){
+  const app=$("app");
+  if(G.screen==="play"&&!ITEMS.length)G.screen="setup";
+  app.innerHTML=G.screen==="setup"?setupView():G.screen==="end"?endView():playView();
+  if(G.screen==="end")setTimeout(()=>document.querySelectorAll(".track i").forEach(i=>i.style.width=i.dataset.w+"%"),reduced?0:60);
+  tickLoop();}
+
+/* ---------------------------------------------------------------- printing */
+function printCards(){$("print-cards").innerHTML=`<div class="cards">${LET.split("").map(l=>`<div>${l}</div>`).join("")}</div>`;
+  document.body.className="p-cards";print();}
+function printSheet(){const n=G.count,we=FORMATS[G.format].kinds.includes("we");
+  $("print-sheet").innerHTML=`<div class="sheet"><h3>TOEFL Arena · ${esc(FORMATS[G.format].name)} · Team or name: ____________________ · Round ____</h3>
+    ${Array.from({length:n},(_,i)=>`<div class="line"><b>${i+1}</b>${LET.split("").map(l=>`<i>${l}</i>`).join("")}${we?`<span>Correction:</span><em></em>`:"<em style='border:none'></em>"}</div>`).join("")}</div>`;
+  document.body.className="p-sheet";print();}
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  const a=b.dataset.act,v=b.dataset.v,t=b.dataset.t!=null?+b.dataset.t:null;ac();
+  switch(a){
+    case "stu":G.students=Math.max(2,Math.min(17,G.students+(+v)));G.teamsN=splits(G.students).rec;break;
+    case "split":G.teamsN=+v;break;
+    case "fmt":G.format=v;break;
+    case "count":G.count=+v;break;
+    case "topic":{const i=G.topics.indexOf(v);i<0?G.topics.push(v):G.topics.splice(i,1);G.used=[];break;}
+    case "tgroup":{const L=TOPICS.filter(x=>x.theme===v).map(x=>x.slug),all=L.every(s=>G.topics.includes(s));
+      G.topics=all?G.topics.filter(s=>!L.includes(s)):[...new Set(G.topics.concat(L))];G.used=[];break;}
+    case "tall":G.topics=G.topics.length?[]:TOPICS.map(x=>x.slug);G.used=[];break;
+    case "reset":G.scores=[0,0,0,0];G.round=0;break;
+    case "start":case "again":SFX.chime();startRound();return save();
+    case "setup":G.screen="setup";break;
+    case "quit":endRound();return;
+    case "next":SFX.tap();next();return save();
+    case "rec":{const r=R(G.i);r[b.dataset.f]=r[b.dataset.f]||{};r[b.dataset.f][t]=+v;SFX.tap();break;}
+    case "bet":{const r=R(G.i);r.bet=r.bet||{};r.bet[t]=+v;SFX.tap();break;}
+    case "claim":{const r=R(G.i);r.claim=r.claim||{};r.claim[t]=v;break;}
+    case "good":{const r=R(G.i);r.good=r.good||{};r.good[t]=!r.good[t];break;}
+    case "fixok":{const r=R(G.i);r.fix=r.fix||{};r.fix[t]=!r.fix[t];rescoreLate(t,r.fix[t]?1:-1);return;}
+    case "right":{const r=R(G.i);r.right=r.right||{};r.right[t]=!r.right[t];G.scores[t]+=r.right[t]?1:-1;SFX.tap();break;}
+    case "adj":G.scores[t]+=+v;break;
+    case "ttoggle":toggleTimer();return;
+    case "tplus":addTime(15);return;
+    case "sound":G.sound=!G.sound;break;
+    case "theme":{const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(err){}return;}
+    case "pcards":printCards();return;
+    case "psheet":printSheet();return;
+  }
+  save();render();});
+document.addEventListener("input",e=>{const i=e.target.closest("[data-name]");if(!i)return;G.names[+i.dataset.name]=i.value||TEAM_DEF[+i.dataset.name].name;save();});
+document.addEventListener("keydown",e=>{
+  if(G.screen!=="play"||e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key==="Enter"){if(e.target.closest("button")&&e.key==="Enter")return;e.preventDefault();next();save();}
+  else if(e.key===" "){e.preventDefault();toggleTimer();}});
+addEventListener("afterprint",()=>{document.body.className="";});
+window.toggleTheme=function(){const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(e){}};
+
+/* ---------------------------------------------------------------- start */
+load();
+loadBank().then(()=>{
+  G.topics=G.topics.filter(s=>BY[s]);
+  if(G.screen!=="setup")ITEMS=G.refs.map(itemOf).filter(Boolean);
+  if(G.timer&&G.timer.run&&Date.now()>G.timer.end){G.timer.left=0;G.timer.run=false;}
+  render();
+}).catch(()=>{$("app").innerHTML=`<div class="loading">The question bank could not be loaded. Open this page from the website rather than from a saved file.</div>`;});
+})();
+</script>
+</body>
+</html>
