@@ -13,7 +13,7 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
 <!-- HUBGEN:leaf end -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOEFL Arena · Advanced Hub</title>
+<title>Arena · TOEFL ITP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
@@ -220,7 +220,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 <div class="wrap" id="app"><div class="loading">Loading the question bank…</div></div>
-<footer>Part of <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
+<footer>Part of the <a href="./index.html">TOEFL ITP</a> section · <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
 <div class="print" id="print-cards"></div>
 <div class="print" id="print-sheet"></div>
 <div class="print" id="print-slips"></div>
@@ -558,7 +558,7 @@ function tempting(r,x){const c=ansIdx(x),cnt=[0,0,0,0];
   const m=Math.max(...cnt);return m?cnt.indexOf(m):-1;}
 function topBar(extra){const f=FORMATS[G.format],pi=phaseIdx();
   return `<div class="top">
-    <a class="brand" href="../index.html" title="Back to Advanced Hub">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a>
+    <a class="brand" href="./index.html" title="Back to TOEFL ITP">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a>
     <span class="sub">Round ${G.round} · ${esc(f.name)}</span>
     <div class="phases">${f.phases.map(p=>p==="Think"&&cur()&&cur().k==="lis"?"Listen":p).map((p,i)=>`<span class="${i===pi?"on":i<pi?"done":""}">${p}</span>`).join("")}</div>
     ${timerHTML()}
@@ -756,10 +756,10 @@ function setupView(){
       ${L.map(t=>`<button class="tchip" data-act="topic" data-v="${t.slug}" aria-pressed="${G.topics.includes(t.slug)}">${esc(t.title)}</button>`).join("")}</div>`;}).join("");
   const msg=!lis&&!rdg&&av<G.count?`Only ${av} ${f.kinds.length===1?(f.kinds[0]==="str"?"Structure":"Written Expression"):""} questions in these topics.`:"";
   const anyScore=G.scores.some(s=>s);
-  return `<div class="top"><a class="back" href="../index.html">← Advanced Hub</a><span class="sp" style="flex:1"></span>
+  return `<div class="top"><a class="back" href="./index.html">← TOEFL ITP</a><span class="sp" style="flex:1"></span>
       <button class="iconbtn" data-act="sound" aria-label="Sound ${G.sound?"off":"on"}">${G.sound?"♪":"–"}</button>
       <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
-    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL Arena · Advanced Hub</span><h1>Who’s here today?</h1></div>
+    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL Arena · TOEFL ITP</span><h1>Who’s here today?</h1></div>
       <span class="sub" style="margin-left:auto;max-width:380px;line-height:1.45">Teams learn faster than individuals. Every answer gets talked through before it counts.</span></div>
     <div class="setup">
       <div class="col-l">
@@ -825,7 +825,7 @@ function endView(){
   const isL=ITEMS[0]&&(ITEMS[0].k==="lis"||ITEMS[0].k==="talk"||ITEMS[0].k==="improv"),isR=ITEMS[0]&&ITEMS[0].k==="passage";
   const link=isR?"./reading.html":isL?"./listening.html":`../grammar/test.html#t=${encodeURIComponent("Arena review")}&q=${reviewRefs.map(encodeURIComponent).join("%2C")}`;
   const head=G.format==="vote"&&rate>50?"Talking it through paid off.":rate>=70?"Strong round.":"Good effort. Let’s look again.";
-  return `<div class="top"><a class="brand" href="../index.html">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a><span class="sp" style="flex:1"></span>
+  return `<div class="top"><a class="brand" href="./index.html">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a><span class="sp" style="flex:1"></span>
       <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
     <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Round ${G.round} complete · ${esc(FORMATS[G.format].name)}</span><h1>${head}</h1></div>
       <span class="sub" style="margin-left:auto">${F==="improv"?`${ITEMS.length} turns`:`${per.length} questions`}</span></div>

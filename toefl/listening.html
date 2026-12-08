@@ -13,7 +13,7 @@ document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
 <!-- HUBGEN:leaf end -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ITP Listening · Advanced Hub</title>
+<title>Listening · TOEFL ITP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@ footer a{color:var(--muted)}
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<footer>Part of <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
+<footer>Part of the <a href="./index.html">TOEFL ITP</a> section · <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
 <div class="print" id="print-sheet"></div>
 <div class="print" id="print-key"></div>
 <script src="./data/listening.js"></script>
@@ -267,7 +267,7 @@ function reviewView(){
 let showVoices=false,showReview=false;
 function render(){
   if(!SEC){$("app").innerHTML=`<p class="warn">The listening data could not be loaded.</p>`;return;}
-  $("app").innerHTML=`<div class="top"><a class="back" href="../index.html">← Advanced Hub</a><span class="sp"></span>
+  $("app").innerHTML=`<div class="top"><a class="back" href="./index.html">← TOEFL ITP</a><span class="sp"></span>
       <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark">${THEME}</button></div>
     <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL ITP · Listening</span><h1>${esc(SEC.title)}</h1></div>
       <span class="sp"></span>${DATA.length>1?`<div class="bar">${DATA.map((d,i)=>`<button class="pill" data-sec="${i}" aria-pressed="${P.sec===i}">${esc(d.title)}</button>`).join("")}</div>`:""}</div>

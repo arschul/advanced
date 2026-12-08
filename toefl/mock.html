@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!-- HUBGEN:leaf start -->
+<script>(function(){try{var k="arschul:theme",v=localStorage.getItem(k);
+if(!v){var o=["hub-theme","theme","gh-theme","adv-theme","reviews-theme","worksheets-theme",
+"vocab-theme","toefl-theme","stc-theme","wheelquest-theme","wba-theme","airtight-theme","efl-reader-theme"];
+for(var i=0;i<o.length;i++){var x=localStorage.getItem(o[i]);if(x==="light"||x==="dark"){v=x;break;}}
+v=v||"dark";localStorage.setItem(k,v);}
+var m=(v==="system")?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;
+document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<script defer src="https://arschul.github.io/assets/leaf.v1.js"></script>
+<!-- HUBGEN:leaf end -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock Test · TOEFL ITP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141A26;--surface:#1C2433;--surface2:#253046;--text:#EEF0F4;--muted:#A3AAB8;--border:#2E3A50;--radius:20px;
+  --ink:#F2EDE2;--ink-text:#141A26;--dim:#7D8596;--chip:#2A3449;
+  --ok:#3BA59D;--ok-soft:rgba(59,165,157,.2);--ok-text:#8ADAD2;--warn-soft:rgba(224,166,90,.16);--warn-text:#F0C487;
+}
+:root[data-theme="light"]{
+  --bg:#F7F3EA;--surface:#FFFDF8;--surface2:#EEE7D7;--text:#1D2433;--muted:#5B6272;--border:#E3DCCB;
+  --ink:#1D2433;--ink-text:#F7F3EA;--dim:#6B7180;--chip:#F7F3EA;
+  --ok:#1F7A74;--ok-soft:#DCEFEA;--ok-text:#135E59;--warn-soft:#FBEBD9;--warn-text:#8A5A17;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:'Figtree',sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:22px 40px 24px;flex:1;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.sp{flex:1}
+.iconbtn{border:1.5px solid var(--border);background:var(--surface);border-radius:12px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Literata',serif;font-size:40px;font-weight:600;letter-spacing:-.5px;line-height:1.15}
+h2{font-size:18px;font-weight:800}
+.lede{font-size:16px;color:var(--muted);line-height:1.5;max-width:68ch}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:22px;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.step b{font-size:16px}
+.step span{font-size:13px;color:var(--muted);line-height:1.4}
+.step[aria-pressed="true"]{border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.step i{font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{border:none;background:var(--ink);color:var(--ink-text);border-radius:14px;padding:13px 22px;font-size:17px;font-weight:800}
+.btn.alt{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn:disabled{opacity:.4;cursor:default}
+.pill{padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--chip);font-size:14px;font-weight:600}
+.note{font-size:14px;color:var(--muted);line-height:1.5}
+.warn{font-size:15px;color:var(--warn-text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.facts b{font-size:16px}
+.facts span{font-size:14px;color:var(--muted)}
+.big{font-size:clamp(80px,12vw,150px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-3px;line-height:1}
+.big.low{color:var(--warn-text)}
+.status{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800}
+.status .count{color:var(--warn-text);font-variant-numeric:tabular-nums}
+.qn{font-size:clamp(60px,8vw,110px);font-weight:800;line-height:1}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:10px 14px;font-size:clamp(17px,1.6vw,22px)}
+.disc{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--ink-text);display:flex;align-items:center;justify-content:center;font-weight:800}
+.progress{height:6px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ok)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.score .s{background:var(--bg);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.score .s b{font-size:15px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border);background:var(--chip);font-size:22px}
+.stepper output{font-size:32px;font-weight:800;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.total b{font-size:64px;font-weight:800;letter-spacing:-1px}
+.total span{font-size:18px;font-weight:700}
+footer{padding:18px 24px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.print{display:none}
+@media(max-width:900px){.wrap{padding:16px}.steps,.facts,.score{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}}
+@media print{
+  @page{margin:13mm}
+  body{background:#fff;color:#000}
+  .wrap,footer{display:none!important}
+  body.p-book #print-book,body.p-sheet #print-sheet,body.p-key #print-key{display:block}
+  .ph{font:12pt 'Figtree',sans-serif;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:10px;display:flex;gap:24px;flex-wrap:wrap}
+  .ph b{font-size:14pt}
+  .sec{break-before:page}
+  .sec:first-child{break-before:auto}
+  .sec h2{font:800 14pt 'Figtree',sans-serif;margin:0 0 4px}
+  .sec .dir{font:10pt 'Figtree',sans-serif;margin:0 0 8px;color:#222}
+  .bk{font:10.5pt 'Figtree',sans-serif;line-height:1.45}
+  .bk .q{break-inside:avoid;margin:0 0 8px}
+  .bk .q .o{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;margin:2px 0 0 18px}
+  .bk .we u{text-underline-offset:3px}
+  .bk .we sub{font-size:7.5pt;font-weight:700}
+  .bk .pas{font:11pt 'Literata',serif;line-height:1.5;margin:6px 0 8px}
+  .bk .pas p{display:grid;grid-template-columns:22px 1fr;gap:4px;margin:0 0 5px}
+  .bk .pas b{font:9pt 'Figtree',sans-serif}
+  .bk .pblock{break-before:page}
+  .cols{columns:3;column-gap:8mm;font:10.5pt 'Figtree',sans-serif}
+  .cols h4{font-size:10pt;margin:6px 0 3px;break-after:avoid}
+  .cols div{display:flex;gap:5px;align-items:center;padding:2px 0;break-inside:avoid}
+  .cols div b{width:22px}
+  .cols i{display:inline-flex;width:18px;height:18px;border:1.1px solid #000;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:8.5pt}
+  .key{font:10pt 'Figtree',sans-serif;line-height:1.4}
+  .key h3{font-size:12pt;margin:10px 0 4px}
+  .key .g{display:grid;grid-template-columns:repeat(10,1fr);gap:2px 6px;border:1px solid #999;padding:6px 8px;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="note">Loading the question banks…</p></div>
+<footer>Part of the <a href="./index.html">TOEFL ITP</a> section · <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
+<div class="print" id="print-book"></div>
+<div class="print" id="print-sheet"></div>
+<div class="print" id="print-key"></div>
+<script src="./data/listening.js"></script>
+<script src="./data/reading.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),LET="ABCD",KEY="adv:itp-mock:state";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const LS=((window.ITP_LISTENING||{}).sections||[])[0],RS=((window.ITP_READING||{}).sections||[])[0];
+let M={step:0,refs:null,raw:{l:0,s:0,r:0}};
+try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){}}
+
+/* ---------------------------------------------------------------- Section 2 bank (Grammar Practice, read live) */
+const GIDX=new URL("../grammar/index.html",location.href).href,MARK=["<!-- GP:data "+"start -->","<!-- GP:data "+"end -->"];
+const BY={};
+function grabArr(s,name){const i=s.indexOf("const "+name+"=[");if(i<0)return null;const k=s.indexOf("[",i);let d=0,q=null;
+  for(let j=k;j<s.length;j++){const c=s[j];if(q){if(c==="\\"){j++;continue;}if(c===q)q=null;continue;}
+    if(c==='"'||c==="'"||c==="`"){q=c;continue;}if(c==="[")d++;else if(c==="]"&&--d===0)return new Function("return "+s.slice(k,j+1))();}
+  return null;}
+async function loadBank(){const html=await (await fetch(GIDX,{cache:"no-cache"})).text(),doc=new DOMParser().parseFromString(html,"text/html"),list=[];
+  doc.querySelectorAll(".theme-block a.row").forEach(a=>{const h=a.getAttribute("href")||"";let m=h.match(/^\.\/([a-z0-9-]+)\.html$/);
+    if(m&&m[1]!=="test")list.push({slug:m[1],kind:"gp",url:new URL(h,GIDX).href});else if((m=h.match(/^\.\.\/toefl\/([a-z0-9-]+)\.html$/)))list.push({slug:"ec-"+m[1],kind:"ec",url:new URL(h,GIDX).href});});
+  await Promise.all(list.map(async t=>{try{const s=await (await fetch(t.url)).text();
+    if(t.kind==="gp"){const i=s.indexOf(MARK[0]),j=s.indexOf(MARK[1]);if(i<0)return;t.S=new Function(s.slice(i+MARK[0].length,j).replace(/<\/?script>/g,"")+"\n;return S;")();
+      t.str=t.S.str.map((q,i)=>({src:"s"+i,q}));t.we=t.S.we.map((q,i)=>({src:"w"+i,q}));}
+    else{const A=grabArr(s,"A"),B=grabArr(s,"B");if(!A)return;t.str=A.map((q,i)=>({src:"a"+i,q}));t.we=B.map((q,i)=>({src:"b"+i,q}));t.E={A,B};}
+    BY[t.slug]=t;}catch(e){}}));}
+function itemOf(ref){const m=ref.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4}))?$/);if(!m)return null;const t=BY[m[1]];if(!t)return null;
+  const c=m[2],i=+m[3];let q=null,k=null;
+  if(t.kind==="ec"){if(c==="a"){q=t.E.A[i];k="str";}else if(c==="b"){q=t.E.B[i];k="we";}}else if(c==="s"){q=t.S.str[i];k="str";}else if(c==="w"){q=t.S.we[i];k="we";}
+  if(!q)return null;const x={ref,k,q};if(k==="str")x.perm=m[4]?m[4].split("").map(Number):[0,1,2,3];return x;}
+const opts=x=>x.perm.map(j=>x.q.o[j]),ans=x=>x.k==="str"?x.perm.indexOf(x.q.a):x.q.a;
+function seq(m){for(let t=0;t<300;t++){const left=[0,1,2,3].map(()=>Math.floor(m/4));shuffle([0,1,2,3]).slice(0,m%4).forEach(i=>left[i]++);const out=[];let ok=true;
+  for(let k=0;k<m;k++){const ban=k>=2&&out[k-1]===out[k-2]?out[k-1]:-1,c=[0,1,2,3].filter(i=>left[i]>0&&i!==ban);if(!c.length){ok=false;break;}const p=c[rnd(c.length)];out.push(p);left[p]--;}
+  if(ok)return out;}return Array.from({length:m},(_,i)=>i%4);}
+function makeVersion(){ // 15 Structure + 25 Written Expression, spread across topics, answers balanced A–D
+  const T=shuffle(Object.values(BY)),str=[],we=[];
+  let i=0;while(str.length<15&&i<400){const t=T[i%T.length];const p=t.str[rnd(t.str.length)],r=t.slug+"."+p.src;if(!str.some(x=>x.r===r))str.push({r,q:p.q});i++;}
+  i=0;const extra=rnd(4),want=[0,1,2,3].map(k=>k===extra?7:6);
+  while(we.length<25&&i<4000){const t=T[i%T.length];const p=t.we[rnd(t.we.length)],r=t.slug+"."+p.src;
+    if(!we.some(x=>x.r===r)&&want[p.q.a]>0){we.push({r,q:p.q});want[p.q.a]--;}i++;}
+  const s=seq(15);const sRefs=str.map((x,k)=>{const others=shuffle([0,1,2,3].filter(j=>j!==x.q.a)),perm=[];let o=0;for(let p=0;p<4;p++)perm.push(p===s[k]?x.q.a:others[o++]);return x.r+"."+perm.join("");});
+  let wRefs=shuffle(we);for(let t=0;t<300;t++){const a=wRefs.map(x=>x.q.a);if(a.every((v,j)=>j<2||!(v===a[j-1]&&v===a[j-2])))break;wRefs=shuffle(we);}
+  M.refs=sRefs.concat(wRefs.map(x=>x.r));M.made=new Date().toISOString().slice(0,10);save();}
+let S2=[];function resolve(){S2=(M.refs||[]).map(itemOf).filter(Boolean);}
+const versionCode=()=>{let h=0;for(const c of (M.refs||[]).join(","))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5);};
+
+/* ---------------------------------------------------------------- Section 1 runner (listening, read aloud) */
+const SS=window.speechSynthesis;let VOICES=[];function lv(){if(SS)VOICES=SS.getVoices().filter(v=>/^en/i.test(v.lang));}if(SS){SS.onvoiceschanged=lv;lv();}
+function vp(){try{return JSON.parse(localStorage.getItem("adv:itp-listening:prefs")||"{}");}catch(e){return {};}}
+function voice(r){const p=vp(),v=VOICES.find(o=>o.name===((p.voices||{})[r]));if(v)return v;if(!VOICES.length)return null;const us=VOICES.filter(o=>/US/i.test(o.lang)),pool=us.length?us:VOICES;
+  const f=pool.find(o=>/female|samantha|victoria|zira|jenny|aria|susan|karen|ava|allison/i.test(o.name)),m=pool.find(o=>/male|daniel|david|alex|guy|tom|james|mark|aaron/i.test(o.name)&&o!==f);
+  return r==="W"?f||pool[0]:r==="M"?m||pool.find(o=>o!==f)||pool[0]:pool.find(o=>o!==f&&o!==m)||m||pool[0];}
+let tok=0;function speak(lines,done){if(!SS){done&&done();return;}const my=++tok,rate=vp().rate||1;SS.cancel();let i=0;
+  (function nx(){if(my!==tok)return;if(i>=lines.length){done&&done();return;}const [r,t]=lines[i++],u=new SpeechSynthesisUtterance(t),v=voice(r);if(v)u.voice=v;u.rate=rate*(r==="N"?.95:1);
+    u.onend=()=>setTimeout(nx,r==="N"?200:400);u.onerror=()=>setTimeout(nx,100);SS.speak(u);})();}
+function hush(){tok++;if(SS)SS.cancel();}
+const sent=(sp,t)=>(t.match(/[^.!?]+[.!?]+["”’]?\s*/g)||[t]).map(x=>[sp,x.trim()]);
+const DIR={A:"Section one, Listening Comprehension. Part A. In this part, you will hear short conversations between two people. After each conversation, you will hear a question. Choose the best answer.",
+  B:"Part B. In this part, you will hear longer conversations. After each conversation, you will hear several questions.",C:"Part C. In this part, you will hear several talks. After each talk, you will hear some questions."};
+function lQs(){const Q=[];let n=1;LS.a.forEach(it=>Q.push({n:n++,part:"A",conv:it.conv,q:it.q,opts:it.opts,a:it.a}));
+  LS.b.forEach(cv=>cv.questions.forEach((qu,i)=>Q.push({n:n++,part:"B",q:qu.q,opts:qu.opts,a:qu.a,g:i===0?{kind:"conversation",lines:cv.conv,count:cv.questions.length}:null})));
+  LS.c.forEach(t=>t.questions.forEach((qu,i)=>Q.push({n:n++,part:"C",q:qu.q,opts:qu.opts,a:qu.a,g:i===0?{kind:"talk",lines:sent(t.speaker,t.text),count:t.questions.length}:null})));return Q;}
+const LQ=LS?lQs():[];
+function lSteps(){const S=[];let last="";LQ.forEach(x=>{if(x.part!==last){S.push({say:[["N",DIR[x.part]]],n:x.n});last=x.part;}
+  if(x.part==="A")S.push({say:x.conv,n:x.n});else if(x.g){S.push({say:[["N",`Questions ${x.n} through ${x.n+x.g.count-1}. Listen to a ${x.g.kind}.`]],n:x.n});S.push({say:x.g.lines,n:x.n});}
+  S.push({say:[["N",`Number ${x.n}. ${x.q}`]],n:x.n,ask:1});S.push({wait:12,n:x.n});});
+  S.push({say:[["N","This is the end of Section one. Stop work on Section one."]],n:LQ.length});return S;}
+let L={on:false,paused:false,i:0,left:0,done:false},LST=[],wInt=null;
+function lRun(){const s=LST[L.i];if(!s){L.on=false;L.done=true;return render();}
+  if(s.say){L.left=0;render();speak(s.say,()=>{if(L.on&&!L.paused){L.i++;lRun();}});}
+  else{L.left=s.wait;render();clearInterval(wInt);wInt=setInterval(()=>{if(!L.on||L.paused)return;L.left--;const c=$("lcount");if(c)c.textContent=L.left+"s";if(L.left<=0){clearInterval(wInt);L.i++;lRun();}},1000);}}
+
+/* ---------------------------------------------------------------- Sections 2 and 3 clocks */
+let C={sec:0,left:0,run:false,end:0},cInt=null;
+const left=()=>C.run?Math.max(0,Math.ceil((C.end-Date.now())/1000)):C.left;
+function cSet(sec,min){C={sec,left:min*60,run:false,end:0};}
+function cGo(){C.end=Date.now()+left()*1000;C.run=true;clearInterval(cInt);cInt=setInterval(()=>{if(!C.run)return;const l=left();if(l===0){C.run=false;C.left=0;}const b=$("bigclock");if(b){b.textContent=fmt(l);b.classList.toggle("low",l<=300);}if(l===0)render();},500);render();}
+function cStop(){C.left=left();C.run=false;render();}
+const fmt=l=>`${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`;
+
+/* ---------------------------------------------------------------- score estimate */
+// Rough linear estimate. Official ETS conversion tables differ from form to form.
+const scaled={l:r=>Math.round(31+r*37/50),s:r=>Math.round(31+r*37/40),r:r=>Math.round(31+r*36/50)};
+const total=()=>Math.round((scaled.l(M.raw.l)+scaled.s(M.raw.s)+scaled.r(M.raw.r))*10/3);
+const band=t=>t>=627?"C1":t>=543?"B2":t>=460?"B1":t>=337?"A2":"below A2";
+
+/* ---------------------------------------------------------------- views */
+const STEPS=[["Before class","Make a version and print"],["Section 1","Listening · 50 · about 35 min"],["Section 2","Structure and Written Expression · 40 · 25 min"],["Section 3","Reading · 50 · 55 min"],["Score it","Raw scores → estimate"]];
+const THEME='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>';
+function stepView(){
+  if(M.step===0)return `<div class="card"><h2>Before class</h2>
+    <div class="facts"><div><b>Section 1 · Listening</b><span>50 questions read aloud by the browser. The test book shows only the options.</span></div><div><b>Section 2 · Structure and Written Expression</b><span>15 Structure + 25 Written Expression, drawn from Grammar Practice.</span></div><div><b>Section 3 · Reading</b><span>5 passages, 50 questions, from ITP Reading.</span></div></div>
+    <p class="note">${M.refs?`Version <b>${versionCode()}</b>, made ${M.made||""}. Every printout and the key match this version until you make a new one.`:"Make a version first: it draws Section 2 from the grammar bank so the booklet and the key match."}</p>
+    <div class="bar"><button class="btn${M.refs?" alt":""}" data-act="make">${M.refs?"Make a new version":"Make a version"}</button>
+      <button class="btn alt" data-act="pbook"${M.refs?"":" disabled"}>Print test book</button><button class="btn alt" data-act="psheet">Print answer sheet</button><button class="btn alt" data-act="pkey"${M.refs?"":" disabled"}>Print answer key</button></div>
+    <p class="note">Listening and Reading use the same questions as the ITP Listening and ITP Reading pages, so use this mock before practicing with those, or after a break. A new Listening and Reading section can be added later.</p></div>`;
+  if(M.step===1){if(!LS)return `<div class="card"><p class="warn">The listening data could not be loaded.</p></div>`;
+    const s=LST[L.i],n=s?s.n:1,x=LQ[n-1];
+    if(!L.on&&!L.done)return `<div class="card"><h2>Section 1 · Listening Comprehension</h2><p class="lede">The whole section plays straight through, with 12 seconds to answer each question. Students mark the answer sheet. Choose voices on the <a href="./listening.html" style="color:inherit">ITP Listening</a> page.</p>
+      <div class="bar"><button class="btn" data-act="lstart">Start Section 1</button></div></div>`;
+    if(L.done)return `<div class="card"><h2>Section 1 finished</h2><p class="lede">Collect pens, then move on to Section 2.</p><div class="bar"><button class="btn" data-step="2">Go to Section 2</button><button class="btn alt" data-act="lstart">Play Section 1 again</button></div></div>`;
+    const st=L.paused?"Paused":s.wait?`Answer now <span class="count" id="lcount">${L.left}s</span>`:"Listening…";
+    return `<div class="card"><div class="bar"><span class="qn">${n}</span><span class="note">of 50 · Part ${x.part}</span><span class="sp"></span><div class="status">${st}</div></div>
+      <div class="opts">${x.opts.map((o,j)=>`<div class="opt"><span class="disc">${LET[j]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+      <div class="progress"><i style="width:${Math.round(100*(n-1)/50)}%"></i></div>
+      <div class="bar">${L.paused?`<button class="btn" data-act="lresume">Resume</button>`:`<button class="btn" data-act="lpause">Pause</button>`}<span class="sp"></span><button class="btn alt" data-act="lstop">Stop</button></div></div>`;}
+  if(M.step===2||M.step===3){const sec=M.step,min=sec===2?25:55;if(C.sec!==sec)cSet(sec,min);const l=left();
+    return `<div class="card"><h2>Section ${sec} · ${sec===2?"Structure and Written Expression":"Reading Comprehension"}</h2>
+      <p class="note">${sec===2?"Questions 1–15 Structure, 16–40 Written Expression, in the test book. About 37 seconds a question.":"Five passages, about 11 minutes each. Students may answer in any order."}</p>
+      <div class="big${l<=300&&l>0?" low":""}" id="bigclock">${fmt(l)}</div>${l===0?`<p class="warn">Time. Stop work on Section ${sec}.</p>`:""}
+      <div class="bar">${C.run?`<button class="btn" data-act="cstop">Pause</button>`:`<button class="btn" data-act="cgo"${l?"":" disabled"}>${l<min*60?"Resume":"Start the clock"}</button>`}<button class="btn alt" data-act="creset">Reset</button><span class="sp"></span>
+        <button class="btn alt" data-step="${sec+1}">Go to ${sec===2?"Section 3":"scoring"}</button></div></div>`;}
+  const t=total(),st=(k,lab,max)=>`<div class="s"><b>${lab}</b><div class="stepper"><button data-raw="${k}" data-v="-1" aria-label="${lab} minus one">−</button><output>${M.raw[k]}</output><button data-raw="${k}" data-v="1" aria-label="${lab} plus one">+</button></div><span class="note">of ${max} right · section score about ${scaled[k](M.raw[k])}</span></div>`;
+  return `<div class="card"><h2>Score it</h2><p class="note">Mark the answer sheets with the key, then enter one student’s number right in each section.</p>
+    <div class="score">${st("l","Listening",50)}${st("s","Structure and Written Expression",40)}${st("r","Reading",50)}</div>
+    <div class="total"><b>${t}</b><span>estimated total · CEFR ${band(t)}</span></div>
+    <p class="note">This is a rough estimate on the 310–677 scale. Official ETS conversion tables differ from one test form to another, so treat it as a guide to progress, not a predicted score. CEFR cut scores: A2 337, B1 460, B2 543, C1 627.</p></div>`;}
+function render(){
+  $("app").innerHTML=`<div class="top"><a class="back" href="./index.html">← TOEFL ITP</a><span class="sp"></span><button class="iconbtn" data-act="theme" aria-label="Toggle light or dark">${THEME}</button></div>
+    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL ITP · Full mock test</span><h1>Mock Test</h1></div></div>
+    <p class="lede">All three sections in test order and at test timing, about two hours. Listening plays from this page; Sections 2 and 3 are on paper with a clock on the projector.</p>
+    <div class="steps">${STEPS.map(([b,s],i)=>`<button class="step" data-step="${i}" aria-pressed="${M.step===i}"><i>${i?`Step ${i+1}`:"Step 1"}</i><b>${b}</b><span>${s}</span></button>`).join("")}</div>
+    ${stepView()}`;}
+
+/* ---------------------------------------------------------------- printing */
+const head=t=>`<div class="ph"><b>TOEFL ITP Mock Test · ${t}</b><span>Version ${versionCode()}</span></div>`;
+function printBook(){resolve();let w=0;
+  const s1=`<div class="sec">${head("Test book")}<h2>Section 1 · Listening Comprehension</h2><p class="dir">You will hear the conversations, talks and questions only once. Choose the best answer and mark it on your answer sheet.</p>
+    <div class="bk">${LQ.map(x=>`<div class="q"><b>${x.n}.</b><div class="o">${x.opts.map((o,j)=>`<span>(${LET[j]}) ${esc(o)}</span>`).join("")}</div></div>`).join("")}</div></div>`;
+  const s2=`<div class="sec">${head("Test book")}<h2>Section 2 · Structure and Written Expression</h2><p class="dir">Questions 1–15: choose the word or phrase that best completes the sentence. Questions 16–40: choose the one underlined part that must be changed.</p>
+    <div class="bk">${S2.map((x,i)=>x.k==="str"?`<div class="q"><b>${i+1}.</b> ${x.q.s[0]}________${x.q.s[1]?" "+x.q.s[1]:""}<div class="o">${opts(x).map((o,j)=>`<span>(${LET[j]}) ${o}</span>`).join("")}</div></div>`
+      :`<div class="q we"><b>${i+1}.</b> ${(w=0,x.q.p.map(([t,u])=>u?`<u>${t}</u><sub>${LET[w++]}</sub>`:t).join(""))}</div>`).join("")}</div></div>`;
+  let n=1;const s3=RS?`<div class="sec">${head("Test book")}<h2>Section 3 · Reading Comprehension</h2><p class="dir">Read each passage and answer the questions that follow it.</p><div class="bk">${RS.passages.map((p,pi)=>`<div class="${pi?"pblock":""}"><b>${esc(p.title)}</b>
+      <div class="pas">${p.paras.map((t,j)=>`<p><b>¶${j+1}</b><span>${esc(t)}</span></p>`).join("")}</div>${p.questions.map(q=>`<div class="q"><b>${n++}.</b> ${esc(q.q)}<div class="o">${q.opts.map((o,j)=>`<span>(${LET[j]}) ${esc(o)}</span>`).join("")}</div></div>`).join("")}</div>`).join("")}</div></div>`:"";
+  $("print-book").innerHTML=s1+s2+s3;document.body.className="p-book";print();}
+function printSheet(){const bub=n=>`<div><b>${n}</b>${LET.split("").map(l=>`<i>${l}</i>`).join("")}</div>`,rng=k=>Array.from({length:k},(_,i)=>bub(i+1)).join("");
+  $("print-sheet").innerHTML=`<div class="ph"><b>TOEFL ITP Mock Test · Answer sheet</b><span>Name: ______________________</span><span>Date: __________</span><span>Version: ______</span></div>
+    <div class="cols"><h4>Section 1 · Listening</h4>${rng(50)}<h4>Section 2 · Structure and Written Expression</h4>${rng(40)}<h4>Section 3 · Reading</h4>${rng(50)}</div>`;
+  document.body.className="p-sheet";print();}
+function printKey(){resolve();const g=(arr)=>`<div class="g">${arr.map((a,i)=>`<span><b>${i+1}</b> ${LET[a]}</span>`).join("")}</div>`;
+  const rk=RS?RS.passages.flatMap(p=>p.questions.map(q=>q.a)):[];
+  $("print-key").innerHTML=`<div class="key">${head("Answer key")}<h3>Section 1 · Listening</h3>${g(LQ.map(x=>x.a))}<h3>Section 2 · Structure and Written Expression</h3>${g(S2.map(ans))}
+    <p>Written Expression corrections: ${S2.map((x,i)=>x.k==="we"?`${i+1} ${esc(x.q.p.filter(s=>s[1])[x.q.a][0])} → ${esc(x.q.f||"delete")}`:"").filter(Boolean).join(" · ")}</p>
+    <h3>Section 3 · Reading</h3>${g(rk)}<p>Explanations for Sections 1 and 3 are in the answer keys of the ITP Listening and ITP Reading pages.</p></div>`;
+  document.body.className="p-key";print();}
+addEventListener("afterprint",()=>{document.body.className="";});
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.step){if(M.step===1&&+d.step!==1&&L.on){hush();clearInterval(wInt);L.on=false;}M.step=+d.step;save();return render();}
+  if(d.raw){const max={l:50,s:40,r:50}[d.raw];M.raw[d.raw]=Math.max(0,Math.min(max,M.raw[d.raw]+(+d.v)));save();return render();}
+  switch(d.act){
+    case "theme":{const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(err){}return;}
+    case "make":makeVersion();resolve();return render();
+    case "pbook":return printBook();case "psheet":return printSheet();case "pkey":return printKey();
+    case "lstart":LST=lSteps();L={on:true,paused:false,i:0,left:0,done:false};return lRun();
+    case "lpause":L.paused=true;hush();clearInterval(wInt);return render();
+    case "lresume":L.paused=false;if(LST[L.i]&&LST[L.i].wait){render();clearInterval(wInt);wInt=setInterval(()=>{if(!L.on||L.paused)return;L.left--;const c=$("lcount");if(c)c.textContent=L.left+"s";if(L.left<=0){clearInterval(wInt);L.i++;lRun();}},1000);}else lRun();return;
+    case "lstop":hush();clearInterval(wInt);L={on:false,paused:false,i:0,left:0,done:false};return render();
+    case "cgo":return cGo();case "cstop":return cStop();case "creset":cSet(M.step,M.step===2?25:55);return render();}});
+window.toggleTheme=function(){const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(e){}};
+loadBank().then(()=>{resolve();if(M.refs&&S2.length!==40){M.refs=null;}render();}).catch(()=>{render();});
+})();
+</script>
+</body>
+</html>

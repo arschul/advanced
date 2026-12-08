@@ -26,6 +26,8 @@ template, design system, data shape and registration steps.
 | Advanced 4 set | `adv4.html` | own (Bricolage Grotesque + Newsreader) | `DATA.push({...})` |
 | Intensive course day | `intensive-b2-c1.html` | own | `DAYS_META` + `DAYS_HTML` (system fonts, see Appendix) |
 | Essay Coach lesson / prompt | `essay-coach.html` | Fraunces + Inter | `LESSONS`, `PROMPTS` |
+| TOEFL ITP section index | `toefl/index.html` | Literata + Figtree (Arena look) | hand-written tracks and ten-week plan |
+| TOEFL ITP mock test | `toefl/mock.html` | Literata + Figtree (Arena look) | none: Section 2 drawn from Grammar Practice, Sections 1 and 3 from the shared data files |
 | TOEFL Arena (team play) | `toefl/arena.html` | own (Literata + Figtree, warm paper) | none: reads Grammar Practice live, `toefl/data/listening.js` and `toefl/data/reading.js` |
 | ITP Listening section | `toefl/data/listening.js` (page `toefl/listening.html`) | Literata + Figtree (Arena look) | external data file, shared with the Arena |
 | ITP Reading section | `toefl/data/reading.js` (page `toefl/reading.html`) | Literata + Figtree (Arena look) | external data file, shared with the Arena |
