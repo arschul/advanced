@@ -14,7 +14,7 @@ preparation, projects and C1 vocabulary. Live at
 | [`essay-coach.html`](essay-coach.html) | Step-by-step essay lessons (A2–B2) and a TOEFL-style prompt bank |
 | [`toefl/`](toefl/) | TOEFL ITP section — index with practice by section, the Arena, the mock test and a ten-week plan |
 | [`toefl/mock.html`](toefl/mock.html) | Mock Test — all three sections in test order and timing, test book, answer sheet, rough score estimate |
-| [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in nine formats, from Grammar Practice and the ITP Listening and Reading data |
+| [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in ten formats, from Grammar Practice and the ITP Listening and Reading data |
 | [`toefl/listening.html`](toefl/listening.html) | ITP Listening — two full practice sections (data in `toefl/data/listening.js`, shared with the Arena) |
 | [`toefl/reading.html`](toefl/reading.html) | ITP Reading — two full practice sections (data in `toefl/data/reading.js`, shared with the Arena) |
 | [`toefl-itp.html`](toefl-itp.html) | TOEFL ITP Coach — Listening, Structure & Written Expression, Reading |
