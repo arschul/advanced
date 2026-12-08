@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!-- HUBGEN:leaf start -->
+<script>(function(){try{var k="arschul:theme",v=localStorage.getItem(k);
+if(!v){var o=["hub-theme","theme","gh-theme","adv-theme","reviews-theme","worksheets-theme",
+"vocab-theme","toefl-theme","stc-theme","wheelquest-theme","wba-theme","airtight-theme","efl-reader-theme"];
+for(var i=0;i<o.length;i++){var x=localStorage.getItem(o[i]);if(x==="light"||x==="dark"){v=x;break;}}
+v=v||"dark";localStorage.setItem(k,v);}
+var m=(v==="system")?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;
+document.documentElement.setAttribute("data-theme",m);}catch(e){}})();</script>
+<script defer src="https://arschul.github.io/assets/leaf.v1.js"></script>
+<!-- HUBGEN:leaf end -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITP Listening · Advanced Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141A26;--surface:#1C2433;--surface2:#253046;--text:#EEF0F4;--muted:#A3AAB8;--border:#2E3A50;--radius:20px;
+  --ink:#F2EDE2;--ink-text:#141A26;--dim:#7D8596;--chip:#2A3449;
+  --ok:#3BA59D;--ok-soft:rgba(59,165,157,.2);--ok-text:#8ADAD2;--warn-text:#F0C487;
+}
+:root[data-theme="light"]{
+  --bg:#F7F3EA;--surface:#FFFDF8;--surface2:#EEE7D7;--text:#1D2433;--muted:#5B6272;--border:#E3DCCB;
+  --ink:#1D2433;--ink-text:#F7F3EA;--dim:#6B7180;--chip:#F7F3EA;
+  --ok:#1F7A74;--ok-soft:#DCEFEA;--ok-text:#135E59;--warn-text:#8A5A17;
+}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:'Figtree',sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,select{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:22px 40px 24px;flex:1;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+.sp{flex:1}
+.iconbtn{border:1.5px solid var(--border);background:var(--surface);border-radius:12px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Literata',serif;font-size:40px;font-weight:600;letter-spacing:-.5px;line-height:1.15}
+.lede{font-size:16px;color:var(--muted);line-height:1.5;max-width:62ch}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{padding:9px 15px;border-radius:999px;border:1.5px solid var(--border);background:var(--chip);font-size:14px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.tabs{display:flex;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:4px;gap:4px}
+.tabs button{border:none;background:none;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--ink-text)}
+.panel{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.panel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.panel select{font-size:14px;padding:7px 8px;border-radius:10px;border:1.5px solid var(--border);background:var(--chip);max-width:240px}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:24px}
+.stage{padding:26px 36px;display:flex;flex-direction:column;gap:18px;min-height:420px}
+.meta{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--muted);flex-wrap:wrap}
+.tag{background:var(--surface2);color:var(--text);padding:4px 12px;border-radius:8px}
+.status{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800}
+.status .wave{display:inline-flex;gap:4px;align-items:flex-end;height:26px}
+.status .wave i{width:5px;border-radius:3px;background:var(--ok);animation:wave 1s ease-in-out infinite}
+.status .wave i:nth-child(2){animation-delay:.15s}.status .wave i:nth-child(3){animation-delay:.3s}.status .wave i:nth-child(4){animation-delay:.45s}
+@keyframes wave{0%,100%{height:6px}50%{height:26px}}
+.status .count{font-variant-numeric:tabular-nums;color:var(--warn-text)}
+.qtext{font-family:'Literata',serif;font-size:clamp(24px,2.4vw,32px);line-height:1.4;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:12px 16px;font-size:clamp(18px,1.7vw,23px);text-align:left;line-height:1.35}
+.disc{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--ink-text);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.opt.right .disc{background:#fff;color:var(--ok)}
+.opt.dim{color:var(--dim)}
+.opt.dim .disc{background:transparent;border:2px solid var(--border);color:var(--dim)}
+.why{background:var(--ok-soft);border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.5}
+.why b{display:block;font-size:14px;font-weight:800;color:var(--ok-text);margin-bottom:4px}
+.tr{background:var(--bg);border-radius:16px;padding:14px 18px;font-size:17px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.tr b{font-weight:800}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:none;background:var(--ink);color:var(--ink-text);border-radius:14px;padding:13px 22px;font-size:17px;font-weight:800}
+.btn.alt{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn:disabled{opacity:.4;cursor:default}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.strip button{width:38px;height:34px;border-radius:9px;border:1.5px solid var(--border);background:var(--chip);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.strip button.on{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+.strip button.done{border-color:var(--ok);color:var(--ok-text)}
+.strip .gap{width:10px}
+.progress{height:6px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.note{font-size:14px;color:var(--muted)}
+.warn{font-size:15px;color:var(--warn-text);font-weight:600}
+.review{display:flex;flex-direction:column;gap:10px}
+.rrow{display:grid;grid-template-columns:44px 52px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border);font-size:16px;line-height:1.5}
+.rrow b{font-size:18px}
+.rrow .l{font-weight:800;color:var(--ok-text);font-size:18px}
+footer{padding:18px 24px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.print{display:none}
+@media(max-width:800px){.wrap{padding:16px}.opts{grid-template-columns:1fr}.stage{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;color:#000}
+  .wrap,footer{display:none!important}
+  body.p-sheet #print-sheet,body.p-key #print-key{display:block}
+  .ph{font:12pt 'Figtree',sans-serif;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:10px;display:flex;gap:30px}
+  .ph b{font-size:14pt}
+  .cols{columns:3;column-gap:10mm;font:11pt 'Figtree',sans-serif}
+  .cols h4{font-size:10.5pt;margin:6px 0 4px;break-after:avoid}
+  .cols div{display:flex;gap:6px;align-items:center;padding:3px 0;break-inside:avoid}
+  .cols div b{width:22px}
+  .cols i{display:inline-flex;width:20px;height:20px;border:1.1px solid #000;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:9pt}
+  .key{font:10.5pt 'Figtree',sans-serif;line-height:1.45}
+  .key h3{font-size:12pt;margin:12px 0 4px;break-after:avoid}
+  .key p{margin:3px 0;break-inside:avoid}
+  .key .t{color:#333}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer>Part of <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
+<div class="print" id="print-sheet"></div>
+<div class="print" id="print-key"></div>
+<script src="./data/listening.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),LET="ABCD";
+const PKEY="adv:itp-listening:prefs";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DATA=(window.ITP_LISTENING&&window.ITP_LISTENING.sections)||[];
+let P={sec:0,mode:"exam",gap:12,rate:1,voices:{}};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PKEY)||"{}"));}catch(e){}
+function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify(P));}catch(e){}}
+if(P.sec>=DATA.length)P.sec=0;
+
+/* ---------------------------------------------------------------- questions in order */
+// Each question: {n, part, q, opts, a, why, group?, lines (what is heard before the question), intro?}
+function build(sec){
+  const Q=[];let n=1;
+  sec.a.forEach(it=>Q.push({n:n++,part:"A",q:it.q,opts:it.opts,a:it.a,why:it.why,conv:it.conv}));
+  sec.b.forEach((cv,g)=>cv.questions.forEach((qu,i)=>Q.push({n:n++,part:"B",q:qu.q,opts:qu.opts,a:qu.a,why:qu.why,group:{kind:"conversation",title:cv.title,lines:cv.conv,first:i===0,count:cv.questions.length,gi:g}})));
+  sec.c.forEach((t,g)=>t.questions.forEach((qu,i)=>Q.push({n:n++,part:"C",q:qu.q,opts:qu.opts,a:qu.a,why:qu.why,group:{kind:"talk",title:t.title,lines:sentences(t.speaker,t.text),first:i===0,count:t.questions.length,gi:g}})));
+  return Q;}
+function sentences(sp,text){return (text.match(/[^.!?]+[.!?]+["”’]?\s*/g)||[text]).map(s=>[sp,s.trim()]);}
+let SEC=DATA[P.sec],Q=SEC?build(SEC):[];
+const DIRECTIONS={
+  A:"Part A. In this part, you will hear short conversations between two people. After each conversation, you will hear a question. Choose the best answer.",
+  B:"Part B. In this part, you will hear longer conversations. After each conversation, you will hear several questions. Choose the best answer to each question.",
+  C:"Part C. In this part, you will hear several talks. After each talk, you will hear some questions. Choose the best answer to each question."};
+
+/* ---------------------------------------------------------------- voices */
+const SS=window.speechSynthesis;let VOICES=[];
+let ready=false;
+function loadVoices(){if(!SS)return;VOICES=SS.getVoices().filter(v=>/^en/i.test(v.lang));if(ready&&!X.on)render();}
+if(SS){SS.onvoiceschanged=loadVoices;loadVoices();}
+function pickDefault(role){if(!VOICES.length)return null;
+  const us=VOICES.filter(v=>/US/i.test(v.lang)),pool=us.length?us:VOICES;
+  const fem=pool.find(v=>/female|samantha|victoria|zira|jenny|aria|susan|karen|moira|tessa|ava|allison/i.test(v.name));
+  const mal=pool.find(v=>/male|daniel|david|alex|guy|fred|tom|james|mark|aaron|christopher/i.test(v.name)&&v!==fem);
+  if(role==="W")return fem||pool[0];
+  if(role==="M")return mal||pool.find(v=>v!==fem)||pool[0];
+  return pool.find(v=>v!==fem&&v!==mal)||mal||pool[0];}
+function voiceFor(role){const name=P.voices[role];return VOICES.find(v=>v.name===name)||pickDefault(role);}
+let speakToken=0;
+function speak(lines,done){ // lines: [[role,text]]; done() after the last line unless stopped
+  if(!SS){done&&done();return;}
+  const tok=++speakToken;SS.cancel();let i=0;const same=voiceFor("M")===voiceFor("W");
+  (function next(){if(tok!==speakToken)return;if(i>=lines.length){done&&done();return;}
+    const [r,t]=lines[i++],u=new SpeechSynthesisUtterance(t);const v=voiceFor(r);if(v)u.voice=v;
+    u.rate=P.rate*(r==="N"?.95:1);u.pitch=same?(r==="W"?1.25:r==="M"?.8:1):1;
+    u.onend=()=>setTimeout(next,r==="N"?200:400);u.onerror=()=>setTimeout(next,100);SS.speak(u);})();}
+function hush(){speakToken++;if(SS)SS.cancel();}
+
+/* ---------------------------------------------------------------- exam run-through */
+// steps: {k:"say",lines,n} | {k:"wait",sec,n}; n = the question shown on screen
+function steps(){const S=[];let lastPart="";
+  Q.forEach(x=>{
+    if(x.part!==lastPart){S.push({k:"say",lines:[["N",DIRECTIONS[x.part]]],n:x.n,start:true});lastPart=x.part;}
+    if(x.part==="A")S.push({k:"say",lines:x.conv,n:x.n,start:true});
+    else if(x.group.first){const to=x.n+x.group.count-1;
+      S.push({k:"say",lines:[["N",`Questions ${x.n} through ${to}. Listen to a ${x.group.kind}.`]],n:x.n,start:true});
+      S.push({k:"say",lines:x.group.lines,n:x.n});}
+    S.push({k:"say",lines:[["N",`Number ${x.n}. ${x.q}`]],n:x.n,start:x.part!=="A"&&!x.group.first,ask:true});
+    S.push({k:"wait",sec:P.gap,n:x.n});});
+  S.push({k:"say",lines:[["N","This is the end of the listening section."]],n:Q.length,end:true});
+  return S;}
+let X={on:false,paused:false,i:0,left:0,asked:{},done:false},STEPS=[],waitInt=null;
+function run(){const s=STEPS[X.i];if(!s){X.on=false;X.done=true;render();return;}
+  if(s.ask)X.asked[s.n]=1;
+  if(s.k==="say"){X.left=0;render();speak(s.lines,()=>{if(X.on&&!X.paused){X.i++;run();}});}
+  else{X.left=s.sec;render();clearInterval(waitInt);
+    waitInt=setInterval(()=>{if(!X.on||X.paused)return;X.left--;paintStatus();if(X.left<=0){clearInterval(waitInt);X.i++;run();}},1000);}}
+function startExam(){STEPS=steps();X={on:true,paused:false,i:0,left:0,asked:{},done:false};run();}
+function pauseExam(){X.paused=true;hush();clearInterval(waitInt);render();}
+function resumeExam(){X.paused=false;const s=STEPS[X.i];if(s&&s.k==="wait"){render();clearInterval(waitInt);
+    waitInt=setInterval(()=>{if(!X.on||X.paused)return;X.left--;paintStatus();if(X.left<=0){clearInterval(waitInt);X.i++;run();}},1000);}else run();}
+function jump(dir){hush();clearInterval(waitInt);const curN=STEPS[X.i]?STEPS[X.i].n:1;
+  let target;
+  if(dir>0){target=STEPS.findIndex((s,i)=>i>X.i&&s.start&&s.n>curN);}
+  else{const startOfCur=STEPS.findIndex(s=>s.start&&s.n===curN&&!/^Part /.test((s.lines[0]||[])[1]||""));
+    target=X.i>startOfCur+1?startOfCur:STEPS.findIndex(s=>s.start&&s.n===curN-1&&!/^Part /.test((s.lines[0]||[])[1]||""));}
+  if(target<0)target=dir>0?STEPS.length-1:0;
+  X.i=target;X.paused=false;X.on=true;X.done=false;run();}
+function stopExam(){hush();clearInterval(waitInt);X={on:false,paused:false,i:0,left:0,asked:{},done:false};render();}
+
+/* ---------------------------------------------------------------- study one by one */
+let S={i:0,shown:{},tr:{}};
+function playItem(x,withGroup){
+  if(x.part==="A")return speak(x.conv.concat([["N",x.q]]));
+  speak((withGroup?x.group.lines:[]).concat([["N",x.q]]));}
+
+/* ---------------------------------------------------------------- views */
+const THEME='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>';
+function optsView(x,reveal){return `<div class="opts">${x.opts.map((o,j)=>`<div class="opt${reveal?(j===x.a?" right":" dim"):""}"><span class="disc">${LET[j]}</span><span>${esc(o)}</span></div>`).join("")}</div>`;}
+function transcript(lines){return `<div class="tr">${lines.map(([r,t])=>`<span><b>${r==="M"?"Man":r==="W"?"Woman":"Narrator"}:</b> ${esc(t)}</span>`).join("")}</div>`;}
+function partName(x){return x.part==="A"?"Part A · Short conversations":x.part==="B"?"Part B · Longer conversations":"Part C · Talks";}
+function voicePanel(){
+  if(!SS)return `<div class="panel"><span class="warn">This browser cannot read aloud. Chrome and Edge include English voices.</span></div>`;
+  if(!VOICES.length)return `<div class="panel"><span class="warn">No English voices found yet. Chrome and Edge include them; on Windows you can add one under Settings › Time & language › Speech.</span></div>`;
+  const sel=(role,label)=>{const cur=voiceFor(role);return `<label>${label}<select data-voice="${role}">${VOICES.map(v=>`<option value="${esc(v.name)}"${cur&&cur.name===v.name?" selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join("")}</select></label>`;};
+  return `<div class="panel">${sel("W","Woman")}${sel("M","Man")}${sel("N","Narrator")}
+    <label>Speed<span class="bar">${[.9,1,1.1].map(r=>`<button class="pill" data-rate="${r}" aria-pressed="${P.rate===r}">${r===1?"Normal":r<1?"Slower":"Faster"}</button>`).join("")}</span></label>
+    <button class="pill" data-act="test">Test voices</button></div>`;}
+function examView(){
+  const s=STEPS[X.i],n=s?s.n:1,x=Q[n-1];
+  if(!X.on&&!X.done)return `<div class="card stage">
+      <div class="meta"><span class="tag">Exam run-through</span><span>${Q.length} questions · about ${Math.round((Q.length*(P.gap+14))/60)} minutes</span></div>
+      <p class="qtext">The whole section plays straight through, as on test day. Students mark their answers on the printed answer sheet.</p>
+      <div class="bar"><span class="note" style="font-size:15px;font-weight:700">Time to answer after each question</span>${[8,12,15].map(g=>`<button class="pill" data-gap="${g}" aria-pressed="${P.gap===g}">${g} s</button>`).join("")}</div>
+      <p class="note">Questions are not printed on the real test, only the four options. The options appear here on screen as they would in the test book.</p>
+      <div class="ctl" style="margin-top:auto"><button class="btn" data-act="start">Start the section</button><button class="btn alt" data-act="psheet">Print answer sheet</button></div></div>`;
+  if(X.done)return `<div class="card stage"><div class="meta"><span class="tag">Finished</span></div>
+      <p class="qtext">That’s the end of the section. Check answers together, one by one or all at once.</p>
+      <div class="ctl"><button class="btn" data-act="tostudy">Go through the answers</button><button class="btn alt" data-act="review">Show all answers</button><button class="btn alt" data-act="pkey">Print answer key</button><button class="btn alt" data-act="restart">Start again</button></div></div>`;
+  const pct=Math.round(100*(n-1)/Q.length);
+  const status=X.paused?`<span>Paused</span>`:s.k==="wait"?`<span>Answer now</span><span class="count" id="count">${X.left}s</span>`
+    :`<span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Listening…</span>`;
+  const head=x.part!=="A"?`<span>${esc(x.group.title)}</span>`:"";
+  return `<div class="card stage">
+      <div class="meta"><span class="tag">${partName(x)}</span><span>Question ${n} of ${Q.length}</span>${head}</div>
+      <div class="status" id="status">${status}</div>
+      ${optsView(x,false)}
+      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="ctl"><button class="btn alt" data-act="back">⟲ Back</button>${X.paused?`<button class="btn" data-act="resume">Resume</button>`:`<button class="btn" data-act="pause">Pause</button>`}<button class="btn alt" data-act="skip">Skip ›</button><span class="sp"></span><button class="btn alt" data-act="stop">Stop</button></div></div>`;}
+function paintStatus(){const c=$("count");if(c)c.textContent=X.left+"s";}
+function studyView(){
+  const x=Q[S.i],rv=!!S.shown[x.n],tr=!!S.tr[x.n];
+  const lines=x.part==="A"?x.conv:x.group.lines;
+  const strip=Q.map((y,i)=>`${i&&Q[i-1].part!==y.part?`<span class="gap"></span>`:""}<button class="${i===S.i?"on":S.shown[y.n]?"done":""}" data-go="${i}" aria-label="Question ${y.n}">${y.n}</button>`).join("");
+  return `<div class="card stage">
+      <div class="meta"><span class="tag">${partName(x)}</span><span>Question ${x.n} of ${Q.length}</span>${x.part!=="A"?`<span>${esc(x.group.title)}</span>`:""}</div>
+      <p class="qtext">${esc(x.q)}</p>
+      ${optsView(x,rv)}
+      ${rv?`<div class="why"><b>Answer ${LET[x.a]}</b>${esc(x.why)}</div>`:""}
+      ${tr?transcript(lines):""}
+      <div class="ctl">
+        ${x.part==="A"?`<button class="btn" data-act="play">▶ Play</button>`:`<button class="btn" data-act="playgroup">▶ Play the ${x.group.kind}</button><button class="btn alt" data-act="play">🔈 Question only</button>`}
+        <button class="btn alt" data-act="hush">■ Stop</button>
+        <button class="btn alt" data-act="tr" aria-pressed="${tr}">${tr?"Hide transcript":"Transcript"}</button>
+        <button class="btn alt" data-act="show">${rv?"Hide answer":"Show answer"}</button>
+        <span class="sp"></span>
+        <button class="btn alt" data-act="prev"${S.i?"":" disabled"}>‹ Previous</button><button class="btn" data-act="next"${S.i<Q.length-1?"":" disabled"}>Next ›</button></div></div>
+    <div class="strip">${strip}</div>`;}
+function reviewView(){
+  return `<div class="card stage"><div class="meta"><span class="tag">All answers</span><span>${Q.length} questions</span><span class="sp"></span><button class="pill" data-act="closereview">Back</button></div>
+    <div class="review">${Q.map(x=>`<div class="rrow"><b>${x.n}</b><span class="l">${LET[x.a]}</span><span>${esc(x.opts[x.a])} <span class="note">· ${esc(x.why)}</span></span></div>`).join("")}</div></div>`;}
+let showVoices=false,showReview=false;
+function render(){
+  if(!SEC){$("app").innerHTML=`<p class="warn">The listening data could not be loaded.</p>`;return;}
+  $("app").innerHTML=`<div class="top"><a class="back" href="../index.html">← Advanced Hub</a><span class="sp"></span>
+      <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark">${THEME}</button></div>
+    <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">TOEFL ITP · Listening</span><h1>${esc(SEC.title)}</h1></div>
+      <span class="sp"></span>${DATA.length>1?`<div class="bar">${DATA.map((d,i)=>`<button class="pill" data-sec="${i}" aria-pressed="${P.sec===i}">${esc(d.title)}</button>`).join("")}</div>`:""}</div>
+    <p class="lede">A full Listening section: 30 short conversations, 2 longer conversations and 3 talks, read aloud by your browser’s voices. Run it like the real test, or go through it one question at a time with the class.</p>
+    <div class="bar"><div class="tabs" role="tablist"><button role="tab" data-mode="exam" aria-selected="${P.mode==="exam"}">Exam run-through</button><button role="tab" data-mode="study" aria-selected="${P.mode==="study"}">One by one</button></div>
+      <span class="sp"></span><button class="pill" data-act="voices" aria-pressed="${showVoices}">Voices and speed</button><button class="pill" data-act="psheet">Answer sheet</button><button class="pill" data-act="pkey">Answer key</button></div>
+    ${showVoices?voicePanel():""}
+    ${showReview?reviewView():P.mode==="exam"?examView():studyView()}`;}
+
+/* ---------------------------------------------------------------- printing */
+function printSheet(){const parts=["A","B","C"];
+  $("print-sheet").innerHTML=`<div class="ph"><b>TOEFL ITP Listening · ${esc(SEC.title)}</b><span>Name: ______________________</span><span>Date: __________</span></div>
+    <div class="cols">${parts.map(p=>`<h4>Part ${p}</h4>`+Q.filter(x=>x.part===p).map(x=>`<div><b>${x.n}</b>${LET.split("").map(l=>`<i>${l}</i>`).join("")}</div>`).join("")).join("")}</div>`;
+  document.body.className="p-sheet";print();}
+function printKey(){
+  const tx=SEC.b.map((cv,i)=>`<p><b>Part B · ${esc(cv.title)}</b></p>`+cv.conv.map(([r,t])=>`<p class="t">${r==="M"?"Man":"Woman"}: ${esc(t)}</p>`).join(""))
+    .concat(SEC.c.map(t=>`<p><b>Part C · ${esc(t.title)}</b></p><p class="t">${esc(t.text)}</p>`)).join("");
+  const ta=SEC.a.map((it,i)=>`<p><b>${i+1}.</b> <span class="t">${it.conv.map(([r,t])=>`${r==="M"?"Man":"Woman"}: ${esc(t)}`).join(" ")} Narrator: ${esc(it.q)}</span></p>`).join("");
+  $("print-key").innerHTML=`<div class="key"><div class="ph"><b>Answer key · TOEFL ITP Listening · ${esc(SEC.title)}</b></div>
+    ${["A","B","C"].map(p=>`<h3>Part ${p}</h3>`+Q.filter(x=>x.part===p).map(x=>`<p><b>${x.n}. ${LET[x.a]}</b> ${esc(x.opts[x.a])} — <span class="t">${esc(x.why)}</span></p>`).join("")).join("")}
+    <h3>Transcripts · Part A</h3>${ta}<h3>Transcripts · Parts B and C</h3>${tx}</div>`;
+  document.body.className="p-key";print();}
+addEventListener("afterprint",()=>{document.body.className="";});
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.mode){P.mode=d.mode;showReview=false;if(d.mode==="study")stopExam();savePrefs();return render();}
+  if(d.sec){P.sec=+d.sec;SEC=DATA[P.sec];Q=build(SEC);S={i:0,shown:{},tr:{}};stopExam();savePrefs();return render();}
+  if(d.gap){P.gap=+d.gap;savePrefs();return render();}
+  if(d.rate){P.rate=+d.rate;savePrefs();return render();}
+  if(d.go){S.i=+d.go;hush();return render();}
+  switch(d.act){
+    case "theme":{const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(err){}return;}
+    case "voices":showVoices=!showVoices;return render();
+    case "test":return speak([["W","This is the woman’s voice."],["M","And this is the man’s voice."],["N","Number one. What does the man mean?"]]);
+    case "start":case "restart":return startExam();
+    case "pause":return pauseExam();
+    case "resume":return resumeExam();
+    case "skip":return jump(1);
+    case "back":return jump(-1);
+    case "stop":return stopExam();
+    case "tostudy":P.mode="study";S.i=0;stopExam();savePrefs();return render();
+    case "review":showReview=true;return render();
+    case "closereview":showReview=false;return render();
+    case "play":return playItem(Q[S.i],false);
+    case "playgroup":return playItem(Q[S.i],true);
+    case "hush":return hush();
+    case "tr":S.tr[Q[S.i].n]=!S.tr[Q[S.i].n];return render();
+    case "show":S.shown[Q[S.i].n]=!S.shown[Q[S.i].n];return render();
+    case "prev":if(S.i>0){S.i--;hush();}return render();
+    case "next":if(S.i<Q.length-1){S.i++;hush();}return render();
+    case "psheet":return printSheet();
+    case "pkey":return printKey();
+  }});
+document.addEventListener("change",e=>{const s=e.target.closest("[data-voice]");if(!s)return;P.voices[s.dataset.voice]=s.value;savePrefs();});
+document.addEventListener("keydown",e=>{if(e.target.closest("select,input"))return;
+  if(P.mode==="study"&&!showReview){if(e.key==="ArrowRight"&&S.i<Q.length-1){S.i++;hush();render();}else if(e.key==="ArrowLeft"&&S.i>0){S.i--;hush();render();}}
+  else if(P.mode==="exam"&&X.on&&e.key===" "){e.preventDefault();X.paused?resumeExam():pauseExam();}});
+window.toggleTheme=function(){const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(e){}};
+ready=true;render();
+})();
+</script>
+</body>
+</html>

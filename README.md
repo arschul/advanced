@@ -13,6 +13,7 @@ preparation, projects and C1 vocabulary. Live at
 | [`intensive-b2-c1.html`](intensive-b2-c1.html) | 17-day B2 → C1 evening intensive with printable worksheets |
 | [`essay-coach.html`](essay-coach.html) | Step-by-step essay lessons (A2–B2) and a TOEFL-style prompt bank |
 | [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in six formats, questions drawn live from Grammar Practice |
+| [`toefl/listening.html`](toefl/listening.html) | ITP Listening — full practice sections (data in `toefl/data/listening.js`, shared with the Arena) |
 | [`toefl-itp.html`](toefl-itp.html) | TOEFL ITP Coach — Listening, Structure & Written Expression, Reading |
 | [`grammar/`](grammar/) | Grammar Practice — 30 sessions, 11 error-correction sheets (in `toefl/`), and the test builder (`grammar/test.html`) |
 | [`project-lab.html`](project-lab.html) | Project Lab — 12 multi-session team projects (data in `projects-data.js`, shared with the teacher dashboard) |
@@ -30,6 +31,7 @@ Before every push (needs `node`):
 python3 tools/check_content.py
 python3 tools/check_balance.py
 python3 tools/check_grammar.py
+python3 tools/check_listening.py
 python3 tools/sync_grammar.py --check
 ```
 
