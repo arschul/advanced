@@ -177,6 +177,16 @@ footer a{color:var(--muted)}
 .rise{animation:rise .35s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .print{display:none}
+.fmt:disabled{opacity:.4;cursor:default;box-shadow:none}
+.fmt small{font-size:12px;font-weight:700;color:var(--muted)}
+.big-lede{font-size:clamp(19px,1.8vw,24px);line-height:1.5;color:var(--muted);max-width:60ch}
+.tr{background:var(--bg);border-radius:16px;padding:16px 20px;font-size:17px;line-height:1.65;max-height:46vh;overflow:auto}
+.tr span{display:block}
+.steps{display:flex;flex-direction:column;gap:10px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;padding-left:1.4em}
+.perf{display:flex;align-items:center;gap:18px}
+.keyrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.keyrow button{width:64px;height:64px;border-radius:50%;border:2px solid var(--border);background:var(--chip);font-size:26px;font-weight:800}
+.keyrow button[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
 @media(max-width:900px){.wrap{padding:16px}.court{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
@@ -184,7 +194,10 @@ footer a{color:var(--muted)}
   :root,:root[data-theme]{--bg:#fff;--text:#000}
   body{background:#fff;color:#000}
   .wrap,footer{display:none!important}
-  body.p-cards #print-cards,body.p-sheet #print-sheet{display:block}
+  body.p-cards #print-cards,body.p-sheet #print-sheet,body.p-slips #print-slips{display:block}
+  .slips{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .slips div{border:1px dashed #999;padding:14px 16px;min-height:38mm;break-inside:avoid;font:12pt 'Figtree',sans-serif;display:flex;flex-direction:column;gap:6px}
+  .slips b{font:600 18pt 'Literata',serif}
   .cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:262mm;border:1px dashed #999}
   .cards div{display:flex;align-items:center;justify-content:center;font:800 190pt 'Figtree',sans-serif;border:1px dashed #999}
   .sheet h3{font:700 15pt 'Figtree',sans-serif;border-bottom:1.5px solid #000;padding-bottom:6px;margin-bottom:10px}
@@ -200,7 +213,8 @@ footer a{color:var(--muted)}
 <footer>Part of <a href="../index.html">Advanced Hub</a> · Phil Young’s English School</footer>
 <div class="print" id="print-cards"></div>
 <div class="print" id="print-sheet"></div>
-
+<div class="print" id="print-slips"></div>
+<script src="./data/listening.js"></script>
 <script>
 (function(){
 "use strict";
@@ -245,8 +259,41 @@ const FORMATS={
   bet:{name:"Confidence bet",blurb:"Bet 1–3 points per answer. A 1-point bet is safe; a wrong 3-point bet costs 2.",kinds:["str","we"],
         phases:["Think","Bet","Reveal"]},
   sprint:{name:"Pacing sprint",blurb:"Real ITP pace: about 37 seconds a question, clock on screen. Answers reviewed at the end.",kinds:["str","we"],
-        phases:["Sprint","Review"]}};
-const TIME={think:30,discuss:60,court:30,alone:45,team:60,sprint:37,commit:45};
+        phases:["Sprint","Review"]},
+  dicto:{name:"Dictogloss",blurb:"A talk plays twice. Notes alone, then each team rebuilds it on paper and answers its questions.",kinds:["talk"],
+        phases:["First listen","Second listen","Rebuild","Compare","Questions"]},
+  improv:{name:"Part A Improv",blurb:"Each team writes and acts out a two-line exchange around a secret expression. The others say what it means.",kinds:[],
+        phases:["Write","Perform","Reveal"]}};
+// which practice each format works with: g grammar, l listening
+const SRC={vote:"gl",two:"g",court:"g",relay:"g",bet:"gl",sprint:"g",dicto:"l",improv:"l"};
+const TIME={think:30,discuss:60,court:30,alone:45,team:60,sprint:37,commit:45,rebuild:240,write:300};
+
+/* ---------------------------------------------------------------- listening (toefl/data/listening.js) */
+const LIS=(window.ITP_LISTENING&&window.ITP_LISTENING.sections)||[];
+const IDIOMS=[
+  ["hit the books","study hard"],["under the weather","a little sick"],["a piece of cake","very easy"],["I’m all ears","I’m ready to listen"],
+  ["call it a day","stop working for today"],["on the fence","not able to decide"],["break the ice","make people feel relaxed"],["cost an arm and a leg","be very expensive"],
+  ["keep an eye on","watch carefully"],["take a rain check","accept another time instead"],["up to my ears in","very busy with"],["no wonder","that explains it"],
+  ["I couldn’t agree more","I agree completely"],["you can say that again","that’s very true"],["not my cup of tea","not something I like"],["it slipped my mind","I forgot"],
+  ["count me in","I want to join"],["sleep on it","think about it until tomorrow"],["get the hang of","learn how to do"],["in the same boat","in the same difficult situation"],
+  ["it’s up to you","you decide"],["beats me","I don’t know"],["a long shot","something unlikely to work"],["out of the question","impossible"]];
+const SS=window.speechSynthesis;let VOICES=[];
+function loadVoices(){if(SS)VOICES=SS.getVoices().filter(v=>/^en/i.test(v.lang));}
+if(SS){SS.onvoiceschanged=loadVoices;loadVoices();}
+function vprefs(){try{return JSON.parse(localStorage.getItem("adv:itp-listening:prefs")||"{}");}catch(e){return {};}}
+function pickVoice(role){const p=vprefs(),name=(p.voices||{})[role],v=VOICES.find(o=>o.name===name);if(v)return v;if(!VOICES.length)return null;
+  const us=VOICES.filter(o=>/US/i.test(o.lang)),pool=us.length?us:VOICES;
+  const fem=pool.find(o=>/female|samantha|victoria|zira|jenny|aria|susan|karen|moira|tessa|ava|allison/i.test(o.name));
+  const mal=pool.find(o=>/male|daniel|david|alex|guy|fred|tom|james|mark|aaron|christopher/i.test(o.name)&&o!==fem);
+  return role==="W"?fem||pool[0]:role==="M"?mal||pool.find(o=>o!==fem)||pool[0]:pool.find(o=>o!==fem&&o!==mal)||mal||pool[0];}
+let spk=0;
+function speak(lines){if(!SS)return;const tok=++spk,rate=vprefs().rate||1,same=pickVoice("M")===pickVoice("W");SS.cancel();let i=0;
+  (function nx(){if(tok!==spk||i>=lines.length)return;const [r,t]=lines[i++],u=new SpeechSynthesisUtterance(t),v=pickVoice(r);if(v)u.voice=v;
+    u.rate=rate*(r==="N"?.95:1);u.pitch=same?(r==="W"?1.25:r==="M"?.8:1):1;u.onend=()=>setTimeout(nx,r==="N"?200:400);u.onerror=()=>setTimeout(nx,100);SS.speak(u);})();}
+function hush(){spk++;if(SS)SS.cancel();}
+const sentences=(sp,text)=>(text.match(/[^.!?]+[.!?]+["”’]?\s*/g)||[text]).map(x=>[sp,x.trim()]);
+function playItem(x){if(x&&x.k==="lis")speak(x.conv.concat([["N",x.q.q]]));}
+function playTalk(x){if(x&&x.k==="talk")speak(sentences(x.talk.speaker,x.talk.text));}
 
 /* ---------------------------------------------------------------- bank (read live from Grammar Practice) */
 const GIDX=new URL("../grammar/index.html",location.href).href;
@@ -281,7 +328,13 @@ async function loadBank(){
       return t;}catch(e){return null;}}));
   TOPICS=got.filter(Boolean);TOPICS.forEach(t=>BY[t.slug]=t);
 }
-function itemOf(ref){const m=ref.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4}))?$/);if(!m)return null;
+function itemOf(ref){
+  let lm=ref.match(/^L\.(\d+)\.([ac])(\d+)$/);
+  if(lm){const sec=LIS[+lm[1]];if(!sec)return null;const i=+lm[3];
+    if(lm[2]==="a"){const it=sec.a[i];return it?{ref,k:"lis",sl:"",conv:it.conv,label:`Part A · conversation ${i+1}`,q:{q:it.q,o:it.opts,a:it.a,w:it.why}}:null;}
+    const t=sec.c[i];return t?{ref,k:"talk",sl:"",talk:t,label:t.title,q:{a:-1}}:null;}
+  lm=ref.match(/^I\.(\d+)$/);if(lm)return {ref,k:"improv",sl:"",label:"Improv",q:{a:-1}};
+  const m=ref.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4}))?$/);if(!m)return null;
   const t=BY[m[1]];if(!t)return null;const c=m[2],i=+m[3];let q=null,k=null;
   if(t.kind==="ec"){if(c==="a"){q=t.E.A[i];k="str";}else if(c==="b"){q=t.E.B[i];k="we";}}
   else if(c==="s"){q=t.S.str[i];k="str";}else if(c==="w"){q=t.S.we[i];k="we";}
@@ -290,7 +343,7 @@ function itemOf(ref){const m=ref.match(/^([a-z0-9-]+)\.([a-z])(\d+)(?:\.([0-3]{4
   const x={ref,sl:m[1],k,q};
   if(k==="str")x.perm=m[4]&&new Set(m[4]).size===4?m[4].split("").map(Number):[0,1,2,3];
   return x;}
-const opts=x=>x.perm.map(j=>x.q.o[j]);
+const opts=x=>x.k=="str"?x.perm.map(j=>x.q.o[j]):x.q.o;
 const ansIdx=x=>x.k==="str"?x.perm.indexOf(x.q.a):x.q.a;
 const remap=(w,perm)=>String(w||"").replace(/\(([A-D])\)/g,(s,l)=>{const p=perm.indexOf(LET.indexOf(l));return p<0?s:`(${LET[p]})`;});
 const why=x=>x.k==="str"?remap(x.q.w,x.perm):(x.q.w||"");
@@ -307,7 +360,16 @@ function letterSeq(m){
   return Array.from({length:m},(_,i)=>i%4);}
 function poolOf(kind,slugs,used){const out=[];slugs.forEach(s=>BY[s]&&BY[s].pool[kind].forEach(p=>{const r=s+"."+p.src;if(!used.has(r))out.push({sl:s,src:p.src,q:p.q});}));return out;}
 function avail(kinds,slugs){return kinds.reduce((n,k)=>n+poolOf(k,slugs,new Set()).length,0);}
+function drawListening(){const si=Math.min(G.lsec||0,Math.max(0,LIS.length-1)),sec=LIS[si];if(!sec)return [];
+  const used=new Set(G.used||[]);
+  if(G.format==="improv"){G.cards=shuffle(IDIOMS.map((_,i)=>i)).slice(0,G.teamsN*2);return teams().map(t=>"I."+t);}
+  const part=G.format==="dicto"?"c":"a",all=sec[part].map((_,i)=>`L.${si}.${part}${i}`),need=part==="c"?1:Math.min(G.count,all.length);
+  let L=all.filter(r=>!used.has(r));if(L.length<need){G.used=(G.used||[]).filter(r=>all.indexOf(r)<0);L=all;}
+  let pick=shuffle(L).slice(0,need);
+  if(part==="a")for(let k=0;k<200;k++){const a=pick.map(r=>sec.a[+r.split(".a")[1]].a);if(a.every((v,i)=>i<2||!(v===a[i-1]&&v===a[i-2])))break;pick=shuffle(pick);}
+  G.used=(G.used||[]).concat(pick);return pick;}
 function drawRound(){
+  if(G.src==="l")return drawListening();
   const f=FORMATS[G.format],chosen=G.topics.filter(s=>BY[s]),slugs=chosen.length?chosen:TOPICS.map(t=>t.slug),used=new Set(G.used||[]),n=G.count;
   let kinds=f.kinds.filter(k=>poolOf(k,slugs,used).length);
   if(!kinds.length){if(!used.size)return [];G.used=[];return drawRound();}
@@ -335,7 +397,7 @@ function drawRound(){
 
 /* ---------------------------------------------------------------- state */
 const DEF={screen:"setup",students:9,teamsN:3,names:TEAM_DEF.map(t=>t.name),scores:[0,0,0,0],format:"vote",topics:[],count:10,
-  round:0,refs:[],i:0,ph:0,stage:0,rec:{},deal:null,cs:0,timer:null,sound:true,used:[]};
+  round:0,refs:[],i:0,ph:0,stage:0,rec:{},deal:null,cs:0,timer:null,sound:true,used:[],src:"g",lsec:0,qi:0,qrev:false,cards:[]};
 let G=Object.assign({},DEF),ITEMS=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)G=Object.assign({},DEF,s);}catch(e){}}
@@ -382,7 +444,9 @@ function phaseKey(){const f=G.format;
   if(f==="bet")return ["think","bet","reveal"][G.ph];
   if(f==="court")return ["deal","cases","open","reveal"][G.ph];
   if(f==="two")return ["alone","team","reveal"][G.stage];
-  if(f==="sprint")return ["sprint","reveal"][G.stage];}
+  if(f==="sprint")return ["sprint","reveal"][G.stage];
+  if(f==="dicto")return ["l1","l2","rebuild","compare","questions"][G.ph];
+  if(f==="improv")return ["write","perform","reveal"][G.ph];}
 function phaseIdx(){return G.format==="two"||G.format==="sprint"?G.stage:G.ph;}
 function enterPhase(){
   const k=phaseKey();G.timer=null;
@@ -393,10 +457,21 @@ function enterPhase(){
   if(k==="sprint")startTimer(TIME.sprint);
   if(k==="deal"){const ords=shuffle([0,1,2,3]);G.deal=ords.slice(0,G.teamsN);G.cs=0;}
   if(k==="cases"){G.cs=0;startTimer(TIME.court);}
+  const x=cur();
+  if(k==="think"&&x&&x.k==="lis")setTimeout(()=>playItem(x),300);
+  if(k==="l1"||k==="l2")setTimeout(()=>playTalk(x),300);
+  if(k==="rebuild")startTimer(TIME.rebuild);
+  if(k==="questions"){G.qi=0;G.qrev=false;}
+  if(k==="write")startTimer(TIME.write);
   if(k==="reveal")score();
   save();}
 function next(){
-  if(G.screen!=="play")return;const f=G.format,k=phaseKey(),last=ITEMS.length-1;
+  if(G.screen!=="play")return;const f=G.format,k=phaseKey(),last=ITEMS.length-1;hush();
+  if(f==="dicto"&&k==="questions"){const qs=cur().talk.questions;
+    if(!G.qrev){G.qrev=true;scoreDicto();return render();}
+    if(G.qi<qs.length-1){G.qi++;G.qrev=false;return render();}
+    return endRound();}
+  if(f==="improv"&&k==="reveal"){scoreImprov();if(G.i<last){G.i++;G.ph=1;enterPhase();return render();}return endRound();}
   if(f==="vote"&&k==="vote"){const r=R(G.i),c=ansIdx(cur());if(teams().every(t=>r.v1&&r.v1[t]===c)){G.ph=4;enterPhase();return render();}}
   if(f==="court"&&k==="cases"&&G.cs<G.deal.length-1){G.cs++;startTimer(TIME.court);return render();}
   if(f==="two"||f==="sprint"){
@@ -413,6 +488,7 @@ function startRound(){
 
 /* scoring at reveal: points stored per item so a re-render never adds twice */
 function score(){
+  if(G.format==="improv")return;
   const r=R(G.i);if(r.scored)return;const x=cur(),c=ansIdx(x),f=G.format,pts={};
   teams().forEach(t=>{let p=0;
     if(f==="vote"){const a=r.v1&&r.v1[t],b=r.v2&&r.v2[t]!=null?r.v2[t]:a;if(b===c)p=2+(a!==c&&a!=null?1:0);}
@@ -424,11 +500,19 @@ function score(){
     pts[t]=p;G.scores[t]+=p;});
   r.pts=pts;r.scored=1;
   const any=Object.values(pts).some(p=>p>0);setTimeout(any?SFX.good:SFX.soft,150);}
+function addPts(t,p){const r=R(G.i);r.pts=r.pts||{};r.pts[t]=(r.pts[t]||0)+p;G.scores[t]+=p;}
+function scoreDicto(){const r=R(G.i),qu=cur().talk.questions[G.qi];r.qdone=r.qdone||{};if(r.qdone[G.qi])return;r.qdone[G.qi]=1;
+  const a=r["q"+G.qi]||{};let any=false;teams().forEach(t=>{if(a[t]===qu.a){addPts(t,2);any=true;}});setTimeout(any?SFX.good:SFX.soft,150);}
+function improvPts(){const r=R(G.i),key=r.key,perf=G.i,out={};if(key==null)return null;teams().forEach(t=>out[t]=0);
+  teams().forEach(t=>{if(t!==perf&&r.v1&&r.v1[t]===key){out[t]+=2;out[perf]+=1;}});return out;}
+function scoreImprov(){const r=R(G.i);if(r.scored)return;const p=improvPts();if(!p)return;r.scored=1;teams().forEach(t=>addPts(t,p[t]));
+  setTimeout(Object.values(p).some(v=>v>0)?SFX.good:SFX.soft,150);}
 function rescoreLate(t,delta){const r=R(G.i);r.pts=r.pts||{};r.pts[t]=(r.pts[t]||0)+delta;G.scores[t]+=delta;save();render();}
 
 /* ---------------------------------------------------------------- views */
 function itemView(x,mode){ // mode: {reveal, tempting}
   const c=ansIdx(x),rv=mode&&mode.reveal,tp=mode&&mode.tempting;
+  if(x.k==="lis")return `<p class="stem">${esc(x.q.q)}</p>${optsGrid(x.q.o,c,rv,tp)}${rv?`<div class="tr">${x.conv.map(([r,t])=>`<span><b>${who(r)}:</b> ${esc(t)}</span>`).join("")}</div>`:""}`;
   if(x.k==="str"){const O=opts(x);
     return `<p class="stem">${x.q.s[0]}<span class="gap${rv?" fill":""}">${rv?O[c]:"&nbsp;"}</span>${x.q.s[1]?" "+x.q.s[1]:""}</p>
     <div class="opts">${O.map((o,j)=>{const cl=rv?(j===c?" right":j===tp?" tempt":" dim"):"";
@@ -437,6 +521,10 @@ function itemView(x,mode){ // mode: {reveal, tempting}
   const body=x.q.p.map(([t,u])=>{if(!u)return t;const j=li++,cl=rv?(j===c?" right":j===tp?" tempt":""):"";
     return `<span class="seg${cl}"><u>${t}</u><sub>${LET[j]}</sub>${rv&&j===c?`<span class="fix">${x.q.f?esc(x.q.f):"delete"}</span>`:""}</span>`;}).join("");
   return `<p class="stem we">${body}${/[.?!]$/.test(x.q.p[x.q.p.length-1][0])?"":"."}</p>`;}
+function optsGrid(O,c,rv,tp){return `<div class="opts">${O.map((o,j)=>{const cl=rv?(j===c?" right":j===tp?" tempt":" dim"):"";
+  return `<div class="opt${cl}"><span class="disc">${LET[j]}</span><span>${esc(o)}</span>${rv&&j===tp?`<span class="note">the tempting one</span>`:""}</div>`;}).join("")}</div>`;}
+const who=r=>r==="M"?"Man":r==="W"?"Woman":"Narrator";
+const andList=L=>L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1];
 function tempting(r,x){const c=ansIdx(x),cnt=[0,0,0,0];
   teams().forEach(t=>{const a=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];if(a!=null&&a!==c)cnt[a]++;});
   const m=Math.max(...cnt);return m?cnt.indexOf(m):-1;}
@@ -444,7 +532,7 @@ function topBar(extra){const f=FORMATS[G.format],pi=phaseIdx();
   return `<div class="top">
     <a class="brand" href="../index.html" title="Back to Advanced Hub">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a>
     <span class="sub">Round ${G.round} · ${esc(f.name)}</span>
-    <div class="phases">${f.phases.map((p,i)=>`<span class="${i===pi?"on":i<pi?"done":""}">${p}</span>`).join("")}</div>
+    <div class="phases">${f.phases.map(p=>p==="Think"&&cur()&&cur().k==="lis"?"Listen":p).map((p,i)=>`<span class="${i===pi?"on":i<pi?"done":""}">${p}</span>`).join("")}</div>
     ${timerHTML()}
     <span class="tools"><button class="iconbtn" data-act="sound" aria-label="Sound ${G.sound?"off":"on"}" title="Sound">${G.sound?"♪":"–"}</button>
     <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark" title="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
@@ -463,11 +551,13 @@ function hint(small,big){return `<div class="hint"><small>${small}</small><span>
 
 function playView(){
   const x=cur(),r=R(G.i),k=phaseKey(),f=G.format,c=ansIdx(x),n=ITEMS.length;
-  const kindName=x.k==="str"?"Structure":"Written Expression",t=BY[x.sl];
+  const kindName=x.k==="str"?"Structure":x.k==="lis"?"Listening":"Written Expression",t=BY[x.sl];
   const rv=k==="reveal",tp=rv?tempting(r,x):-1;
   let mainExtra="",strip="",nextLabel="Next";
   const L=v=>v==null?"–":LET[v];
   if(f==="court")return courtView();
+  if(f==="dicto")return dictoView();
+  if(f==="improv")return improvView();
   // the strip, per phase
   const cards=teams().map(t=>{
     const a=r.v1&&r.v1[t],b=r.v2&&r.v2[t];
@@ -496,7 +586,8 @@ function playView(){
   }).join("");
   // the hint box and the next button
   let h="";
-  if(k==="think")h=hint(f==="relay"?"Give each student one underlined part":"Cards stay down for now",f==="relay"?"Is your part correct? Get ready to say why.":"Read it alone. Pick your answer in your head.");
+  if(k==="think")h=x.k==="lis"?hint("Listen first","The conversation plays, then the question. Pick your answer in your head.")
+    :hint(f==="relay"?"Give each student one underlined part":"Cards stay down for now",f==="relay"?"Is your part correct? Get ready to say why.":"Read it alone. Pick your answer in your head.");
   if(k==="vote"){h=hint("Cards up!","Tap each team’s answer. Most popular card wins if the team is split.");}
   if(k==="discuss"){const vs=teams().map(t=>r.v1&&r.v1[t]),split=new Set(vs).size>1;
     h=hint(split?"The room split. Convince each other.":"Same answer everywhere. Are you sure?","60 seconds, then hold up your card again.");}
@@ -515,10 +606,10 @@ function playView(){
   if((f==="two"||f==="sprint")&&lastItem&&!rv&&k!=="team")nextLabel=f==="two"&&k==="alone"?"Start team stage":"Start review";
   if(f==="two"&&k==="team")nextLabel=lastItem?"Start review":"Next question";
   strip=`<div class="strip">${cards}${h}</div>`;
-  const whyBox=rv?`<div class="why"><div><b>Why ${LET[c]} is right</b>${why(x)}</div>${tp>=0?`<div class="w2"><b>${LET[tp]} tempted ${teams().filter(t=>{const a=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];return a===tp;}).map(t=>esc(G.names[t])).join(" and ")}</b>Ask them what made it look right, then fix it together.</div>`:""}</div>`:"";
+  const whyBox=rv?`<div class="why"><div><b>Why ${LET[c]} is right</b>${why(x)}</div>${tp>=0?`<div class="w2"><b>${LET[tp]} tempted ${andList(teams().filter(t=>{const a=r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t];return a===tp;}).map(t=>esc(G.names[t])))}</b>Ask them what made it look right, then fix it together.</div>`:""}</div>`:"";
   return topBar(`Question ${G.i+1} of ${n}`)+
    `<div class="card stage${anim(G.i+"-"+k)}">
-      <div class="meta"><span class="tag">${kindName}</span><span>Question ${G.i+1} of ${n}</span><span style="margin-left:auto">${esc(t?t.title:"")}</span></div>
+      <div class="meta"><span class="tag">${kindName}</span><span>Question ${G.i+1} of ${n}</span><span style="margin-left:auto">${esc(t?t.title:(x.label||""))}</span>${x.k==="lis"?`<button class="pill" data-act="replay">▶ Play again</button><button class="pill" data-act="hush">■ Stop</button>`:""}</div>
       ${itemView(x,{reveal:rv,tempting:tp})}${whyBox}</div>
     ${strip}
     <div class="bar"><span class="muted" style="font-size:14px">→ or Enter: next · Space: pause the clock</span><span class="sp"></span><button class="next" data-act="next">${nextLabel}</button></div>`;}
@@ -550,14 +641,64 @@ function courtView(){
     <div class="strip">${strip}${h}</div>
     <div class="bar"><span class="sp"></span><button class="next" data-act="next">${nextLabel}</button></div>`;}
 
+function dictoView(){
+  const x=cur(),t=x.talk,r=R(G.i),k=phaseKey(),nq=t.questions.length;
+  let body="",h="",nextLabel="Next step";
+  const replay=`<div class="bar"><button class="pill" data-act="replaytalk">▶ Play the talk</button><button class="pill" data-act="hush">■ Stop</button></div>`;
+  if(k==="l1"){body=`<p class="stem">${esc(t.title)}</p><p class="big-lede">First listen: pens down. Listen for the main idea and who is speaking.</p>${replay}`;h=hint("Pens down","What is the talk about? Who is speaking, and to whom?");}
+  if(k==="l2"){body=`<p class="stem">${esc(t.title)}</p><p class="big-lede">Second listen: write key words only. Nouns, numbers, names, linking words.</p>${replay}`;h=hint("Notes alone","Key words only. No full sentences yet.");}
+  if(k==="rebuild"){body=`<p class="stem">${esc(t.title)}</p><p class="big-lede">Pool your notes and rebuild the talk on paper in your own words. Get every main point, in the right order.</p>`;h=hint("Teams together","One writer per team. Everyone adds what they caught.");}
+  if(k==="compare"){body=`<p class="stem" style="font-size:24px">${esc(t.title)}</p><div class="tr">${esc(t.text)}</div>`;h=hint("Compare","Read the talk together. How many of the main points did each team get? Score 0–3.");}
+  if(k==="questions"){const qu=t.questions[G.qi],rv=G.qrev;
+    body=`<div class="meta"><span class="tag">Question ${G.qi+1} of ${nq}</span><span>${esc(t.title)}</span></div><p class="stem">${esc(qu.q)}</p>${optsGrid(qu.opts,qu.a,rv,-1)}${rv?`<div class="why"><div><b>Why ${LET[qu.a]} is right</b>${esc(qu.why)}</div></div>`:""}`;
+    nextLabel=!rv?"Reveal":G.qi<nq-1?"Next question":"End round";h=hint(rv?"Answer":"One answer per team",rv?"Find the sentence in your rebuilt talk that gives it away.":"Use your rebuilt talk to decide.");}
+  const cards=teams().map(tm=>{
+    if(k==="compare"){const v=(r.ideas&&r.ideas[tm])||0;return teamCard(tm,{sub:"Main points recovered",ctl:`<div class="mini">${[0,1,2,3].map(n=>`<button data-act="ideas" data-t="${tm}" data-v="${n}" aria-pressed="${v===n}">${n}</button>`).join("")}</div>`});}
+    if(k==="questions"){const a=r["q"+G.qi]||{},val=a[tm];
+      if(!G.qrev)return teamCard(tm,{sub:`Team answer: ${val==null?"–":LET[val]}`,ctl:letterBtns(tm,"q"+G.qi,val)},null,val==null);
+      const ok=val===t.questions[G.qi].a;return teamCard(tm,{sub:val==null?"No answer recorded":`Chose ${LET[val]}${ok?" · right":""}`,adj:1},ok?2:0);}
+    return teamCard(tm,{sub:k==="rebuild"?"Rebuilding on paper":k==="l2"?"Taking notes":"Listening"});}).join("");
+  return topBar(esc(t.title))+`<div class="card stage${anim(G.i+"-"+k+"-"+G.qi+(G.qrev?"r":""))}">${body}</div>
+    <div class="strip">${cards}${h}</div>
+    <div class="bar"><span class="sp"></span><button class="next" data-act="next">${nextLabel}</button></div>`;}
+
+function improvView(){
+  const k=phaseKey(),r=R(G.i),perf=G.i,last=G.i===ITEMS.length-1;
+  let body="",h="",nextLabel="Next step";
+  if(k==="write"){body=`<p class="stem">Write your own Part A question</p><ol class="steps">
+      <li>Take one expression card per team and keep it secret.</li>
+      <li>Write a two-line conversation: one person speaks, the other answers using the expression.</li>
+      <li>Add the question, such as “What does the woman mean?”</li>
+      <li>Write four answers: the real meaning and three tempting wrong ones. One can take the expression literally.</li>
+      <li>Choose who reads the man and who reads the woman.</li></ol>`;
+    h=hint("Write together","Everyone writes or reads something. Print the expression cards from setup.");nextLabel=`${esc(G.names[0])} performs first`;}
+  if(k==="perform"){body=`<div class="perf">${token(perf,64)}<p class="stem">${esc(G.names[perf])} performs</p></div><p class="big-lede">Read the conversation and the question twice, then read the four answers. Everyone else: cards up when they finish.</p>`;
+    h=hint("Listen like it’s the real test","What does the speaker really mean, not what the words literally say?");nextLabel="Reveal";}
+  if(k==="reveal"){const p=improvPts();
+    body=`<div class="perf">${token(perf,64)}<p class="stem">${esc(G.names[perf])}: what was the answer?</p></div>
+      <div class="keyrow">${LET.split("").map((l,j)=>`<button data-act="key" data-v="${j}" aria-pressed="${r.key===j}" aria-label="The answer was ${l}">${l}</button>`).join("")}</div>
+      <p class="big-lede">Ask them what the expression means and why the wrong answers were tempting.</p>`;
+    h=hint("Scoring","+2 to each team that got it · +1 to the performers for each team that understood them");nextLabel=last?"End round":`${esc(G.names[G.i+1])} performs next`;
+    if(r.key==null)nextLabel="Tap the answer first";}
+  const cards=teams().map(tm=>{
+    if(tm===perf&&k!=="write")return teamCard(tm,{sub:"Performing"},k==="reveal"&&r.key!=null?improvPts()[tm]:null,true);
+    const a=r.v1&&r.v1[tm];
+    if(k==="perform")return teamCard(tm,{sub:`Answer: ${a==null?"–":LET[a]}`,ctl:letterBtns(tm,"v1",a)},null,a==null);
+    if(k==="reveal")return teamCard(tm,{sub:a==null?"No answer recorded":`Chose ${LET[a]}${r.key!=null&&a===r.key?" · right":""}`,adj:1},r.key!=null?improvPts()[tm]:null);
+    return teamCard(tm,{sub:"Writing"});}).join("");
+  const blocked=k==="reveal"&&r.key==null;
+  return topBar(k==="write"?"":esc(G.names[perf]))+`<div class="card stage${anim(G.i+"-"+k)}">${body}</div>
+    <div class="strip">${cards}${h}</div>
+    <div class="bar"><span class="sp"></span><button class="next" data-act="next"${blocked?" disabled":""}>${nextLabel}</button></div>`;}
+
 function setupView(){
-  const sp=splits(G.students),f=FORMATS[G.format],slugs=G.topics.filter(s=>BY[s]);
-  const av=avail(f.kinds,slugs.length?slugs:TOPICS.map(t=>t.slug));
+  const sp=splits(G.students),f=FORMATS[G.format],slugs=G.topics.filter(s=>BY[s]),lis=G.src==="l",lsec=LIS[G.lsec||0];
+  const av=lis?(G.format==="dicto"?(lsec?lsec.c.length:0):G.format==="improv"?IDIOMS.length:(lsec?lsec.a.length:0)):avail(f.kinds,slugs.length?slugs:TOPICS.map(t=>t.slug));
   const themes=[...new Set(TOPICS.map(t=>t.theme))];
   const tgroups=themes.map(th=>{const L=TOPICS.filter(t=>t.theme===th),allOn=L.every(t=>G.topics.includes(t.slug));
     return `<div class="tgroup"><div class="gname">${esc(th)}<button data-act="tgroup" data-v="${esc(th)}">${allOn?"none":"all"}</button></div>
       ${L.map(t=>`<button class="tchip" data-act="topic" data-v="${t.slug}" aria-pressed="${G.topics.includes(t.slug)}">${esc(t.title)}</button>`).join("")}</div>`;}).join("");
-  const msg=av<G.count?`Only ${av} ${f.kinds.length===1?(f.kinds[0]==="str"?"Structure":"Written Expression"):""} questions in these topics.`:"";
+  const msg=!lis&&av<G.count?`Only ${av} ${f.kinds.length===1?(f.kinds[0]==="str"?"Structure":"Written Expression"):""} questions in these topics.`:"";
   const anyScore=G.scores.some(s=>s);
   return `<div class="top"><a class="back" href="../index.html">← Advanced Hub</a><span class="sp" style="flex:1"></span>
       <button class="iconbtn" data-act="sound" aria-label="Sound ${G.sound?"off":"on"}">${G.sound?"♪":"–"}</button>
@@ -572,17 +713,23 @@ function setupView(){
         <div class="box"><h2>Teams</h2>
           ${teams().map(t=>`<label class="tline">${token(t,30)}<input data-name="${t}" value="${esc(G.names[t])}" maxlength="18" aria-label="Team ${t+1} name"></label>`).join("")}
           ${anyScore?`<div class="bar"><span class="muted" style="font-size:14px">Scores carry over: ${teams().map(t=>`${esc(G.names[t])} ${G.scores[t]}`).join(" · ")}</span><span class="sp"></span><button class="pill" data-act="reset">Reset scores</button></div>`:""}</div>
-        <div class="box"><h2>Questions per round</h2><div class="pills">${[6,8,10,12,16,20].map(v=>`<button class="pill" data-act="count" data-v="${v}" aria-pressed="${G.count===v}">${v}</button>`).join("")}</div></div>
+        <div class="box"><h2>Questions per round</h2>${G.format==="dicto"?`<p class="muted">One talk per round, with its four questions.</p>`:G.format==="improv"?`<p class="muted">One turn per team.</p>`
+          :`<div class="pills">${[6,8,10,12,16,20].map(v=>`<button class="pill" data-act="count" data-v="${v}" aria-pressed="${G.count===v}">${v}</button>`).join("")}</div>`}</div>
       </div>
       <div class="col-r">
+        <div class="box"><h2>Practice</h2><div class="pills">
+          <button class="pill" data-act="src" data-v="g" aria-pressed="${!lis}">Grammar · Structure and Written Expression</button>
+          <button class="pill" data-act="src" data-v="l" aria-pressed="${lis}"${LIS.length?"":" disabled"}>Listening · conversations and talks</button></div></div>
         <div class="box"><h2>Choose a format</h2>
-          <div class="formats">${Object.entries(FORMATS).map(([k,o])=>`<button class="fmt" data-act="fmt" data-v="${k}" aria-pressed="${G.format===k}"><b>${o.name}</b><span>${o.blurb}</span>${o.tag?`<i>${o.tag}</i>`:""}</button>`).join("")}</div></div>
-        <div class="box"><h2>Grammar points <span class="muted" style="font-weight:500">· ${slugs.length?`${slugs.length} chosen`:"all of Grammar Practice"} · ${av} questions</span>
+          <div class="formats">${Object.entries(FORMATS).map(([k,o])=>{const ok=SRC[k].includes(G.src);
+            return `<button class="fmt" data-act="fmt" data-v="${k}" aria-pressed="${G.format===k}"${ok?"":" disabled"}><b>${o.name}</b><span>${o.blurb}</span>${!ok?`<small>${SRC[k]==="l"?"Listening only":"Grammar only"}</small>`:o.tag&&!lis?`<i>${o.tag}</i>`:""}</button>`;}).join("")}</div></div>
+        ${lis?`<div class="box"><h2>Listening · ${esc(lsec?lsec.title:"")}</h2>
+          <p class="muted" style="line-height:1.5">${G.format==="dicto"?`${av} talks. Each round plays one, twice.`:G.format==="improv"?"Teams write their own questions from secret expression cards. Print the cards first.":`${av} short conversations, played aloud before each question.`} Voices and speed come from the <a href="./listening.html" style="color:inherit">ITP Listening</a> page.</p></div>`:`<div class="box"><h2>Grammar points <span class="muted" style="font-weight:500">· ${slugs.length?`${slugs.length} chosen`:"all of Grammar Practice"} · ${av} questions</span>
           <span style="float:right"><button class="pill" data-act="tall">${slugs.length?"Clear":"Choose all"}</button></span></h2>
-          <div class="topics">${tgroups}</div></div>
+          <div class="topics">${tgroups}</div></div>`}
         <div class="bar">
           <button class="pill" data-act="pcards">Print A–D cards</button>
-          <button class="pill" data-act="psheet">Print answer sheet</button>
+          ${G.format==="improv"?`<button class="pill" data-act="pslips">Print expression cards</button>`:`<button class="pill" data-act="psheet">Print answer sheet</button>`}
           <span class="status">${msg}</span><span class="sp"></span>
           <button class="next" data-act="start"${av?"":" disabled"}>Start round ${G.round+1}</button></div>
       </div>
@@ -590,10 +737,13 @@ function setupView(){
 
 function endView(){
   const order=teams().slice().sort((a,b)=>G.scores[b]-G.scores[a]),max=Math.max(1,...G.scores.slice(0,G.teamsN));
-  const per=ITEMS.map((x,i)=>{const r=G.rec[i]||{},c=ansIdx(x);
-    const ok=teams().filter(t=>G.format==="sprint"?r.right&&r.right[t]:G.format==="court"?false:(r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t])===c);
-    return {i,x,ok,r};});
-  const roundPts=t=>per.reduce((s,o)=>s+((o.r.pts&&o.r.pts[t])||0),0)+(G.format==="sprint"?per.filter(o=>o.r.right&&o.r.right[t]).length:0);
+  const F=G.format;let per;
+  if(F==="dicto"){const x=ITEMS[0],r=G.rec[0]||{};per=x.talk.questions.map((qu,qi)=>({i:qi,x,r,label:`Question ${qi+1}`,ok:teams().filter(t=>(r["q"+qi]||{})[t]===qu.a),tot:G.teamsN}));}
+  else if(F==="improv")per=ITEMS.map((x,i)=>{const r=G.rec[i]||{};return {i,x,r,label:esc(G.names[i]),ok:teams().filter(t=>t!==i&&r.key!=null&&r.v1&&r.v1[t]===r.key),tot:G.teamsN-1};});
+  else per=ITEMS.map((x,i)=>{const r=G.rec[i]||{},c=ansIdx(x);
+    const ok=teams().filter(t=>F==="sprint"?r.right&&r.right[t]:F==="court"?false:(r.v2&&r.v2[t]!=null?r.v2[t]:r.v1&&r.v1[t])===c);
+    return {i,x,ok,r,label:`Q${i+1}`,tot:G.teamsN};});
+  const roundPts=t=>Object.values(G.rec).reduce((s,r)=>s+((r.pts&&r.pts[t])||0),0)+(F==="sprint"?per.filter(o=>o.r.right&&o.r.right[t]).length:0);
   let s1={h:"Most points this round",b:""},s2={h:"Steadiest",b:""};
   const best=teams().slice().sort((a,b)=>roundPts(b)-roundPts(a))[0];s1.b=`${esc(G.names[best])} scored ${roundPts(best)} this round`;
   if(G.format==="vote"){const ch=t=>per.filter(o=>o.r.v1&&o.r.v1[t]!==ansIdx(o.x)&&o.r.v2&&o.r.v2[t]===ansIdx(o.x)).length,
@@ -602,20 +752,23 @@ function endView(){
     s1={h:"Best mind-change",b:ch(bc)?`${esc(G.names[bc])} switched to the right answer ${ch(bc)} time${ch(bc)>1?"s":""} after discussing`:"Nobody needed to change their mind this round"};
     s2={h:"Steadiest",b:`${esc(G.names[bs])} had ${st(bs)} right on the first vote`};}
   else{const hard=per.slice().sort((a,b)=>a.ok.length-b.ok.length)[0];
-    s2={h:"Sharpest on the hardest question",b:hard&&hard.ok.length?`${hard.ok.map(t=>esc(G.names[t])).join(" and ")} got question ${hard.i+1} right`:"The hardest question beat everyone. Worth a second look."};}
-  const rate=G.format==="court"?null:Math.round(100*per.reduce((s,o)=>s+o.ok.length,0)/Math.max(1,per.length*G.teamsN));
+    s2={h:"Sharpest on the hardest question",b:hard&&hard.ok.length?`${andList(hard.ok.map(t=>esc(G.names[t])))} got question ${hard.i+1} right`:"The hardest question beat everyone. Worth a second look."};}
+  const rate=G.format==="court"?null:Math.round(100*per.reduce((s,o)=>s+o.ok.length,0)/Math.max(1,per.reduce((s,o)=>s+o.tot,0)));
   let bigTxt=`${rate}%`,bigSmall="Team answers right this round",bigLine="Every answer was argued before it counted.";
   if(G.format==="vote"){const f1=per.reduce((s,o)=>s+teams().filter(t=>o.r.v1&&o.r.v1[t]===ansIdx(o.x)).length,0),d=Math.max(1,per.length*G.teamsN);
     bigTxt=`${Math.round(100*f1/d)}% → ${rate}%`;bigSmall="Team answers, first vote → after talking";bigLine=rate>Math.round(100*f1/d)?"Talking it through paid off.":"Good instincts from the start.";}
+  if(F==="improv"){bigSmall="Questions understood by the other teams";bigLine="Saying exactly what you mean is a listening skill too.";}
+  if(F==="dicto"){const ideas=teams().reduce((s,t)=>s+(((G.rec[0]||{}).ideas||{})[t]||0),0);bigLine=`${ideas} of ${3*G.teamsN} main points rebuilt across the teams.`;}
   if(G.format==="court"){const cl=per.reduce((s,o)=>s+teams().filter(t=>o.r.pts&&o.r.pts[t]>=2).length,0);bigTxt=`${cl}`;bigSmall="Cases argued correctly";bigLine="Knowing why the wrong answers fail is half the test.";}
-  const worst=per.filter(o=>o.ok.length<G.teamsN&&G.format!=="court").sort((a,b)=>a.ok.length-b.ok.length).slice(0,3);
+  const worst=per.filter(o=>o.ok.length<o.tot&&G.format!=="court"&&G.format!=="improv").sort((a,b)=>a.ok.length-b.ok.length).slice(0,3);
   const reviewRefs=(worst.length?worst:per.slice(0,2)).map(o=>o.x.ref);
-  const link=`../grammar/test.html#t=${encodeURIComponent("Arena review")}&q=${reviewRefs.map(encodeURIComponent).join("%2C")}`;
+  const isL=ITEMS[0]&&(ITEMS[0].k==="lis"||ITEMS[0].k==="talk"||ITEMS[0].k==="improv");
+  const link=isL?"./listening.html":`../grammar/test.html#t=${encodeURIComponent("Arena review")}&q=${reviewRefs.map(encodeURIComponent).join("%2C")}`;
   const head=G.format==="vote"&&rate>50?"Talking it through paid off.":rate>=70?"Strong round.":"Good effort. Let’s look again.";
   return `<div class="top"><a class="brand" href="../index.html">${token(0,26)}${token(1,26)}<span>TOEFL Arena</span></a><span class="sp" style="flex:1"></span>
       <button class="iconbtn" data-act="theme" aria-label="Toggle light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button></div>
     <div class="top" style="align-items:flex-end"><div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Round ${G.round} complete · ${esc(FORMATS[G.format].name)}</span><h1>${head}</h1></div>
-      <span class="sub" style="margin-left:auto">${ITEMS.length} questions</span></div>
+      <span class="sub" style="margin-left:auto">${F==="improv"?`${ITEMS.length} turns`:`${per.length} questions`}</span></div>
     <div class="end">
       <div class="card scores"><span class="muted" style="font-weight:700">Scores</span>
         ${order.map(t=>`<div class="srow">${token(t,44)}<span class="nm">${esc(G.names[t])}</span><span class="track"><i data-w="${Math.max(3,Math.round(100*Math.max(0,G.scores[t])/max))}" style="background:${TEAM_DEF[t].color}"></i></span><span class="pts">${G.scores[t]}</span></div>`).join("")}
@@ -624,8 +777,9 @@ function endView(){
       <div class="side">
         <div class="big"><small>${bigSmall}</small><b>${bigTxt}</b><span>${bigLine}</span></div>
         <div class="box review"><b class="h">Worth another look</b>
-          ${(worst.length?worst:[]).map(o=>`<span><b>Q${o.i+1}</b> ${esc(BY[o.x.sl]?BY[o.x.sl].title:"")}</span>`).join("")||`<span class="muted">Nothing missed. Try a harder set of grammar points.</span>`}
-          <a href="${link}">Open these in the test builder →</a></div>
+          ${F==="improv"?`<span class="muted">Collect the written questions: the best ones make a class quiz.</span>`
+            :(worst.length?worst:[]).map(o=>`<span><b>${o.label}</b> ${esc(BY[o.x.sl]?BY[o.x.sl].title:(o.x.label||""))}</span>`).join("")||`<span class="muted">Nothing missed. Try something harder next round.</span>`}
+          ${F==="improv"?"":`<a href="${link}">${isL?"Replay them in ITP Listening →":"Open these in the test builder →"}</a>`}</div>
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
           <button class="next" data-act="again">Next round: same setup</button>
           <button class="next alt" data-act="setup">Change format or teams</button></div>
@@ -641,10 +795,14 @@ function render(){
 /* ---------------------------------------------------------------- printing */
 function printCards(){$("print-cards").innerHTML=`<div class="cards">${LET.split("").map(l=>`<div>${l}</div>`).join("")}</div>`;
   document.body.className="p-cards";print();}
-function printSheet(){const n=G.count,we=FORMATS[G.format].kinds.includes("we");
+function printSheet(){const n=G.format==="dicto"?4:G.count,we=FORMATS[G.format].kinds.includes("we")&&G.src!=="l";
   $("print-sheet").innerHTML=`<div class="sheet"><h3>TOEFL Arena · ${esc(FORMATS[G.format].name)} · Team or name: ____________________ · Round ____</h3>
     ${Array.from({length:n},(_,i)=>`<div class="line"><b>${i+1}</b>${LET.split("").map(l=>`<i>${l}</i>`).join("")}${we?`<span>Correction:</span><em></em>`:"<em style='border:none'></em>"}</div>`).join("")}</div>`;
   document.body.className="p-sheet";print();}
+
+function printSlips(){const ids=shuffle(IDIOMS.map((_,i)=>i));
+  $("print-slips").innerHTML=`<div class="slips">${ids.map(i=>`<div><b>${esc(IDIOMS[i][0])}</b><span>means: ${esc(IDIOMS[i][1])}</span></div>`).join("")}</div>`;
+  document.body.className="p-slips";print();}
 
 /* ---------------------------------------------------------------- events */
 document.addEventListener("click",e=>{
@@ -654,6 +812,13 @@ document.addEventListener("click",e=>{
     case "stu":G.students=Math.max(2,Math.min(17,G.students+(+v)));G.teamsN=splits(G.students).rec;break;
     case "split":G.teamsN=+v;break;
     case "fmt":G.format=v;break;
+    case "src":G.src=v;if(!SRC[G.format].includes(v))G.format="vote";break;
+    case "replay":playItem(cur());return;
+    case "replaytalk":playTalk(cur());return;
+    case "hush":hush();return;
+    case "key":R(G.i).key=+v;SFX.tap();break;
+    case "ideas":{const r=R(G.i);r.ideas=r.ideas||{};const old=r.ideas[t]||0;r.ideas[t]=+v;addPts(t,+v-old);SFX.tap();break;}
+    case "pslips":printSlips();return;
     case "count":G.count=+v;break;
     case "topic":{const i=G.topics.indexOf(v);i<0?G.topics.push(v):G.topics.splice(i,1);G.used=[];break;}
     case "tgroup":{const L=TOPICS.filter(x=>x.theme===v).map(x=>x.slug),all=L.every(s=>G.topics.includes(s));
@@ -661,8 +826,8 @@ document.addEventListener("click",e=>{
     case "tall":G.topics=G.topics.length?[]:TOPICS.map(x=>x.slug);G.used=[];break;
     case "reset":G.scores=[0,0,0,0];G.round=0;break;
     case "start":case "again":SFX.chime();startRound();return save();
-    case "setup":G.screen="setup";break;
-    case "quit":endRound();return;
+    case "setup":hush();G.screen="setup";break;
+    case "quit":hush();endRound();return;
     case "next":SFX.tap();next();return save();
     case "rec":{const r=R(G.i);r[b.dataset.f]=r[b.dataset.f]||{};r[b.dataset.f][t]=+v;SFX.tap();break;}
     case "bet":{const r=R(G.i);r.bet=r.bet||{};r.bet[t]=+v;SFX.tap();break;}

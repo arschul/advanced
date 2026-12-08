@@ -26,7 +26,7 @@ template, design system, data shape and registration steps.
 | Advanced 4 set | `adv4.html` | own (Bricolage Grotesque + Newsreader) | `DATA.push({...})` |
 | Intensive course day | `intensive-b2-c1.html` | own | `DAYS_META` + `DAYS_HTML` (system fonts, see Appendix) |
 | Essay Coach lesson / prompt | `essay-coach.html` | Fraunces + Inter | `LESSONS`, `PROMPTS` |
-| TOEFL Arena (team play) | `toefl/arena.html` | own (Literata + Figtree, warm paper) | none: reads Grammar Practice live |
+| TOEFL Arena (team play) | `toefl/arena.html` | own (Literata + Figtree, warm paper) | none: reads Grammar Practice live and `toefl/data/listening.js` |
 | ITP Listening section | `toefl/data/listening.js` (page `toefl/listening.html`) | Literata + Figtree (Arena look) | external data file, shared with the Arena |
 | TOEFL ITP item | `toefl-itp.html` | Fraunces + Inter | `PART_A`, `PART_C`, `STRUCTURE`, `WRITTEN`, `READING` |
 | IELTS Listening test | `ielts/data/<slug>.js` | Fraunces + DM Sans (shell `ielts/listen.html`) | external data file |

@@ -12,7 +12,7 @@ preparation, projects and C1 vocabulary. Live at
 | [`adv4.html`](adv4.html) | Advanced 4 Booklet Companion — 25 sets, grammar, practice and writing drafts |
 | [`intensive-b2-c1.html`](intensive-b2-c1.html) | 17-day B2 → C1 evening intensive with printable worksheets |
 | [`essay-coach.html`](essay-coach.html) | Step-by-step essay lessons (A2–B2) and a TOEFL-style prompt bank |
-| [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in six formats, questions drawn live from Grammar Practice |
+| [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in eight formats, from Grammar Practice and the ITP Listening data |
 | [`toefl/listening.html`](toefl/listening.html) | ITP Listening — full practice sections (data in `toefl/data/listening.js`, shared with the Arena) |
 | [`toefl-itp.html`](toefl-itp.html) | TOEFL ITP Coach — Listening, Structure & Written Expression, Reading |
 | [`grammar/`](grammar/) | Grammar Practice — 30 sessions, 11 error-correction sheets (in `toefl/`), and the test builder (`grammar/test.html`) |
