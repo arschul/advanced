@@ -15,8 +15,8 @@ preparation, projects and C1 vocabulary. Live at
 | [`toefl/`](toefl/) | TOEFL ITP section — index with practice by section, the Arena, the mock test and a ten-week plan |
 | [`toefl/mock.html`](toefl/mock.html) | Mock Test — all three sections in test order and timing, test book, answer sheet, rough score estimate |
 | [`toefl/arena.html`](toefl/arena.html) | TOEFL Arena — projector team play in nine formats, from Grammar Practice and the ITP Listening and Reading data |
-| [`toefl/listening.html`](toefl/listening.html) | ITP Listening — full practice sections (data in `toefl/data/listening.js`, shared with the Arena) |
-| [`toefl/reading.html`](toefl/reading.html) | ITP Reading — full practice sections (data in `toefl/data/reading.js`, shared with the Arena) |
+| [`toefl/listening.html`](toefl/listening.html) | ITP Listening — two full practice sections (data in `toefl/data/listening.js`, shared with the Arena) |
+| [`toefl/reading.html`](toefl/reading.html) | ITP Reading — two full practice sections (data in `toefl/data/reading.js`, shared with the Arena) |
 | [`toefl-itp.html`](toefl-itp.html) | TOEFL ITP Coach — Listening, Structure & Written Expression, Reading |
 | [`grammar/`](grammar/) | Grammar Practice — 30 sessions, 11 error-correction sheets (in `toefl/`), and the test builder (`grammar/test.html`) |
 | [`project-lab.html`](project-lab.html) | Project Lab — 12 multi-session team projects (data in `projects-data.js`, shared with the teacher dashboard) |

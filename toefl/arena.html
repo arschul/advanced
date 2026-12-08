@@ -782,8 +782,9 @@ function setupView(){
             return `<button class="fmt" data-act="fmt" data-v="${k}" aria-pressed="${G.format===k}"${ok?"":" disabled"}><b>${o.name}</b><span>${o.blurb}</span>${!ok?`<small>${{l:"Listening only",g:"Grammar only",r:"Reading only",gl:"Grammar or listening"}[SRC[k]]}</small>`:o.tag&&!lis?`<i>${o.tag}</i>`:""}</button>`;}).join("")}</div></div>
         ${rdg?`<div class="box"><h2>Reading · ${esc(rsec?rsec.title:"")}</h2>
           <p class="muted" style="line-height:1.5">${av} passages. Each round takes one, with its ten questions. Print the jigsaw pack first: one copy per team, cut into paragraphs. The same passages are on the <a href="./reading.html" style="color:inherit">ITP Reading</a> page.</p>
+          ${RD.length>1?`<div class="pills">${RD.map((x,i)=>`<button class="pill" data-act="rsec" data-v="${i}" aria-pressed="${(G.rsec||0)===i}">${esc(x.title)}</button>`).join("")}</div>`:""}
           <div class="pills">${(rsec?rsec.passages:[]).map((p,i)=>{const done=(G.used||[]).includes(`R.${G.rsec||0}.${i}`);return `<button class="pill" data-act="rpass" data-v="${i}" aria-pressed="${nextPassage()===i}">${i+1} · ${esc(p.title)}${done?" ✓":""}</button>`;}).join("")}</div></div>`:lis?`<div class="box"><h2>Listening · ${esc(lsec?lsec.title:"")}</h2>
-          <p class="muted" style="line-height:1.5">${G.format==="dicto"?`${av} talks. Each round plays one, twice.`:G.format==="improv"?"Teams write their own questions from secret expression cards. Print the cards first.":`${av} short conversations, played aloud before each question.`} Voices and speed come from the <a href="./listening.html" style="color:inherit">ITP Listening</a> page.</p></div>`:`<div class="box"><h2>Grammar points <span class="muted" style="font-weight:500">· ${slugs.length?`${slugs.length} chosen`:"all of Grammar Practice"} · ${av} questions</span>
+          <p class="muted" style="line-height:1.5">${G.format==="dicto"?`${av} talks. Each round plays one, twice.`:G.format==="improv"?"Teams write their own questions from secret expression cards. Print the cards first.":`${av} short conversations, played aloud before each question.`} Voices and speed come from the <a href="./listening.html" style="color:inherit">ITP Listening</a> page.</p>${LIS.length>1?`<div class="pills">${LIS.map((x,i)=>`<button class="pill" data-act="lsec" data-v="${i}" aria-pressed="${(G.lsec||0)===i}">${esc(x.title)}</button>`).join("")}</div>`:""}</div>`:`<div class="box"><h2>Grammar points <span class="muted" style="font-weight:500">· ${slugs.length?`${slugs.length} chosen`:"all of Grammar Practice"} · ${av} questions</span>
           <span style="float:right"><button class="pill" data-act="tall">${slugs.length?"Clear":"Choose all"}</button></span></h2>
           <div class="topics">${tgroups}</div></div>`}
         <div class="bar">
@@ -886,6 +887,8 @@ document.addEventListener("click",e=>{
     case "pslips":printSlips();return;
     case "ppack":printPack();return;
     case "rpass":G.rpass=+v;break;
+    case "lsec":G.lsec=+v;break;
+    case "rsec":G.rsec=+v;G.rpass=null;break;
     case "count":G.count=+v;break;
     case "topic":{const i=G.topics.indexOf(v);i<0?G.topics.push(v):G.topics.splice(i,1);G.used=[];break;}
     case "tgroup":{const L=TOPICS.filter(x=>x.theme===v).map(x=>x.slug),all=L.every(s=>G.topics.includes(s));

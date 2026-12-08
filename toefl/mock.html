@@ -130,9 +130,11 @@ const $=id=>document.getElementById(id),LET="ABCD",KEY="adv:itp-mock:state";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rnd=n=>Math.floor(Math.random()*n);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-const LS=((window.ITP_LISTENING||{}).sections||[])[0],RS=((window.ITP_READING||{}).sections||[])[0];
-let M={step:0,refs:null,raw:{l:0,s:0,r:0}};
+const LSS=(window.ITP_LISTENING||{}).sections||[],RSS=(window.ITP_READING||{}).sections||[];
+let M={step:0,refs:null,raw:{l:0,s:0,r:0},ls:0,rs:0};
 try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+if(M.ls>=LSS.length)M.ls=0;if(M.rs>=RSS.length)M.rs=0;
+let LS=LSS[M.ls],RS=RSS[M.rs];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){}}
 
 /* ---------------------------------------------------------------- Section 2 bank (Grammar Practice, read live) */
@@ -168,7 +170,7 @@ function makeVersion(){ // 15 Structure + 25 Written Expression, spread across t
   let wRefs=shuffle(we);for(let t=0;t<300;t++){const a=wRefs.map(x=>x.q.a);if(a.every((v,j)=>j<2||!(v===a[j-1]&&v===a[j-2])))break;wRefs=shuffle(we);}
   M.refs=sRefs.concat(wRefs.map(x=>x.r));M.made=new Date().toISOString().slice(0,10);save();}
 let S2=[];function resolve(){S2=(M.refs||[]).map(itemOf).filter(Boolean);}
-const versionCode=()=>{let h=0;for(const c of (M.refs||[]).join(","))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5);};
+const versionCode=()=>{let h=0;for(const c of (M.refs||[]).join(",")+"|"+M.ls+"|"+M.rs)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,5);};
 
 /* ---------------------------------------------------------------- Section 1 runner (listening, read aloud) */
 const SS=window.speechSynthesis;let VOICES=[];function lv(){if(SS)VOICES=SS.getVoices().filter(v=>/^en/i.test(v.lang));}if(SS){SS.onvoiceschanged=lv;lv();}
@@ -186,7 +188,7 @@ const DIR={A:"Section one, Listening Comprehension. Part A. In this part, you wi
 function lQs(){const Q=[];let n=1;LS.a.forEach(it=>Q.push({n:n++,part:"A",conv:it.conv,q:it.q,opts:it.opts,a:it.a}));
   LS.b.forEach(cv=>cv.questions.forEach((qu,i)=>Q.push({n:n++,part:"B",q:qu.q,opts:qu.opts,a:qu.a,g:i===0?{kind:"conversation",lines:cv.conv,count:cv.questions.length}:null})));
   LS.c.forEach(t=>t.questions.forEach((qu,i)=>Q.push({n:n++,part:"C",q:qu.q,opts:qu.opts,a:qu.a,g:i===0?{kind:"talk",lines:sent(t.speaker,t.text),count:t.questions.length}:null})));return Q;}
-const LQ=LS?lQs():[];
+let LQ=LS?lQs():[];
 function lSteps(){const S=[];let last="";LQ.forEach(x=>{if(x.part!==last){S.push({say:[["N",DIR[x.part]]],n:x.n});last=x.part;}
   if(x.part==="A")S.push({say:x.conv,n:x.n});else if(x.g){S.push({say:[["N",`Questions ${x.n} through ${x.n+x.g.count-1}. Listen to a ${x.g.kind}.`]],n:x.n});S.push({say:x.g.lines,n:x.n});}
   S.push({say:[["N",`Number ${x.n}. ${x.q}`]],n:x.n,ask:1});S.push({wait:12,n:x.n});});
@@ -216,10 +218,13 @@ const THEME='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 function stepView(){
   if(M.step===0)return `<div class="card"><h2>Before class</h2>
     <div class="facts"><div><b>Section 1 · Listening</b><span>50 questions read aloud by the browser. The test book shows only the options.</span></div><div><b>Section 2 · Structure and Written Expression</b><span>15 Structure + 25 Written Expression, drawn from Grammar Practice.</span></div><div><b>Section 3 · Reading</b><span>5 passages, 50 questions, from ITP Reading.</span></div></div>
+    ${LSS.length>1||RSS.length>1?`<div class="bar"><span class="note" style="font-weight:700">Listening</span>${LSS.map((x,i)=>`<button class="pill" data-ls="${i}" aria-pressed="${M.ls===i}">${esc(x.title)}</button>`).join("")}
+      <span class="note" style="font-weight:700;margin-left:12px">Reading</span>${RSS.map((x,i)=>`<button class="pill" data-rs="${i}" aria-pressed="${M.rs===i}">${esc(x.title)}</button>`).join("")}</div>
+      <p class="note">Choose a section the class has not practiced on the ITP Listening and ITP Reading pages.</p>`:""}
     <p class="note">${M.refs?`Version <b>${versionCode()}</b>, made ${M.made||""}. Every printout and the key match this version until you make a new one.`:"Make a version first: it draws Section 2 from the grammar bank so the booklet and the key match."}</p>
     <div class="bar"><button class="btn${M.refs?" alt":""}" data-act="make">${M.refs?"Make a new version":"Make a version"}</button>
       <button class="btn alt" data-act="pbook"${M.refs?"":" disabled"}>Print test book</button><button class="btn alt" data-act="psheet">Print answer sheet</button><button class="btn alt" data-act="pkey"${M.refs?"":" disabled"}>Print answer key</button></div>
-    <p class="note">Listening and Reading use the same questions as the ITP Listening and ITP Reading pages, so use this mock before practicing with those, or after a break. A new Listening and Reading section can be added later.</p></div>`;
+    <p class="note">Listening and Reading use the same sections as the ITP Listening and ITP Reading pages, so pick a section your class hasn’t practiced there.</p></div>`;
   if(M.step===1){if(!LS)return `<div class="card"><p class="warn">The listening data could not be loaded.</p></div>`;
     const s=LST[L.i],n=s?s.n:1,x=LQ[n-1];
     if(!L.on&&!L.done)return `<div class="card"><h2>Section 1 · Listening Comprehension</h2><p class="lede">The whole section plays straight through, with 12 seconds to answer each question. Students mark the answer sheet. Choose voices on the <a href="./listening.html" style="color:inherit">ITP Listening</a> page.</p>
@@ -249,7 +254,7 @@ function render(){
     ${stepView()}`;}
 
 /* ---------------------------------------------------------------- printing */
-const head=t=>`<div class="ph"><b>TOEFL ITP Mock Test · ${t}</b><span>Version ${versionCode()}</span></div>`;
+const head=t=>`<div class="ph"><b>TOEFL ITP Mock Test · ${t}</b><span>Version ${versionCode()}</span><span>Listening: ${esc(LS?LS.title:"")} · Reading: ${esc(RS?RS.title:"")}</span></div>`;
 function printBook(){resolve();let w=0;
   const s1=`<div class="sec">${head("Test book")}<h2>Section 1 · Listening Comprehension</h2><p class="dir">You will hear the conversations, talks and questions only once. Choose the best answer and mark it on your answer sheet.</p>
     <div class="bk">${LQ.map(x=>`<div class="q"><b>${x.n}.</b><div class="o">${x.opts.map((o,j)=>`<span>(${LET[j]}) ${esc(o)}</span>`).join("")}</div></div>`).join("")}</div></div>`;
@@ -274,6 +279,8 @@ addEventListener("afterprint",()=>{document.body.className="";});
 /* ---------------------------------------------------------------- events */
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
   if(d.step){if(M.step===1&&+d.step!==1&&L.on){hush();clearInterval(wInt);L.on=false;}M.step=+d.step;save();return render();}
+  if(d.ls!=null){M.ls=+d.ls;LS=LSS[M.ls];LQ=lQs();save();return render();}
+  if(d.rs!=null){M.rs=+d.rs;RS=RSS[M.rs];save();return render();}
   if(d.raw){const max={l:50,s:40,r:50}[d.raw];M.raw[d.raw]=Math.max(0,Math.min(max,M.raw[d.raw]+(+d.v)));save();return render();}
   switch(d.act){
     case "theme":{const h=document.documentElement,n=h.dataset.theme==="light"?"dark":"light";h.dataset.theme=n;try{localStorage.setItem("arschul:theme",n);}catch(err){}return;}
