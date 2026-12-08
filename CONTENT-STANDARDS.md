@@ -26,8 +26,9 @@ template, design system, data shape and registration steps.
 | Advanced 4 set | `adv4.html` | own (Bricolage Grotesque + Newsreader) | `DATA.push({...})` |
 | Intensive course day | `intensive-b2-c1.html` | own | `DAYS_META` + `DAYS_HTML` (system fonts, see Appendix) |
 | Essay Coach lesson / prompt | `essay-coach.html` | Fraunces + Inter | `LESSONS`, `PROMPTS` |
-| TOEFL Arena (team play) | `toefl/arena.html` | own (Literata + Figtree, warm paper) | none: reads Grammar Practice live and `toefl/data/listening.js` |
+| TOEFL Arena (team play) | `toefl/arena.html` | own (Literata + Figtree, warm paper) | none: reads Grammar Practice live, `toefl/data/listening.js` and `toefl/data/reading.js` |
 | ITP Listening section | `toefl/data/listening.js` (page `toefl/listening.html`) | Literata + Figtree (Arena look) | external data file, shared with the Arena |
+| ITP Reading section | `toefl/data/reading.js` (page `toefl/reading.html`) | Literata + Figtree (Arena look) | external data file, shared with the Arena |
 | TOEFL ITP item | `toefl-itp.html` | Fraunces + Inter | `PART_A`, `PART_C`, `STRUCTURE`, `WRITTEN`, `READING` |
 | IELTS Listening test | `ielts/data/<slug>.js` | Fraunces + DM Sans (shell `ielts/listen.html`) | external data file |
 | New standalone page | `<slug>.html` at root | Spectral + Work Sans, teal | inline, or `data/` if large |
@@ -326,6 +327,7 @@ python3 tools/check_content.py      # titles, theme, leaf region, dialogs, fonts
 python3 tools/check_balance.py      # answer positions: error-correction sheets + TOEFL ITP
 python3 tools/check_grammar.py      # Grammar Practice sessions: counts, balance, error positions
 python3 tools/check_listening.py    # ITP Listening sections: counts, options, answer balance
+python3 tools/check_reading.py      # ITP Reading sections: counts, tags, quoted words, answer balance
 python3 tools/sync_grammar.py --check  # session pages match tools/grammar_engine.html
 python3 tools/check_ielts.py        # IELTS Listening: numbering, anchors, word limits, balance
 ```
